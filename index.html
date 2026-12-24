@@ -36,9 +36,36 @@ html, body { -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
   :root.wa-sa, :root.wa-sa > body { background: linear-gradient(#0C2036 50%, var(--wa-bot, #0A1C30) 50%) var(--wa-bot, #0A1C30) !important; }
   /* app installée : hauteur calée sur l'écran entier, sans dépendre de la hauteur « dynamique » d'iOS, parfois trop courte */
   :root.wa-sa .phone { position: fixed; left: 0; top: env(safe-area-inset-top, 0px); height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); height: calc(100lvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+  /* barre d'état gérée par iOS : la page commence dessous ; le fond de body donne sa couleur à la barre (iOS 26), theme-color avant */
+  :root.wa-sa.wa-def .phone { position: absolute; top: 0; height: auto; bottom: env(safe-area-inset-bottom, 0px); }
+  :root.wa-sa.wa-def { background: var(--wa-bot, #1A3D31) !important; }
+  :root.wa-sa.wa-def > body { background: var(--wa-top, #1A3D31) !important; }
   /* écran d'accueil : la photo descend jusqu'au bord de l'écran */
   :root.wa .phone:has(#welcome:not([hidden])) { height: calc(100dvh - env(safe-area-inset-top, 0px)); }
   :root.wa-sa .phone:has(#welcome:not([hidden])) { height: calc(100lvh - env(safe-area-inset-top, 0px)); }
+  :root.wa-sa.wa-def .phone:has(#welcome:not([hidden])) { height: auto; bottom: 0; }
+  /* le haut du ciel se fond dans la couleur de la barre d'état : la photo semble occuper tout l'écran */
+  :root.wa-sa.wa-def #welcome::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 130px; z-index: 0; pointer-events: none; background: linear-gradient(rgb(138,165,198) 0%, rgba(138,165,198,.94) 12%, rgba(138,165,198,.74) 32%, rgba(138,165,198,.4) 58%, rgba(138,165,198,.12) 82%, rgba(138,165,198,0) 100%); }
+  /* plein écran : la page passe sous l'heure. Écrans unis : bande de la couleur de l'écran (#wa-cap) ; écrans avec photo : la photo monte jusqu'en haut */
+  :root { --wt: env(safe-area-inset-top, 0px); }
+  :root.wa-sa:not(.wa-def) .phone { overflow: visible; clip-path: inset(calc(-1 * var(--wt)) 0 0 0); }
+  :root.wa-sa:not(.wa-def) #welcome { top: calc(-1 * var(--wt)); }
+  :root.wa-sa:not(.wa-def) .onb-head { transform: translateY(var(--wt)); }
+  :root.wa-sa:not(.wa-def) #page-nav > .xp, :root.wa-sa:not(.wa-def) #page-xp:has(#xp-itin:not([hidden])) > .xp, :root.wa-sa:not(.wa-def) #page-act:has(#act-bdg:not([hidden])) > .xp { top: calc(-1 * var(--wt)) !important; }
+  :root.wa-sa:not(.wa-def) #page-nav .nv2-hero { padding-top: calc(30px + var(--wt)); }
+  :root.wa-sa:not(.wa-def) #xp-itin.it2d .it2-hero { height: calc(420px + var(--wt)); }
+  :root.wa-sa:not(.wa-def) #page-xp:has(#xp-itin:not([hidden]))::before { top: calc(-1 * var(--wt)) !important; height: calc(74px + var(--wt)) !important; background: linear-gradient(#F7F3EA calc(var(--wt) + 40px), rgba(247,243,234,0)) !important; }
+  :root.wa-sa:not(.wa-def) .bd-hero { box-sizing: border-box; height: calc(300px + var(--wt)); border-top: var(--wt) solid transparent; background-origin: border-box !important; background-clip: border-box !important; }
+  :root.wa-sa:not(.wa-def).xp-dark .onb-scroll { margin-top: calc(-1 * var(--wt)); padding-top: calc(30px + var(--wt)) !important; background-size: 100% calc(330px + var(--wt)), 100% auto !important; background-position: 0 0, center calc(-300px + var(--wt)) !important; }
+  /* cartes : le relief et ses étiquettes montent sous l'heure ; carte plein écran jusqu'aux deux bords */
+  :root.wa-sa:not(.wa-def) :is(#map, #gl, #route3d, #labels3d, #runlabels3d, #markers3d) { top: calc(-1 * var(--wt)); }
+  :root.wa-sa:not(.wa-def) :is(#gl, #route3d) { height: calc(100% + var(--wt)); }
+  :root.wa-sa:not(.wa-def) .phone:has(> .imap-full:not([hidden])) { clip-path: inset(calc(-1 * var(--wt)) 0 calc(-1 * env(safe-area-inset-bottom, 0px)) 0); }
+  :root.wa-sa:not(.wa-def) .imap-full { top: calc(-1 * var(--wt)); bottom: calc(-1 * env(safe-area-inset-bottom, 0px)); }
+  :root.wa-sa:not(.wa-def) .imap-full .imf-top { padding-top: calc(16px + var(--wt)); }
+  :root.wa-sa:not(.wa-def) .imap-full > :not(canvas):not(.imf-top) { transform: translateY(calc(-1 * env(safe-area-inset-bottom, 0px))); }
+  #wa-cap { position: fixed; left: 0; right: 0; top: 0; height: var(--wt); z-index: 2147482000; pointer-events: none; background: var(--wa-top, #0C2036); transition: background-color .12s linear; }
+  :root:not(.wa-sa) #wa-cap, :root.wa-def #wa-cap, :root.wa-photo #wa-cap { visibility: hidden; }
   :root.wa #welcome .wc-btns { padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)) !important; }
 }
 .wa-hint { position: fixed; left: 12px; right: 12px; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 2147483000; display: flex; gap: 12px; align-items: center; padding: 14px 14px 14px 16px; border-radius: 20px; background: #0C2036; color: #F7F3EA; font: 500 14px/1.4 Manrope, -apple-system, sans-serif; box-shadow: 0 10px 30px rgba(12,32,54,.35); }
@@ -3411,7 +3438,7 @@ button.pl-od { cursor: pointer; }
         <li>Avant une liaison entre stations, vérifiez qu’elle est ouverte et l’heure de fermeture des remontées : ne vous y engagez pas si vous risquez de ne pas pouvoir revenir.</li>
         <li>Adaptez votre vitesse à votre niveau, à la visibilité et à l’état de la neige.</li>
         <li>Le tracé est indicatif : les consignes des pisteurs et la signalisation sur place priment toujours.</li>
-        <li>En cas d’accident, alerte les secours des pistes ou compose le 112.</li>
+        <li>En cas d’accident, alertez les secours des pistes ou composez le 112.</li>
       </ul>
       <div class="cf-btns"><button type="button" class="ok-go" id="safe-ok">J’ai compris, c’est parti</button><button type="button" class="sec" data-sfclose>Annuler</button></div>
     </div>
@@ -3965,7 +3992,7 @@ function layoutUI() {
   const cardTop = card.offsetTop;
   $('side').style.top = (cardTop - $('side').offsetHeight - 16) + 'px';
   $('attr').style.top = (cardTop - 24) + 'px';
-  return { top, bottom: cardTop - 8 };
+  const wt = window.WA_T || 0; return { top: top + wt, bottom: cardTop - 8 + wt };
 }
 let capS = 1.1;
 function fit(box) {
@@ -4156,7 +4183,7 @@ const RL_FR = [0.5, 0.3, 0.7, 0.15, 0.85];
    sinon étiquette décalée et reliée à sa piste par un trait */
 function placeRLs(key, proj, used) {
   const host = key === 'el3' ? $('runlabels3d') : $('runlabels2d'), hr = host.getBoundingClientRect(), cd = $('card'), cr = cd && cd.offsetParent ? cd.getBoundingClientRect() : null;
-  const top = 58, bot = Math.min(hr.height, cr && cr.height ? cr.top - hr.top - 6 : hr.height) , W = hr.width;
+  const top = 58 + (window.WA_T || 0), bot = Math.min(hr.height, cr && cr.height ? cr.top - hr.top - 6 : hr.height) , W = hr.width;
   const sd = $('side'); if (sd && sd.offsetParent) [...sd.children].forEach(c => { if (!c.offsetParent) return; const q = c.getBoundingClientRect(); if (q.height) used.push([q.left - hr.left - 4, q.top - hr.top - 4, q.right - hr.left + 4, q.bottom - hr.top + 4]); });
   const hit = r => used.some(u => r[0] < u[2] && r[2] > u[0] && r[1] < u[3] && r[3] > u[1]), inV = r => r[0] >= 4 && r[2] <= W - 4 && r[1] >= top && r[3] <= bot;
   /* dans l’ordre de passage : chaque étiquette se place après la précédente le long du trajet (et avant la pépite de sa piste) */
@@ -4626,7 +4653,7 @@ function camMats() {
   const th = c.th * Math.PI / 180, ph = c.ph * Math.PI / 180;
   const eye = [c.tx + c.dist * Math.sin(ph) * Math.sin(th), ty + c.dist * Math.cos(ph), c.tz + c.dist * Math.sin(ph) * Math.cos(th)];
   const P = m4.persp(45 * Math.PI / 180, W / H, Math.max(5, c.dist * 0.02), c.dist * 8);
-  const area = layoutUI(), ph3 = $('phone').clientHeight, dy = -(((area.top + area.bottom) / 2) - ph3 / 2) / (ph3 / 2);
+  const area = layoutUI(), ph3 = $('phone').clientHeight + (window.WA_T || 0), dy = -(((area.top + area.bottom) / 2) - ph3 / 2) / (ph3 / 2);
   for (let k = 0; k < 4; k++) P[k * 4 + 1] += dy * P[k * 4 + 3];
   return { M: m4.mul(P, m4.look(eye, [c.tx, ty, c.tz])), eye };
 }
@@ -4987,7 +5014,7 @@ function buildExplorer() {
   mineBox.innerHTML = `<div class="mine-head"><span class="mine-ic" aria-hidden="true">${HEART}</span><h2>Mes domaines</h2><span>${mine.length || ''}</span></div><div class="xp-list"></div>`;
   const ml = mineBox.querySelector('.xp-list');
   mine.forEach(x => ml.appendChild(domCard(x.d, x.soon)));
-  if (!mine.length) { const e = document.createElement('p'); e.className = 'mine-empty'; e.textContent = 'Touche le cœur d’un domaine pour le retrouver ici.'; ml.appendChild(e); }
+  if (!mine.length) { const e = document.createElement('p'); e.className = 'mine-empty'; e.textContent = 'Touchez le cœur d’un domaine pour le retrouver ici.'; ml.appendChild(e); }
   list.appendChild(mineBox);
   // disponibles par massif
   ['Alpes', 'Pyrénées'].forEach(m => {
@@ -5043,7 +5070,7 @@ function featCard(dd, ti) {
 /* filtres sous la recherche : menus déroulants niveau, pays, durée */
 const XF = { lv: new Set(), ct: new Set(), du: '', fp: '', st: '', fv: false, wx: false, ac: false }; window.XF_ROOT = XF;
 const XF_SINGLE = k => k === 'du' || k === 'fp' || k === 'st';
-const XF_ST = [{ id: '', name: 'Tous' }, { id: 'new', name: 'Jamais faits', desc: 'Itinéraires que tu n’as pas encore terminés' }, { id: 'done', name: 'Déjà faits', desc: 'Pour refaire un itinéraire terminé' }];
+const XF_ST = [{ id: '', name: 'Tous' }, { id: 'new', name: 'Jamais faits', desc: 'Itinéraires que vous n’avez pas encore terminés' }, { id: 'done', name: 'Déjà faits', desc: 'Pour refaire un itinéraire terminé' }];
 /* forfaits : secteur de chaque remontée = station la plus proche de sa gare de départ (approximation) */
 const PASSES = {
   /* Espace Diamant : forfait Espace Diamant (tout le domaine), Les Saisies – Hauteluce ou Val d’Arly (liaison Saisies ↔ Crest-Voland : forfait Espace Diamant obligatoire) */
@@ -6165,7 +6192,7 @@ function eveningNotif() {
   const P = sejPlan(), d = P.d, tips = P.rest ? [] : sejItems(d, P.it).filter(x => x.sug);
   if (!tips.length) { accToast('Pas de notification ce soir : rien de spécial pour demain.'); return; }
   const NM = { jourblanc: 'Brouillard demain : pensez à un écran jaune pour bien lire le relief.', chauffe: 'Grand froid demain : glissez des chauffe-mains dans vos gants.', tour: 'Vent fort demain : un tour de cou protégera votre visage sur les remontées.', gants2: 'Neige fraîche demain : prévoyez une paire de gants de rechange.', levres: 'Grand beau demain : n’oubliez pas votre stick à lèvres.', batterie: 'Longue journée demain : pensez à une batterie pour le guidage.', encas: 'Pas de resto sur votre parcours demain : prenez de quoi grignoter.' };
-  const t = tips[0], wi = wxInfo(d), msg = (NM[t.id] || `Pour demain : pense à ${t.n.charAt(0).toLowerCase() + t.n.slice(1)}.`) + (tips.length > 1 ? ` Et ${tips.length - 1} autre${tips.length > 2 ? 's' : ''} conseil${tips.length > 2 ? 's' : ''}.` : '') + (ACC_PREFS.shop && PROD[t.id] ? ' Mono Shop livre avant 8 h 30 si vous commandez avant 21 h.' : '');
+  const t = tips[0], wi = wxInfo(d), msg = (NM[t.id] || `Pour demain : pensez à ${t.n.charAt(0).toLowerCase() + t.n.slice(1)}.`) + (tips.length > 1 ? ` Et ${tips.length - 1} autre${tips.length > 2 ? 's' : ''} conseil${tips.length > 2 ? 's' : ''}.` : '') + (ACC_PREFS.shop && PROD[t.id] ? ' Mono Shop livre avant 8 h 30 si vous commandez avant 21 h.' : '');
   let n = $('eve-notif'); if (!n) { n = document.createElement('button'); n.type = 'button'; n.id = 'eve-notif'; n.className = 'eve-n'; $('phone').appendChild(n); }
   n.innerHTML = `<span class="en-ic" aria-hidden="true">M</span><span class="en-t"><span><b>Mono</b><small>maintenant</small></span><b>Votre conseil pour demain</b><span>${esc0(msg)}</span></span>`;
   n.hidden = false; n.classList.remove('in'); void n.offsetWidth; n.classList.add('in'); clearTimeout(n._t); n._t = setTimeout(() => { n.hidden = true; }, 7000);
@@ -7564,7 +7591,7 @@ function renderCountries() {
   if (q) {
     const hits = CTRY_ALL.filter(c => fold(CTRY_NAMES[c]).includes(q));
     hits.sort((a, b) => (fold(CTRY_NAMES[a]).startsWith(q) ? 0 : 1) - (fold(CTRY_NAMES[b]).startsWith(q) ? 0 : 1));
-    if (!hits.length) { const p = document.createElement('p'); p.className = 'ctry-none'; p.textContent = 'Aucun pays ne correspond à ta recherche.'; list.appendChild(p); }
+    if (!hits.length) { const p = document.createElement('p'); p.className = 'ctry-none'; p.textContent = 'Aucun pays ne correspond à votre recherche.'; list.appendChild(p); }
     hits.forEach(c => list.appendChild(opt(c)));
   } else {
     list.appendChild(head('Les plus choisis')); CTRY_TOP.forEach(c => list.appendChild(opt(c)));
@@ -7580,7 +7607,7 @@ const ED_DEFS = {
     check: v => /^[a-z0-9._]{3,20}$/i.test(v.user.replace(/^@/, '')) ? '' : 'De 3 à 20 caractères : lettres, chiffres, point ou tiret bas.',
     save: v => { ACCOUNT.user = v.user.replace(/^@/, '').toLowerCase(); }, msg: 'Nom d’utilisateur mis à jour.' },
   name: { title: 'Nom et prénom', fields: [{ k: 'first', label: 'Prénom', type: 'text', ac: 'given-name' }, { k: 'last', label: 'Nom', type: 'text', ac: 'family-name' }],
-    check: v => v.first && v.last ? '' : 'Renseigne ton prénom et ton nom.',
+    check: v => v.first && v.last ? '' : 'Renseignez votre prénom et votre nom.',
     save: v => { ACCOUNT.first = v.first; ACCOUNT.last = v.last; }, msg: 'Nom mis à jour.' },
   email: { title: 'Adresse e-mail', fields: [{ k: 'email', label: 'Adresse e-mail', type: 'email', ac: 'email' }],
     check: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email) ? '' : 'Cette adresse e-mail n’est pas valide.',
@@ -7589,7 +7616,7 @@ const ED_DEFS = {
     check: v => /^\+?[0-9 .()-]{6,20}$/.test(v.phone) && v.phone.replace(/\D/g, '').length >= 6 ? '' : 'Ce numéro de téléphone n’est pas valide.',
     save: v => { ACCOUNT.phone = v.phone; }, msg: 'Numéro de téléphone mis à jour.' },
   birth: { title: 'Date de naissance', fields: [{ k: 'birthIso', label: 'Date de naissance', type: 'date', ac: 'bday' }],
-    check: v => { const d = new Date(v.birthIso + 'T12:00:00'); return v.birthIso && !isNaN(d) && d < new Date() && d.getFullYear() > 1900 ? '' : 'Choisis une date de naissance valide.'; },
+    check: v => { const d = new Date(v.birthIso + 'T12:00:00'); return v.birthIso && !isNaN(d) && d < new Date() && d.getFullYear() > 1900 ? '' : 'Choisissez une date de naissance valide.'; },
     save: v => { ACCOUNT.birthIso = v.birthIso; }, msg: 'Date de naissance mise à jour.' }
 };
 let ED_CUR = null;
@@ -8556,23 +8583,54 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
   /* zone de la barre d'accueil : même couleur que le bas de l'écran affiché */
   var root = document.documentElement, last = ''; root.classList.add('wa'); if (standalone) root.classList.add('wa-sa');
   var parse = function(c){ var m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return null; var v = m[1].split(',').map(parseFloat); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; };
-  var pick = function(){
-    var ph = document.getElementById('phone'); if (!ph || document.hidden) return;
-    var r = ph.getBoundingClientRect(), y = Math.min(r.bottom, innerHeight) - 3, acc = [0, 0, 0], left = 1;
-    /* on empile les fonds visibles, du premier plan vers l'arrière, voiles transparents compris */
-    var els = document.elementsFromPoint(r.left + 6, y);
+  /* barre d'état « default » : iOS réserve sa place, la marge haute vaut 0 */
+  if (standalone) {
+    var pr = document.createElement('div'); pr.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)'; root.appendChild(pr);
+    if (pr.offsetHeight === 0) root.classList.add('wa-def'); else window.WA_T = innerWidth <= 440 ? pr.offsetHeight : 0;
+    pr.remove(); if (window.WA_T) addEventListener('load', function(){ dispatchEvent(new Event('resize')); });
+  }
+  /* couleur moyenne du haut d'une photo (ciel), calculée une fois par photo */
+  var photos = {};
+  var photoTop = function(src){
+    if (src in photos) return photos[src];
+    photos[src] = null; var im = new Image();
+    im.onload = function(){ try {
+      var c = document.createElement('canvas'); c.width = 8; c.height = 1; var x = c.getContext('2d');
+      x.drawImage(im, 0, 0, im.naturalWidth, Math.max(1, im.naturalHeight * .04), 0, 0, 8, 1);
+      var d = x.getImageData(0, 0, 8, 1).data, t = [0, 0, 0]; for (var i = 0; i < 32; i++) if (i % 4 < 3) t[i % 4] += d[i] / 8;
+      photos[src] = [t[0], t[1], t[2], 1];
+    } catch (e) {} };
+    im.src = src; return null;
+  };
+  /* on empile les fonds visibles, du premier plan vers l'arrière, voiles transparents compris */
+  var sample = function(px, py, top){
+    var acc = [0, 0, 0], left = 1, els = document.elementsFromPoint(px, py);
     for (var i = 0; i < els.length && left > .01; i++) {
-      if (els[i] === root || els[i] === document.body) break;
-      var cs = getComputedStyle(els[i]), layers = [], g = cs.backgroundImage;
-      if (/^linear-gradient/.test(g)) { var all = g.match(/rgba?\([^)]+\)/g); if (all) layers.push(parse(all[all.length - 1])); }
+      var el = els[i]; if (el === root || el === document.body) break;
+      var cs = getComputedStyle(el), layers = [], g = cs.backgroundImage;
+      if (top && el.tagName === 'IMG' && el.src) layers.push(photoTop(el.src));
+      if (g !== 'none') g.split(/,\s*(?=(?:linear-gradient|radial-gradient|url)\(|none)/).forEach(function(one){
+        if (/^linear-gradient/.test(one)) { var all = one.match(/rgba?\([^)]+\)/g); if (all) layers.push(parse(all[(top ? /to top/.test(one) : !/to top/.test(one)) ? all.length - 1 : 0])); }
+        else if (top && /^url/.test(one)) layers.push(photoTop(one.replace(/^url\(["']?|["']?\)$/g, '')));
+      });
       layers.push(parse(cs.backgroundColor));
       layers.forEach(function(c){ if (!c) return; var a = c[3] * parseFloat(cs.opacity) * left; for (var k = 0; k < 3; k++) acc[k] += c[k] * a; left -= a; });
     }
     var base = [247, 243, 234]; for (var k = 0; k < 3; k++) acc[k] = Math.round(acc[k] + base[k] * left);
-    var col = 'rgb(' + acc.join(', ') + ')';
-    if (col !== last) { last = col; root.style.setProperty('--wa-bot', col); }
+    return 'rgb(' + acc.join(', ') + ')';
   };
-  setInterval(pick, 200); addEventListener('load', pick);
+  var lastTop = '', meta = document.querySelector('meta[name="theme-color"]');
+  var pick = function(){
+    var ph = document.getElementById('phone'); if (!ph || document.hidden) return;
+    var r = ph.getBoundingClientRect(), col = sample(r.left + 6, Math.min(r.bottom, innerHeight) - 3, false);
+    if (col !== last) { last = col; root.style.setProperty('--wa-bot', col); }
+    var first = document.elementsFromPoint(r.left + 6, r.top + 2)[0];
+    root.classList.toggle('wa-photo', !!(first && first.closest('#welcome, .onb-scroll, .nv2-hero, .it2-hero, .bd-hero, .imap-full, #map, #gl')));
+    var t = first && first.closest('#welcome') ? 'rgb(138, 165, 198)' : sample(r.left + 6, r.top + 2, true);
+    if (t !== lastTop) { lastTop = t; root.style.setProperty('--wa-top', t); if (meta && !(standalone && !root.classList.contains('wa-def'))) meta.setAttribute('content', t); }
+  };
+  var cap = document.createElement('div'); cap.id = 'wa-cap'; cap.setAttribute('aria-hidden', 'true'); document.body.appendChild(cap);
+  setInterval(pick, 100); addEventListener('load', pick);
   /* la hauteur utile change en quittant l'écran d'accueil : la carte se recale */
   var wel = document.getElementById('welcome');
   if (wel) new MutationObserver(function(){ dispatchEvent(new Event('resize')); pick(); }).observe(wel, { attributes: true, attributeFilter: ['hidden'] });
