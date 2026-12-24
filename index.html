@@ -31,7 +31,15 @@
 html, body { -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
 * { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 440px) {
-  :root.wa-sa, :root.wa-sa > body { background: linear-gradient(#0C2036 50%, var(--wa-bot, #0A1C30) 50%) !important; }
+  /* couleur pleine en plus du dégradé : c'est elle qu'iOS peint au-delà de la page (sinon : bande blanche) */
+  :root.wa, :root.wa > body { background: linear-gradient(var(--snow) 50%, var(--wa-bot, #F7F3EA) 50%) var(--wa-bot, #F7F3EA) !important; }
+  :root.wa-sa, :root.wa-sa > body { background: linear-gradient(#0C2036 50%, var(--wa-bot, #0A1C30) 50%) var(--wa-bot, #0A1C30) !important; }
+  /* app installée : hauteur calée sur l'écran entier, sans dépendre de la hauteur « dynamique » d'iOS, parfois trop courte */
+  :root.wa-sa .phone { position: fixed; left: 0; top: env(safe-area-inset-top, 0px); height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); height: calc(100lvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+  /* écran d'accueil : la photo descend jusqu'au bord de l'écran */
+  :root.wa .phone:has(#welcome:not([hidden])) { height: calc(100dvh - env(safe-area-inset-top, 0px)); }
+  :root.wa-sa .phone:has(#welcome:not([hidden])) { height: calc(100lvh - env(safe-area-inset-top, 0px)); }
+  :root.wa #welcome .wc-btns { padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)) !important; }
 }
 .wa-hint { position: fixed; left: 12px; right: 12px; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 2147483000; display: flex; gap: 12px; align-items: center; padding: 14px 14px 14px 16px; border-radius: 20px; background: #0C2036; color: #F7F3EA; font: 500 14px/1.4 Manrope, -apple-system, sans-serif; box-shadow: 0 10px 30px rgba(12,32,54,.35); }
 .wa-hint b { font-weight: 700; }
@@ -8546,22 +8554,28 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
   }
   var standalone = navigator.standalone === true || (matchMedia && matchMedia('(display-mode: standalone)').matches);
   /* zone de la barre d'accueil : même couleur que le bas de l'écran affiché */
-  if (standalone) {
-    var root = document.documentElement, last = ''; root.classList.add('wa-sa');
-    var pick = function(){
-      var ph = document.getElementById('phone'); if (!ph) return;
-      var r = ph.getBoundingClientRect(), el = document.elementFromPoint(r.left + r.width/2, r.bottom - 2), col = '';
-      while (el && el !== document.documentElement) {
-        var c = getComputedStyle(el).backgroundColor;
-        if (c && c !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(c)) { col = c; break; }
-        if (getComputedStyle(el).backgroundImage !== 'none') { col = '#F2F2F4'; break; }
-        el = el.parentElement;
-      }
-      col = col || '#F7F3EA';
-      if (col !== last) { last = col; root.style.setProperty('--wa-bot', col); }
-    };
-    setInterval(pick, 400); addEventListener('load', pick);
-  }
+  var root = document.documentElement, last = ''; root.classList.add('wa'); if (standalone) root.classList.add('wa-sa');
+  var parse = function(c){ var m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return null; var v = m[1].split(',').map(parseFloat); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; };
+  var pick = function(){
+    var ph = document.getElementById('phone'); if (!ph || document.hidden) return;
+    var r = ph.getBoundingClientRect(), y = Math.min(r.bottom, innerHeight) - 3, acc = [0, 0, 0], left = 1;
+    /* on empile les fonds visibles, du premier plan vers l'arrière, voiles transparents compris */
+    var els = document.elementsFromPoint(r.left + 6, y);
+    for (var i = 0; i < els.length && left > .01; i++) {
+      if (els[i] === root || els[i] === document.body) break;
+      var cs = getComputedStyle(els[i]), layers = [], g = cs.backgroundImage;
+      if (/^linear-gradient/.test(g)) { var all = g.match(/rgba?\([^)]+\)/g); if (all) layers.push(parse(all[all.length - 1])); }
+      layers.push(parse(cs.backgroundColor));
+      layers.forEach(function(c){ if (!c) return; var a = c[3] * parseFloat(cs.opacity) * left; for (var k = 0; k < 3; k++) acc[k] += c[k] * a; left -= a; });
+    }
+    var base = [247, 243, 234]; for (var k = 0; k < 3; k++) acc[k] = Math.round(acc[k] + base[k] * left);
+    var col = 'rgb(' + acc.join(', ') + ')';
+    if (col !== last) { last = col; root.style.setProperty('--wa-bot', col); }
+  };
+  setInterval(pick, 200); addEventListener('load', pick);
+  /* la hauteur utile change en quittant l'écran d'accueil : la carte se recale */
+  var wel = document.getElementById('welcome');
+  if (wel) new MutationObserver(function(){ dispatchEvent(new Event('resize')); pick(); }).observe(wel, { attributes: true, attributeFilter: ['hidden'] });
   /* dans Safari sur iPhone : invitation à installer l'app sur l'écran d'accueil */
   var ios = /iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1 && innerWidth <= 440);
   var seen = false; try { seen = localStorage.getItem('mono-wa-hint') === '1'; } catch (e) {}
