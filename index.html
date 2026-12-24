@@ -37,7 +37,9 @@ html, body { -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
   /* app installée : hauteur calée sur l'écran entier, sans dépendre de la hauteur « dynamique » d'iOS, parfois trop courte */
   :root.wa-sa .phone { position: fixed; left: 0; top: calc(var(--wt) + var(--wa-off, 0px)); height: calc(100vh - var(--wt) - env(safe-area-inset-bottom, 0px)); height: calc(100lvh - var(--wt) - env(safe-area-inset-bottom, 0px)); }
   /* barre d'état gérée par iOS : la page commence dessous ; le fond de body donne sa couleur à la barre (iOS 26), theme-color avant */
-  :root.wa-sa.wa-def #phone.phone { position: fixed; top: 0; height: auto; bottom: var(--wb); background-color: var(--wa-top, #F7F3EA); }
+  :root.wa-sa.wa-def #phone.phone { position: absolute; top: 0; height: auto; bottom: var(--wb); }
+  /* couleur de la barre d'état : iOS 26 lit le fond d'un élément fixe en haut de page. Il ne relit pas un élément grand comme l'écran, mais relit une bande de plus de 10 px, recréée à chaque changement. Opacité 0,15 : lue par iOS (seuil 0,1), presque invisible. */
+  .wa-tint { position: fixed; left: 0; right: 0; top: 0; width: 100%; height: 12px; z-index: 2147483600; pointer-events: none; opacity: .15; }
   :root.wa-sa.wa-def { background: var(--wa-bot, #1A3D31) !important; }
   :root.wa-sa.wa-def > body { background: var(--wa-top, #1A3D31) !important; }
   /* écran d'accueil : la photo descend jusqu'au bord de l'écran */
@@ -8677,7 +8679,7 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     if (window.visualViewport) visualViewport.addEventListener('resize', tick);
     /* ligne de diagnostic en bas de Mon compte */
     setInterval(function(){ var e = document.querySelector('.acc-ver'); if (!e || !e.offsetParent) return; var d = e.querySelector('i') || e.appendChild(document.createElement('i')), v = window.visualViewport, ph = document.getElementById('phone').getBoundingClientRect();
-      var x = 'Web app v9 · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
+      var x = 'Web app v10 · barre ' + (document.querySelector('.wa-tint') ? hex(document.querySelector('.wa-tint').style.backgroundColor) : 'non') + ' · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
       d.style.cssText = 'display:block;font-style:normal;font-size:11px;margin-top:6px'; if (d.textContent !== x) d.textContent = x; }, 700);
   }
   /* couleur moyenne du haut d'une photo (ciel), calculée une fois par photo */
@@ -8712,6 +8714,15 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     var base = [247, 243, 234]; for (var k = 0; k < 3; k++) acc[k] = Math.round(acc[k] + base[k] * left);
     return 'rgb(' + acc.join(', ') + ')';
   };
+  var hex = function(c){ return '#' + parse(c).slice(0, 3).map(function(v){ return ('0' + Math.round(v).toString(16)).slice(-2); }).join(''); };
+  var tint = function(c){
+    var old = [].slice.call(document.querySelectorAll('.wa-tint'));
+    if (!standalone || navigator.standalone === undefined || !root.classList.contains('wa-def')) { old.forEach(function(e){ e.remove(); }); return; }
+    var e = document.createElement('div'); e.className = 'wa-tint'; e.setAttribute('aria-hidden', 'true'); e.style.backgroundColor = c;
+    document.body.appendChild(e); old.forEach(function(x){ x.remove(); });
+    /* seconde écriture de la balise : redemande une lecture à iOS une fois la bande affichée */
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ if (meta && c === lastTop) meta.setAttribute('content', hex(c)); }); });
+  };
   var lastTop = '', meta = document.querySelector('meta[name="theme-color"]');
   var pick = function(){
     var ph = document.getElementById('phone'); if (!ph || document.hidden) return;
@@ -8724,7 +8735,8 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     var hero = first && first.closest(HERO), px = document.getElementById('page-xp'), veil = hero && hero.matches('.it2-hero') && px.classList.contains('tb-solid');
     var t = first && first.closest('#welcome') ? 'rgb(138, 165, 198)' : veil ? 'rgb(247, 243, 234)' : sample(r.left + 6, r.top + 2, true);
     if (hero) root.style.setProperty('--wa-own', sample(r.left + 6, r.top + 2, true, true));
-    if (t !== lastTop) { lastTop = t; root.style.setProperty('--wa-top', t); if (meta && !(standalone && !root.classList.contains('wa-def'))) meta.setAttribute('content', t); }
+    if (t !== lastTop) { lastTop = t; root.style.setProperty('--wa-top', t); if (meta && !(standalone && !root.classList.contains('wa-def'))) meta.setAttribute('content', t); tint(t); }
+    else if (standalone && !document.querySelector('.wa-tint')) tint(t);
   };
   var cap = document.createElement('div'); cap.id = 'wa-cap'; cap.setAttribute('aria-hidden', 'true'); document.body.appendChild(cap);
   var mf = document.createElement('div'); mf.id = 'wa-mapfade'; mf.setAttribute('aria-hidden', 'true'); var nt = document.querySelector('#phone > .nav-top'); if (nt) nt.parentNode.insertBefore(mf, nt);
