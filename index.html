@@ -47,8 +47,8 @@ html, body { -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
   /* le haut du ciel se fond dans la couleur de la barre d'état : la photo semble occuper tout l'écran */
   :root.wa-sa.wa-def #welcome::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 130px; z-index: 0; pointer-events: none; background: linear-gradient(rgb(138,165,198) 0%, rgba(138,165,198,.94) 12%, rgba(138,165,198,.74) 32%, rgba(138,165,198,.4) 58%, rgba(138,165,198,.12) 82%, rgba(138,165,198,0) 100%); }
   /* plein écran : la page passe sous l'heure. Écrans unis : bande de la couleur de l'écran (#wa-cap) ; écrans avec photo : la photo monte jusqu'en haut */
-  :root { --wt: env(safe-area-inset-top, 0px); }
-  :root.wa-sa:not(.wa-def) .phone { overflow: visible; clip-path: inset(calc(-1 * var(--wt)) 0 0 0); }
+  :root { --wt: env(safe-area-inset-top, 0px); --wb: env(safe-area-inset-bottom, 0px); }
+  :root.wa-sa:not(.wa-def) .phone { overflow: visible; clip-path: inset(calc(-1 * var(--wt)) 0 calc(-1 * var(--wb)) 0); }
   :root.wa-sa:not(.wa-def) #welcome { top: calc(-1 * var(--wt)); }
   :root.wa-sa:not(.wa-def) .onb-head { transform: translateY(var(--wt)); }
   :root.wa-sa:not(.wa-def) #page-nav > .xp, :root.wa-sa:not(.wa-def) #page-xp:has(#xp-itin:not([hidden])) > .xp, :root.wa-sa:not(.wa-def) #page-act:has(#act-bdg:not([hidden])) > .xp { top: calc(-1 * var(--wt)) !important; }
@@ -64,6 +64,15 @@ html, body { -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
   :root.wa-sa:not(.wa-def) .imap-full { top: calc(-1 * var(--wt)); bottom: calc(-1 * env(safe-area-inset-bottom, 0px)); }
   :root.wa-sa:not(.wa-def) .imap-full .imf-top { padding-top: calc(16px + var(--wt)); }
   :root.wa-sa:not(.wa-def) .imap-full > :not(canvas):not(.imf-top) { transform: translateY(calc(-1 * env(safe-area-inset-bottom, 0px))); }
+  /* barre d'onglets flottante : les pages descendent jusqu'au bord de l'écran, la barre se place juste au-dessus de la barre d'accueil */
+  :root.wa-sa:not(.wa-def) #phone.phone { --tb-o: max(18px, calc(var(--wb) - 8px)); --tb-b: calc(var(--tb-o) - var(--wb)); --tb-free: calc(var(--tb-h) + var(--tb-o) + 18px); }
+  :root.wa-sa:not(.wa-def).xp-dark #phone.phone .page, :root.wa-sa:not(.wa-def) .tb-veil, :root.wa-sa:not(.wa-def) .swipe-dim { bottom: calc(-1 * var(--wb)); }
+  :root.wa-sa:not(.wa-def).xp-dark.gcreme #phone.phone #card { bottom: calc(-1 * var(--wb)); }
+  :root.wa-sa:not(.wa-def).xp-dark.gcreme #phone.phone.tb-run #card { padding-bottom: max(22px, calc(8px + var(--wb))); }
+  :root.wa-sa:not(.wa-def).xp-dark #phone.phone #xp-itin .cta-wrap { padding-bottom: max(24px, calc(8px + var(--wb))); }
+  #wa-capb { display: none; }
+  :root.wa-sa:not(.wa-def) #wa-capb { display: block; position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--wb)); height: var(--wb); z-index: 2147482000; pointer-events: none; background: var(--wa-bot, #F7F3EA); }
+  :root.wa-bleedb #wa-capb { visibility: hidden; }
   #wa-cap { position: fixed; left: 0; right: 0; top: var(--wa-off, 0px); height: var(--wt); z-index: 2147482000; pointer-events: none; background: var(--wa-top, #0C2036); transition: background-color .12s linear; }
   :root:not(.wa-sa) #wa-cap, :root.wa-def #wa-cap, :root.wa-photo #wa-cap { visibility: hidden; }
   :root.wa #welcome .wc-btns { padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)) !important; }
@@ -3109,6 +3118,37 @@ button.pl-od { cursor: pointer; }
 /* abonné : « Gérer mon abonnement » devient un lien cuivre (version 574) ; Mono Lite garde le bouton cuivre plein */
 #acc-main.acc3 .a8-band .a4-plan:not(.free) .a4-btn { align-self: flex-start; height: auto !important; min-height: 0; margin-top: -4px; padding: 4px 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; color: #E3A06C !important; font-size: 15px !important; font-weight: 600 !important; gap: 4px; justify-content: flex-start; }
 #acc-main.acc3 .a8-band .a4-plan:not(.free) .a4-btn span { font-size: 18px; color: #E3A06C; }
+
+/* ===================== barre d'onglets flottante (version 628), claire et légèrement transparente (version 629) ===================== */
+.phone { --tb-h: 62px; --tb-b: 18px; --tb-free: calc(var(--tb-h) + var(--tb-b) + 18px); }
+:root.xp-dark #phone .page { bottom: 0; }
+:root.xp-dark #phone .page > .xp { bottom: 0; box-sizing: border-box; padding-bottom: var(--tb-free); }
+:root.xp-dark #phone nav.tabbar { left: 14px; right: 14px; bottom: var(--tb-b); height: var(--tb-h); padding: 5px; border: 1px solid rgba(255,255,255,.75) !important; border-radius: calc(var(--tb-h) / 2); background: rgba(253,251,246,.8) !important; -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); box-shadow: 0 0 0 1px rgba(12,32,54,.08), 0 8px 24px rgba(12,32,54,.17) !important; transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .22s, visibility 0s; }
+:root.xp-dark #phone .tab { position: relative; flex: 1 1 auto; padding: 5px 5px 4px; gap: 3px; border-radius: 26px; color: rgba(12,32,54,.82) !important; white-space: nowrap; transition: background-color .2s; }
+:root.xp-dark #phone .tab[aria-current="page"] { background: rgba(12,32,54,.09); color: #0C2036 !important; }
+:root.xp-dark #phone .tab[aria-current="page"]::before { display: none; }
+:root.xp-dark #phone .tab[aria-current="page"] svg { stroke: #C2642C !important; }
+@media (prefers-reduced-transparency: reduce) { :root.xp-dark #phone nav.tabbar { background: #FDFBF6 !important; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (max-width: 374px) { :root.xp-dark #phone .tab { font-size: 11.5px; letter-spacing: -.02em; } :root.xp-dark #phone nav.tabbar { left: 10px; right: 10px; } }
+/* voile crème sous la barre : le contenu reste visible à travers elle, puis s'efface au bord de l'écran */
+.tb-veil { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--tb-free) - 38px); z-index: 8; pointer-events: none; background: linear-gradient(rgba(247,243,234,0), rgba(247,243,234,.85)); transition: opacity .22s; }
+#phone:is([data-tab="favoris"], [data-tab="activite"], [data-tab="compte"]) .tb-veil { left: 14px; right: 14px; }
+#phone[data-tab="naviguer"] .tb-veil { display: none; }
+/* feuilles crème : elles descendent jusqu'en bas de l'écran, sous la barre */
+:root.xp-dark #phone #page-fav > .xp, :root.xp-dark #phone #page-nav > .xp, :root.xp-dark #phone #page-act:has(#act-main:not([hidden])) > .xp, :root.xp-dark #phone #acc-main.acc3 { padding-bottom: 0; }
+#sej-sheet.sj-sheet, .a5-sheet, #acc-main.acc3 .a8-sheet { margin-bottom: 0 !important; padding-bottom: calc(22px + var(--tb-free)) !important; border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; box-shadow: 0 200px 0 #F7F3EA; }
+#acc-main.acc3 .a8-sheet .acc-ver { color: #6E6A62; }
+.nv3-sheet { padding-bottom: calc(10px + var(--tb-free)) !important; }
+/* carte de guidage */
+:root.xp-dark.gcreme #phone #card { bottom: 0; padding-bottom: calc(4px + var(--tb-free)); }
+:root.xp-dark.gcreme #phone.tb-run #card { padding-bottom: 22px; }
+/* barre masquée : fiche dès que ses boutons sont affichés, guidage une fois l'itinéraire démarré */
+:root.xp-dark #phone:is(.tb-run, :has(#page-xp:not([hidden]) #xp-itin:not([hidden]) .cta-wrap:not(.cta-wait))) nav.tabbar { transform: translateY(calc(100% + var(--tb-b) + 30px)); opacity: 0; visibility: hidden; transition: transform .3s cubic-bezier(.4,0,.6,1), opacity .22s, visibility 0s .3s; }
+#phone:has(#page-xp:not([hidden]) #xp-itin:not([hidden]) .cta-wrap:not(.cta-wait)) .tb-veil { opacity: 0; }
+:root.xp-dark #phone #page-xp:has(#xp-itin:not([hidden])) > .xp { padding-bottom: 16px; }
+:root.xp-dark #phone #xp-itin .cta-wrap { padding-bottom: 24px; }
+.share-toast { bottom: calc(var(--tb-free) + 4px); }
+.swipe-dim { bottom: 0; }
 </style>
 
 <div class="phone" id="phone">
@@ -3474,6 +3514,7 @@ button.pl-od { cursor: pointer; }
       <div class="fr-acts"><button type="button" class="cta fr-share" id="fr-share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>Partager ma sortie</button><button type="button" class="close" id="fr-see">Voir mes sorties ›</button></div>
     </div>
   </div>
+  <i class="tb-veil" aria-hidden="true"></i>
   <nav class="tabbar" aria-label="Navigation principale">
     <button type="button" class="tab" data-tab="explorer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Explorer</span></button>
     <button type="button" class="tab" data-tab="favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9.3 15 1.8 1.8 3.6-3.6"/></svg><span>Mon séjour</span></button>
@@ -4232,8 +4273,15 @@ function runPill(r) { const e = document.createElement('div'); e.className = 'rl
 function syncMapBack() {
   const inItin = mode === 'route' && !!CUR_ITIN.id, running = typeof ITREC !== 'undefined' && !!ITREC.t0;
   const free = mode === 'free'; let rec = false; try { rec = !!FREE.timer; } catch (e) {}
-  $('map-back').hidden = !((inItin && !running) || (free && !rec)); $('btn-relief').hidden = inItin || free;
-  $('map-back').setAttribute('aria-label', free ? 'Retour au choix du mode de ski' : 'Retour à la fiche de l’itinéraire');
+  $('map-back').hidden = !(inItin || (free && !rec)); syncTabbar(); $('btn-relief').hidden = inItin || free;
+  $('map-back').setAttribute('aria-label', free ? 'Retour au choix du mode de ski' : running ? 'Quitter la carte, le guidage continue' : 'Retour à la fiche de l’itinéraire');
+}
+/* barre d’onglets flottante (version 628) : masquée sur la carte de guidage une fois l’itinéraire démarré */
+function syncTabbar() {
+  const ph = $('phone'), cur = document.querySelector('.tab[aria-current="page"]'), running = typeof ITREC !== 'undefined' && !!ITREC.t0;
+  ph.dataset.tab = cur ? cur.dataset.tab : '';
+  ph.classList.toggle('tb-run', running && mode === 'route' && !!CUR_ITIN.id && ph.dataset.tab === 'naviguer' && $('page-nav').hidden);
+  requestAnimationFrame(layoutUI);
 }
 function setRunLabels() {
   syncMapBack();
@@ -4484,6 +4532,7 @@ function showCard() {
 }
 function setMode(m) { mode = m; $('card-sel').hidden = true; showCard(); saveSoon(); syncMapBack(); }
 $('map-back').addEventListener('click', () => {
+  if (mode === 'route' && typeof ITREC !== 'undefined' && ITREC.t0) { NAV_READY = false; setTab('naviguer'); return; }
   if (mode === 'free') { try { history.replaceState(null, '', location.pathname + location.search + '#' + DOM.id); } catch (e) {} NAV_READY = false; setTab('naviguer'); return; }
   const d = DOMAINS.find(x => x.id === DOM.id); setTab('explorer'); showItin(d, CUR_ITIN); });
 (() => { /* balayer la carte de guidage pour changer d’étape */
@@ -4519,6 +4568,7 @@ function setTab(id) {
     $('page-icon').innerHTML = document.querySelector(`.tab[data-tab="${id}"] svg`).outerHTML;
     setSum(false);
   } else if (V3.on) req3d();
+  syncMapBack();
 }
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
 $('page-back').addEventListener('click', () => setTab('naviguer'));
@@ -8319,7 +8369,7 @@ function renderNavHome() {
   box.innerHTML = `<section class="nv2 nv3"><div class="nv2-hero"><span class="a2-k">Naviguer</span><h1>Prêt à skier ?</h1><i class="nv2-bar" aria-hidden="true"></i></div>
     <div class="nv3-sheet"><div class="nv3-card">${main}</div>
     <button type="button" class="nv3-free" data-nv-free><span class="nv3-ic" aria-hidden="true">${MIC}</span><span class="nv3-tx"><h2>Sortie libre</h2><p>Skiez où vous voulez, vos statistiques sont enregistrées.</p></span><em aria-hidden="true">›</em></button></div></section>`;
-  const start = () => { if (run) return openView(DOM.id, CUR_ITIN.id); if (!it) return setTab('explorer'); if (lk) return openPaywall(d, it, renderNavHome);
+  const start = () => { if (run) { NAV_READY = true; setTab('naviguer'); setMode('route'); goStep(step); return; } if (!it) return setTab('explorer'); if (lk) return openPaywall(d, it, renderNavHome);
     if (typeof ITREC !== 'undefined' && ITREC.t0 && !(d.id === DOM.id && it.id === CUR_ITIN.id)) return askBusy(d, it); openView(d.id, it.id); };
   const mainAct = () => { if (run) return start(); if (!it) return setTab('explorer'); openFromTab('naviguer', d, it, 'à Naviguer', () => setTab('naviguer')); };
   const mm = box.querySelector('[data-nv-main]'); mm.addEventListener('click', mainAct); mm.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mainAct(); } });
@@ -8515,7 +8565,7 @@ function snapScreen() {
   const SEL = '.xp, #acc-main, .so-body, .onb-scroll', pairs = [];
   try { if (typeof V3 !== 'undefined' && V3.on && V3.gl) render3d(); } catch (e) {} /* le canevas 3D n’est copiable que juste après son dessin */
   [...ph.children].forEach(c => {
-    if (c.hidden || c.classList.contains('tabbar') || c.classList.contains('swipe-snap') || c.classList.contains('swipe-dim')) return;
+    if (c.hidden || c.classList.contains('tabbar') || c.classList.contains('tb-veil') || c.classList.contains('swipe-snap') || c.classList.contains('swipe-dim')) return;
     const cs = getComputedStyle(c); if (cs.display === 'none' || cs.visibility === 'hidden') return;
     const k = c.cloneNode(true); w.appendChild(k); pairs.push([c, k]);
   });
@@ -8613,7 +8663,7 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     if (window.visualViewport) visualViewport.addEventListener('resize', tick);
     /* ligne de diagnostic en bas de Mon compte */
     setInterval(function(){ var e = document.querySelector('.acc-ver'); if (!e || !e.offsetParent) return; var d = e.querySelector('i') || e.appendChild(document.createElement('i')), v = window.visualViewport, ph = document.getElementById('phone').getBoundingClientRect();
-      var x = 'Web app v6 · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
+      var x = 'Web app v8 · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
       d.style.cssText = 'display:block;font-style:normal;font-size:11px;margin-top:6px'; if (d.textContent !== x) d.textContent = x; }, 700);
   }
   /* couleur moyenne du haut d'une photo (ciel), calculée une fois par photo */
@@ -8651,12 +8701,15 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     var ph = document.getElementById('phone'); if (!ph || document.hidden) return;
     var r = ph.getBoundingClientRect(), col = sample(r.left + 6, Math.min(r.bottom, innerHeight) - 3, false);
     if (col !== last) { last = col; root.style.setProperty('--wa-bot', col); }
+    var low = document.elementsFromPoint(r.left + 6, Math.min(r.bottom, innerHeight) - 3)[0];
+    root.classList.toggle('wa-bleedb', !!(low && low.closest('.page, #card, #map, #gl, .tabbar, .imap-full')));
     var first = document.elementsFromPoint(r.left + 6, r.top + 2)[0];
     root.classList.toggle('wa-photo', !!(first && first.closest('#welcome, .onb-scroll, .nv2-hero, .it2-hero, .bd-hero, .imap-full, #map, #gl')));
     var t = first && first.closest('#welcome') ? 'rgb(138, 165, 198)' : sample(r.left + 6, r.top + 2, true);
     if (t !== lastTop) { lastTop = t; root.style.setProperty('--wa-top', t); if (meta && !(standalone && !root.classList.contains('wa-def'))) meta.setAttribute('content', t); }
   };
   var cap = document.createElement('div'); cap.id = 'wa-cap'; cap.setAttribute('aria-hidden', 'true'); document.body.appendChild(cap);
+  var capb = document.createElement('div'); capb.id = 'wa-capb'; capb.setAttribute('aria-hidden', 'true'); document.getElementById('phone').appendChild(capb);
   setInterval(pick, 100); addEventListener('load', pick);
   /* la hauteur utile change en quittant l'écran d'accueil : la carte se recale */
   var wel = document.getElementById('welcome');
