@@ -35,14 +35,14 @@ html, body { -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
   :root.wa, :root.wa > body { background: linear-gradient(var(--snow) 50%, var(--wa-bot, #F7F3EA) 50%) var(--wa-bot, #F7F3EA) !important; }
   :root.wa-sa, :root.wa-sa > body { background: linear-gradient(#0C2036 50%, var(--wa-bot, #0A1C30) 50%) var(--wa-bot, #0A1C30) !important; }
   /* app installée : hauteur calée sur l'écran entier, sans dépendre de la hauteur « dynamique » d'iOS, parfois trop courte */
-  :root.wa-sa .phone { position: fixed; left: 0; top: env(safe-area-inset-top, 0px); height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); height: calc(100lvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+  :root.wa-sa .phone { position: fixed; left: 0; top: calc(var(--wt) + var(--wa-off, 0px)); height: calc(100vh - var(--wt) - env(safe-area-inset-bottom, 0px)); height: calc(100lvh - var(--wt) - env(safe-area-inset-bottom, 0px)); }
   /* barre d'état gérée par iOS : la page commence dessous ; le fond de body donne sa couleur à la barre (iOS 26), theme-color avant */
   :root.wa-sa.wa-def .phone { position: absolute; top: 0; height: auto; bottom: env(safe-area-inset-bottom, 0px); }
   :root.wa-sa.wa-def { background: var(--wa-bot, #1A3D31) !important; }
   :root.wa-sa.wa-def > body { background: var(--wa-top, #1A3D31) !important; }
   /* écran d'accueil : la photo descend jusqu'au bord de l'écran */
   :root.wa .phone:has(#welcome:not([hidden])) { height: calc(100dvh - env(safe-area-inset-top, 0px)); }
-  :root.wa-sa .phone:has(#welcome:not([hidden])) { height: calc(100lvh - env(safe-area-inset-top, 0px)); }
+  :root.wa-sa .phone:has(#welcome:not([hidden])) { height: calc(100lvh - var(--wt)); }
   :root.wa-sa.wa-def .phone:has(#welcome:not([hidden])) { height: auto; bottom: 0; }
   /* le haut du ciel se fond dans la couleur de la barre d'état : la photo semble occuper tout l'écran */
   :root.wa-sa.wa-def #welcome::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 130px; z-index: 0; pointer-events: none; background: linear-gradient(rgb(138,165,198) 0%, rgba(138,165,198,.94) 12%, rgba(138,165,198,.74) 32%, rgba(138,165,198,.4) 58%, rgba(138,165,198,.12) 82%, rgba(138,165,198,0) 100%); }
@@ -64,7 +64,7 @@ html, body { -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
   :root.wa-sa:not(.wa-def) .imap-full { top: calc(-1 * var(--wt)); bottom: calc(-1 * env(safe-area-inset-bottom, 0px)); }
   :root.wa-sa:not(.wa-def) .imap-full .imf-top { padding-top: calc(16px + var(--wt)); }
   :root.wa-sa:not(.wa-def) .imap-full > :not(canvas):not(.imf-top) { transform: translateY(calc(-1 * env(safe-area-inset-bottom, 0px))); }
-  #wa-cap { position: fixed; left: 0; right: 0; top: 0; height: var(--wt); z-index: 2147482000; pointer-events: none; background: var(--wa-top, #0C2036); transition: background-color .12s linear; }
+  #wa-cap { position: fixed; left: 0; right: 0; top: var(--wa-off, 0px); height: var(--wt); z-index: 2147482000; pointer-events: none; background: var(--wa-top, #0C2036); transition: background-color .12s linear; }
   :root:not(.wa-sa) #wa-cap, :root.wa-def #wa-cap, :root.wa-photo #wa-cap { visibility: hidden; }
   :root.wa #welcome .wc-btns { padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)) !important; }
 }
@@ -8585,9 +8585,36 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
   var parse = function(c){ var m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return null; var v = m[1].split(',').map(parseFloat); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; };
   /* barre d'état « default » : iOS réserve sa place, la marge haute vaut 0 */
   if (standalone) {
-    var pr = document.createElement('div'); pr.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)'; root.appendChild(pr);
-    if (pr.offsetHeight === 0) root.classList.add('wa-def'); else window.WA_T = innerWidth <= 440 ? pr.offsetHeight : 0;
-    pr.remove(); if (window.WA_T) addEventListener('load', function(){ dispatchEvent(new Event('resize')); });
+    /* la mesure est refaite en continu : au lancement, iOS annonce parfois 0 avant de donner la vraie hauteur */
+    var pr = document.createElement('div'); pr.id = 'wa-probe'; pr.style.cssText = 'position:fixed;left:0;top:0;width:1px;visibility:hidden;pointer-events:none;height:env(safe-area-inset-top,0px)'; root.appendChild(pr);
+    var known = 0; try { known = +localStorage.getItem('mono-wa-top') || 0; } catch (e) {}
+    var inset = function(){
+      var t = pr.offsetHeight; if (innerWidth > 440) { window.WA_T = 0; return; }
+      if (t > 0 && t !== known) { known = t; try { localStorage.setItem('mono-wa-top', String(t)); } catch (e) {} }
+      t = t || known;
+      if (window.WA_T === t) return;
+      window.WA_T = t; root.classList.toggle('wa-def', !t);
+      if (t) root.style.setProperty('--wt', t + 'px'); else root.style.removeProperty('--wt');
+      setTimeout(function(){ dispatchEvent(new Event('resize')); }, 0);
+    };
+    /* clavier refermé : iOS laisse parfois la page décalée vers le haut ; on la remet en place, ou on compense */
+    var typing = function(){ var a = document.activeElement; return !!a && (/^(TEXTAREA|SELECT)$/.test(a.tagName) || (a.tagName === 'INPUT' && !/^(checkbox|radio|button|range)$/.test(a.type)) || a.isContentEditable); };
+    var lastOff = 0, settle = function(){
+      var v = window.visualViewport, off = 0;
+      if (!typing()) {
+        if (window.scrollY || root.scrollTop || document.body.scrollTop) { window.scrollTo(0, 0); root.scrollTop = 0; document.body.scrollTop = 0; }
+        if (v && Math.abs(v.scale - 1) < .01 && v.offsetTop > 1 && v.offsetTop < 160) off = Math.round(v.offsetTop);
+      }
+      if (off !== lastOff) { lastOff = off; root.style.setProperty('--wa-off', off + 'px'); }
+    };
+    var tick = function(){ inset(); settle(); }; tick(); setInterval(tick, 150);
+    addEventListener('focusout', function(){ [60, 300, 700].forEach(function(d){ setTimeout(tick, d); }); });
+    addEventListener('pageshow', tick); document.addEventListener('visibilitychange', tick);
+    if (window.visualViewport) visualViewport.addEventListener('resize', tick);
+    /* ligne de diagnostic en bas de Mon compte */
+    setInterval(function(){ var e = document.querySelector('.acc-ver'); if (!e || !e.offsetParent) return; var d = e.querySelector('i') || e.appendChild(document.createElement('i')), v = window.visualViewport, ph = document.getElementById('phone').getBoundingClientRect();
+      var x = 'Web app v6 · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
+      d.style.cssText = 'display:block;font-style:normal;font-size:11px;margin-top:6px'; if (d.textContent !== x) d.textContent = x; }, 700);
   }
   /* couleur moyenne du haut d'une photo (ciel), calculée une fois par photo */
   var photos = {};
