@@ -1,0 +1,20 @@
+Mono · version web app de la maquette (version 626)
+
+Mettre en ligne (Netlify, gratuit)
+1. Décompressez ce fichier : vous obtenez le dossier « mono-webapp ».
+2. Ouvrez https://app.netlify.com/drop et glissez-y le dossier « mono-webapp » entier.
+3. Créez un compte gratuit pour conserver le site (sans compte, il est supprimé au bout d'une heure).
+   Netlify vous donne une adresse du type https://nom-au-hasard.netlify.app
+
+Installer sur l'iPhone
+1. Ouvrez cette adresse dans Safari.
+2. Partager (sous iOS 26 : menu •••) › « Sur l'écran d'accueil » › Ajouter.
+3. Ouvrez Mono depuis son icône : plein écran, sans la barre de Safari.
+   Après une première ouverture avec du réseau, l'app fonctionne hors connexion.
+
+Mettre à jour
+Dans Netlify, onglet « Deploys » du site, glissez le nouveau dossier.
+La nouvelle version s'affiche à la deuxième ouverture de l'app.
+
+Contenu : index.html (la maquette), manifest.webmanifest, sw.js (hors connexion), icons/, splash/.
+Le film de présentation des itinéraires est retiré (droits non réglés).
