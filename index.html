@@ -3,7 +3,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mono">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#1A3D31">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
@@ -37,42 +37,56 @@ html, body { -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
   /* app installée : hauteur calée sur l'écran entier, sans dépendre de la hauteur « dynamique » d'iOS, parfois trop courte */
   :root.wa-sa .phone { position: fixed; left: 0; top: calc(var(--wt) + var(--wa-off, 0px)); height: calc(100vh - var(--wt) - env(safe-area-inset-bottom, 0px)); height: calc(100lvh - var(--wt) - env(safe-area-inset-bottom, 0px)); }
   /* barre d'état gérée par iOS : la page commence dessous ; le fond de body donne sa couleur à la barre (iOS 26), theme-color avant */
-  :root.wa-sa.wa-def .phone { position: absolute; top: 0; height: auto; bottom: env(safe-area-inset-bottom, 0px); }
+  :root.wa-sa.wa-def #phone.phone { position: fixed; top: 0; height: auto; bottom: var(--wb); background-color: var(--wa-top, #F7F3EA); }
   :root.wa-sa.wa-def { background: var(--wa-bot, #1A3D31) !important; }
   :root.wa-sa.wa-def > body { background: var(--wa-top, #1A3D31) !important; }
   /* écran d'accueil : la photo descend jusqu'au bord de l'écran */
   :root.wa .phone:has(#welcome:not([hidden])) { height: calc(100dvh - env(safe-area-inset-top, 0px)); }
   :root.wa-sa .phone:has(#welcome:not([hidden])) { height: calc(100lvh - var(--wt)); }
-  :root.wa-sa.wa-def .phone:has(#welcome:not([hidden])) { height: auto; bottom: 0; }
+  :root.wa-sa.wa-def #phone.phone:has(#welcome:not([hidden])) { height: auto; bottom: 0; }
   /* le haut du ciel se fond dans la couleur de la barre d'état : la photo semble occuper tout l'écran */
   :root.wa-sa.wa-def #welcome::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 130px; z-index: 0; pointer-events: none; background: linear-gradient(rgb(138,165,198) 0%, rgba(138,165,198,.94) 12%, rgba(138,165,198,.74) 32%, rgba(138,165,198,.4) 58%, rgba(138,165,198,.12) 82%, rgba(138,165,198,0) 100%); }
   /* plein écran : la page passe sous l'heure. Écrans unis : bande de la couleur de l'écran (#wa-cap) ; écrans avec photo : la photo monte jusqu'en haut */
   :root { --wt: env(safe-area-inset-top, 0px); --wb: env(safe-area-inset-bottom, 0px); }
-  :root.wa-sa:not(.wa-def) .phone { overflow: visible; clip-path: inset(calc(-1 * var(--wt)) 0 calc(-1 * var(--wb)) 0); }
-  :root.wa-sa:not(.wa-def) #welcome { top: calc(-1 * var(--wt)); }
-  :root.wa-sa:not(.wa-def) .onb-head { transform: translateY(var(--wt)); }
-  :root.wa-sa:not(.wa-def) #page-nav > .xp, :root.wa-sa:not(.wa-def) #page-xp:has(#xp-itin:not([hidden])) > .xp, :root.wa-sa:not(.wa-def) #page-act:has(#act-bdg:not([hidden])) > .xp { top: calc(-1 * var(--wt)) !important; }
-  :root.wa-sa:not(.wa-def) #page-nav .nv2-hero { padding-top: calc(30px + var(--wt)); }
-  :root.wa-sa:not(.wa-def) #xp-itin.it2d .it2-hero { height: calc(420px + var(--wt)); }
-  :root.wa-sa:not(.wa-def) #page-xp:has(#xp-itin:not([hidden]))::before { top: calc(-1 * var(--wt)) !important; height: calc(74px + var(--wt)) !important; background: linear-gradient(#F7F3EA calc(var(--wt) + 40px), rgba(247,243,234,0)) !important; }
-  :root.wa-sa:not(.wa-def) .bd-hero { box-sizing: border-box; height: calc(300px + var(--wt)); border-top: var(--wt) solid transparent; background-origin: border-box !important; background-clip: border-box !important; }
-  :root.wa-sa:not(.wa-def).xp-dark .onb-scroll { margin-top: calc(-1 * var(--wt)); padding-top: calc(30px + var(--wt)) !important; background-size: 100% calc(330px + var(--wt)), 100% auto !important; background-position: 0 0, center calc(-300px + var(--wt)) !important; }
+  :root.wa-sa .phone { overflow: visible; clip-path: inset(calc(-1 * var(--wt)) 0 calc(-1 * var(--wb)) 0); }
+  :root.wa-sa #welcome { top: calc(-1 * var(--wt)); }
+  :root.wa-sa .onb-head { transform: translateY(var(--wt)); }
+  :root.wa-sa #page-nav > .xp, :root.wa-sa #page-xp:has(#xp-itin:not([hidden])) > .xp, :root.wa-sa #page-act:has(#act-bdg:not([hidden])) > .xp { top: calc(-1 * var(--wt)) !important; }
+  :root.wa-sa #page-nav .nv2-hero { padding-top: calc(30px + var(--wt)); }
+  :root.wa-sa #xp-itin.it2d .it2-hero { height: calc(420px + var(--wt)); }
+  :root.wa-sa #page-xp:has(#xp-itin:not([hidden]))::before { top: calc(-1 * var(--wt)) !important; height: calc(74px + var(--wt)) !important; background: linear-gradient(#F7F3EA calc(var(--wt) + 40px), rgba(247,243,234,0)) !important; }
+  :root.wa-sa .bd-hero { box-sizing: border-box; height: calc(300px + var(--wt)); border-top: var(--wt) solid transparent; background-origin: border-box !important; background-clip: border-box !important; }
+  :root.wa-sa.xp-dark .onb-scroll { margin-top: calc(-1 * var(--wt)); padding-top: calc(30px + var(--wt)) !important; background-size: 100% calc(330px + var(--wt)), 100% auto !important; background-position: 0 0, center calc(-300px + var(--wt)) !important; }
   /* cartes : le relief et ses étiquettes montent sous l'heure ; carte plein écran jusqu'aux deux bords */
-  :root.wa-sa:not(.wa-def) :is(#map, #gl, #route3d, #labels3d, #runlabels3d, #markers3d) { top: calc(-1 * var(--wt)); }
-  :root.wa-sa:not(.wa-def) :is(#gl, #route3d) { height: calc(100% + var(--wt)); }
-  :root.wa-sa:not(.wa-def) .phone:has(> .imap-full:not([hidden])) { clip-path: inset(calc(-1 * var(--wt)) 0 calc(-1 * env(safe-area-inset-bottom, 0px)) 0); }
-  :root.wa-sa:not(.wa-def) .imap-full { top: calc(-1 * var(--wt)); bottom: calc(-1 * env(safe-area-inset-bottom, 0px)); }
-  :root.wa-sa:not(.wa-def) .imap-full .imf-top { padding-top: calc(16px + var(--wt)); }
-  :root.wa-sa:not(.wa-def) .imap-full > :not(canvas):not(.imf-top) { transform: translateY(calc(-1 * env(safe-area-inset-bottom, 0px))); }
+  :root.wa-sa :is(#map, #gl, #route3d, #labels3d, #runlabels3d, #markers3d) { top: calc(-1 * var(--wt)); }
+  :root.wa-sa :is(#gl, #route3d) { height: calc(100% + var(--wt)); }
+  :root.wa-sa .phone:has(> .imap-full:not([hidden])) { clip-path: inset(calc(-1 * var(--wt)) 0 calc(-1 * env(safe-area-inset-bottom, 0px)) 0); }
+  :root.wa-sa .imap-full { top: calc(-1 * var(--wt)); bottom: calc(-1 * env(safe-area-inset-bottom, 0px)); }
+  :root.wa-sa .imap-full .imf-top { padding-top: calc(16px + var(--wt)); }
+  :root.wa-sa .imap-full > :not(canvas):not(.imf-top) { transform: translateY(calc(-1 * env(safe-area-inset-bottom, 0px))); }
   /* barre d'onglets flottante : les pages descendent jusqu'au bord de l'écran, la barre se place juste au-dessus de la barre d'accueil */
-  :root.wa-sa:not(.wa-def) #phone.phone { --tb-o: max(18px, calc(var(--wb) - 8px)); --tb-b: calc(var(--tb-o) - var(--wb)); --tb-free: calc(var(--tb-h) + var(--tb-o) + 18px); }
-  :root.wa-sa:not(.wa-def).xp-dark #phone.phone .page, :root.wa-sa:not(.wa-def) .tb-veil, :root.wa-sa:not(.wa-def) .swipe-dim { bottom: calc(-1 * var(--wb)); }
-  :root.wa-sa:not(.wa-def).xp-dark.gcreme #phone.phone #card { bottom: calc(-1 * var(--wb)); }
-  :root.wa-sa:not(.wa-def).xp-dark.gcreme #phone.phone.tb-run #card { padding-bottom: max(22px, calc(8px + var(--wb))); }
-  :root.wa-sa:not(.wa-def).xp-dark #phone.phone #xp-itin .cta-wrap { padding-bottom: max(24px, calc(8px + var(--wb))); }
+  :root.wa-sa #phone.phone { --tb-o: max(18px, calc(var(--wb) - 8px)); --tb-b: calc(var(--tb-o) - var(--wb)); --tb-free: calc(var(--tb-h) + var(--tb-o) + 18px); }
+  :root.wa-sa.xp-dark #phone.phone .page, :root.wa-sa .tb-veil, :root.wa-sa .swipe-dim { bottom: calc(-1 * var(--wb)); }
+  :root.wa-sa.xp-dark.gcreme #phone.phone #card { bottom: calc(-1 * var(--wb)); }
+  :root.wa-sa.xp-dark.gcreme #phone.phone.tb-run #card { padding-bottom: max(22px, calc(8px + var(--wb))); }
+  :root.wa-sa.xp-dark #phone.phone #xp-itin .cta-wrap { padding-bottom: max(24px, calc(8px + var(--wb))); }
   #wa-capb { display: none; }
-  :root.wa-sa:not(.wa-def) #wa-capb { display: block; position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--wb)); height: var(--wb); z-index: 2147482000; pointer-events: none; background: var(--wa-bot, #F7F3EA); }
+  :root.wa-sa #wa-capb { display: block; position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--wb)); height: var(--wb); z-index: 2147482000; pointer-events: none; background: var(--wa-bot, #F7F3EA); }
   :root.wa-bleedb #wa-capb { visibility: hidden; }
+  /* icône encore en ancien mode : le document prend toute la hauteur de l'écran, sinon iOS 26 coupe le bas (WebKit 301108) */
+  :root.wa-sa:not(.wa-def) { min-height: min(100lvh, calc(100% + var(--wt))); }
+  /* mode standard : titres rapprochés de l'heure */
+  :root.wa-sa.wa-def #phone #page-xp #xp-home #xh-dom { padding-top: 6px !important; }
+  :root.wa-sa.wa-def #phone #page-act:not(:has(#act-main:not([hidden]))):not(:has(#act-bdg:not([hidden]))) > .xp { top: 0 !important; }
+  #wa-mapfade { display: none; }
+  :root.wa-sa.wa-def #wa-mapfade { display: block; position: absolute; left: 0; right: 0; top: 0; height: 46px; pointer-events: none; background: linear-gradient(var(--wa-top, transparent), transparent); }
+  :root.wa-sa.wa-def #phone #sej-today .sj2 { padding-top: 12px; }
+  :root.wa-sa.wa-def #phone .a2-hero, :root.wa-sa.wa-def #phone .a4-head { padding-top: 8px; }
+  :root.wa-sa.wa-def #phone #page-nav .nv2-hero { padding-top: 12px; }
+  :root.wa-sa.wa-def.xp-dark #phone .onb-scroll { padding-top: 14px !important; }
+  :root.wa-sa.wa-def #phone .onb-head { transform: translateY(-16px); }
+  /* photos : le haut se fond dans la couleur de la barre d'état */
+  :root.wa-sa.wa-def #phone :is(.nv2-hero, .it2-hero, .bd-hero, .onb-scroll) { box-shadow: inset 0 62px 52px -32px var(--wa-own, transparent); }
   #wa-cap { position: fixed; left: 0; right: 0; top: var(--wa-off, 0px); height: var(--wt); z-index: 2147482000; pointer-events: none; background: var(--wa-top, #0C2036); transition: background-color .12s linear; }
   :root:not(.wa-sa) #wa-cap, :root.wa-def #wa-cap, :root.wa-photo #wa-cap { visibility: hidden; }
   :root.wa #welcome .wc-btns { padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)) !important; }
@@ -8641,7 +8655,7 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     var inset = function(){
       var t = pr.offsetHeight; if (innerWidth > 440) { window.WA_T = 0; return; }
       if (t > 0 && t !== known) { known = t; try { localStorage.setItem('mono-wa-top', String(t)); } catch (e) {} }
-      t = t || known;
+      if (!t && known && performance.now() < 2500) t = known; else if (!t && known) { known = 0; try { localStorage.removeItem('mono-wa-top'); } catch (e) {} }
       if (window.WA_T === t) return;
       window.WA_T = t; root.classList.toggle('wa-def', !t);
       if (t) root.style.setProperty('--wt', t + 'px'); else root.style.removeProperty('--wt');
@@ -8663,7 +8677,7 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     if (window.visualViewport) visualViewport.addEventListener('resize', tick);
     /* ligne de diagnostic en bas de Mon compte */
     setInterval(function(){ var e = document.querySelector('.acc-ver'); if (!e || !e.offsetParent) return; var d = e.querySelector('i') || e.appendChild(document.createElement('i')), v = window.visualViewport, ph = document.getElementById('phone').getBoundingClientRect();
-      var x = 'Web app v8 · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
+      var x = 'Web app v9 · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
       d.style.cssText = 'display:block;font-style:normal;font-size:11px;margin-top:6px'; if (d.textContent !== x) d.textContent = x; }, 700);
   }
   /* couleur moyenne du haut d'une photo (ciel), calculée une fois par photo */
@@ -8680,7 +8694,8 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     im.src = src; return null;
   };
   /* on empile les fonds visibles, du premier plan vers l'arrière, voiles transparents compris */
-  var sample = function(px, py, top){
+  var HERO = '#welcome, .onb-scroll, .nv2-hero, .it2-hero, .bd-hero';
+  var sample = function(px, py, top, own){
     var acc = [0, 0, 0], left = 1, els = document.elementsFromPoint(px, py);
     for (var i = 0; i < els.length && left > .01; i++) {
       var el = els[i]; if (el === root || el === document.body) break;
@@ -8691,6 +8706,7 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
         else if (top && /^url/.test(one)) layers.push(photoTop(one.replace(/^url\(["']?|["']?\)$/g, '')));
       });
       layers.push(parse(cs.backgroundColor));
+      if (top && !own && el.matches(HERO)) { var b4 = getComputedStyle(el, '::before'); if (b4.content !== 'none' && b4.position === 'absolute' && /^linear-gradient/.test(b4.backgroundImage)) { var g4 = b4.backgroundImage.match(/rgba?\([^)]+\)/g); if (g4) layers.unshift(parse(g4[0])); } }
       layers.forEach(function(c){ if (!c) return; var a = c[3] * parseFloat(cs.opacity) * left; for (var k = 0; k < 3; k++) acc[k] += c[k] * a; left -= a; });
     }
     var base = [247, 243, 234]; for (var k = 0; k < 3; k++) acc[k] = Math.round(acc[k] + base[k] * left);
@@ -8705,10 +8721,13 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     root.classList.toggle('wa-bleedb', !!(low && low.closest('.page, #card, #map, #gl, .tabbar, .imap-full')));
     var first = document.elementsFromPoint(r.left + 6, r.top + 2)[0];
     root.classList.toggle('wa-photo', !!(first && first.closest('#welcome, .onb-scroll, .nv2-hero, .it2-hero, .bd-hero, .imap-full, #map, #gl')));
-    var t = first && first.closest('#welcome') ? 'rgb(138, 165, 198)' : sample(r.left + 6, r.top + 2, true);
+    var hero = first && first.closest(HERO), px = document.getElementById('page-xp'), veil = hero && hero.matches('.it2-hero') && px.classList.contains('tb-solid');
+    var t = first && first.closest('#welcome') ? 'rgb(138, 165, 198)' : veil ? 'rgb(247, 243, 234)' : sample(r.left + 6, r.top + 2, true);
+    if (hero) root.style.setProperty('--wa-own', sample(r.left + 6, r.top + 2, true, true));
     if (t !== lastTop) { lastTop = t; root.style.setProperty('--wa-top', t); if (meta && !(standalone && !root.classList.contains('wa-def'))) meta.setAttribute('content', t); }
   };
   var cap = document.createElement('div'); cap.id = 'wa-cap'; cap.setAttribute('aria-hidden', 'true'); document.body.appendChild(cap);
+  var mf = document.createElement('div'); mf.id = 'wa-mapfade'; mf.setAttribute('aria-hidden', 'true'); var nt = document.querySelector('#phone > .nav-top'); if (nt) nt.parentNode.insertBefore(mf, nt);
   var capb = document.createElement('div'); capb.id = 'wa-capb'; capb.setAttribute('aria-hidden', 'true'); document.getElementById('phone').appendChild(capb);
   setInterval(pick, 100); addEventListener('load', pick);
   /* la hauteur utile change en quittant l'écran d'accueil : la carte se recale */
