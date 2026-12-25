@@ -56,7 +56,6 @@ html, body { -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
   :root.wa-sa #page-nav > .xp, :root.wa-sa #page-xp:has(#xp-itin:not([hidden])) > .xp, :root.wa-sa #page-act:has(#act-bdg:not([hidden])) > .xp { top: calc(-1 * var(--wt)) !important; }
   :root.wa-sa #page-nav .nv2-hero { padding-top: calc(30px + var(--wt)); }
   :root.wa-sa #xp-itin.it2d .it2-hero { height: calc(420px + var(--wt)); }
-  :root.wa-sa #page-xp:has(#xp-itin:not([hidden]))::before { top: calc(-1 * var(--wt)) !important; height: calc(74px + var(--wt)) !important; background: linear-gradient(#F7F3EA calc(var(--wt) + 40px), rgba(247,243,234,0)) !important; }
   :root.wa-sa .bd-hero { box-sizing: border-box; height: calc(300px + var(--wt)); border-top: var(--wt) solid transparent; background-origin: border-box !important; background-clip: border-box !important; }
   :root.wa-sa.xp-dark .onb-scroll { margin-top: calc(-1 * var(--wt)); padding-top: calc(30px + var(--wt)) !important; background-size: 100% calc(330px + var(--wt)), 100% auto !important; background-position: 0 0, center calc(-300px + var(--wt)) !important; }
   /* cartes : le relief et ses étiquettes montent sous l'heure ; carte plein écran jusqu'aux deux bords */
@@ -72,6 +71,9 @@ html, body { -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
   :root.wa-sa.xp-dark.gcreme #phone.phone #card { bottom: calc(-1 * var(--wb)); }
   :root.wa-sa.xp-dark.gcreme #phone.phone.tb-run #card { padding-bottom: max(22px, calc(8px + var(--wb))); }
   :root.wa-sa.xp-dark #phone.phone #xp-itin .cta-wrap { padding-bottom: max(24px, calc(8px + var(--wb))); }
+  /* v11 : fin de page de Mon séjour (20 px au-dessus de la barre) et des pages sans barre d'onglets (au-dessus de la barre d'accueil) */
+  :root.wa-sa #phone.phone #sej.sjcx #sej-sheet.sj-sheet { padding-bottom: calc(var(--tb-h) + var(--tb-o) + 6px) !important; }
+  :root.wa-sa.xp-dark #phone.phone #page-act:has(#act-main[hidden]) > .xp { padding-bottom: max(28px, calc(var(--wb) + 10px)); }
   #wa-capb { display: none; }
   :root.wa-sa #wa-capb { display: block; position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--wb)); height: var(--wb); z-index: 2147482000; pointer-events: none; background: var(--wa-bot, #F7F3EA); }
   :root.wa-bleedb #wa-capb { visibility: hidden; }
@@ -529,22 +531,6 @@ body {
 .sh-go { flex: none; height: 36px; padding: 0 14px; border: 0; border-radius: 18px; background: #0E2A47; color: #fff; font: 700 13px/1 var(--font); cursor: pointer; }
 #sej-end:empty { display: none; }
 /* À prévoir directement dans la feuille : conseil, raison, lien Commander */
-.s4-prev { display: flex; flex-direction: column; }
-.s4-prev h3 { margin: 0 0 4px; font: 700 11.5px/1 var(--font); letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.7); }
-.s4-it { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
-.s4-it:last-child { border-bottom: 0; }
-.s4-it .pd-img { flex: none; width: 46px; height: 46px; border-radius: 14px; }
-.s4-t { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
-.s4-t b { font: 500 18px/1.2 'Newsreader', Georgia, serif; } .s4-t small { font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.75); }
-.s4-buy { margin-top: 4px; padding: 0; border: 0; background: none; font: 600 13px/1.2 var(--font); color: #E59A6A; cursor: pointer; }
-.s4-ok { margin-top: 4px; font-style: normal; font-size: 13px; font-weight: 600; color: #6FB287; }
-.s4-calm { margin: 4px 0 0; font-size: 15px; color: rgba(255,255,255,.75); }
-#sej.sjcx .s4-prev h3 { color: #6E6A62; }
-#sej.sjcx .s4-it { border-bottom-color: #E6E1D6; }
-#sej.sjcx .s4-t b { color: #0C2036; } #sej.sjcx .s4-t small, #sej.sjcx .s4-calm { color: #6E6A62; }
-#sej.sjcx .s4-it .pd-img { background: none !important; box-shadow: none !important; border: 0 !important; color: #0C2036; } .s4-it .pd-img { width: 40px !important; height: 40px !important; } .s4-it .pd-img svg { width: 30px !important; height: 30px !important; stroke-width: 1.5; }
-#sej.sjcx .s4-buy { color: #C2642C; } #sej.sjcx .s4-ok { color: #2F7A4A; }
-#sej.sjcx #sej-list > .s4-prev { padding: 18px 0 4px; border-top: 1px solid #E6E1D6; margin-top: 4px; }
 /* titre des cartes plein écran : en-tête éditorial sur un voile crème */
 .imap-full .imf-top { left: 0; right: 0; top: 0; padding: 26px 16px 34px; align-items: flex-start; gap: 14px; background: linear-gradient(to bottom, rgba(247,243,234,.97) 0%, rgba(247,243,234,.9) 55%, rgba(247,243,234,0) 100%); }
 .imap-full .imf-x { width: 42px; height: 42px; border-radius: 21px; background: transparent; border: 1px solid rgba(12,32,54,.2); box-shadow: none; color: #0C2036; }
@@ -593,28 +579,17 @@ body {
 :root.xp-dark.tcreme #act-stats .eq { background: #0C2036; } :root.xp-dark.tcreme #act-stats .eq b { font: 500 26px/1.1 'Newsreader', Georgia, serif; color: #E59A6A; } :root.xp-dark.tcreme #act-stats .eq span { color: rgba(255,255,255,.8); }
 :root.xp-dark.tcreme :is(#act-stats, #act-sorties) .note { color: #6E6A62 !important; }
 /* mes sorties */
-:root.xp-dark.tcreme #act-sorties .act { background: #fff; border: 1px solid #E6E1D6; box-shadow: none; border-radius: 20px; padding: 16px; }
-:root.xp-dark.tcreme #act-sorties .act.free { border-style: solid; }
-:root.xp-dark.tcreme #act-sorties .act-head span { font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #6E6A62; }
-:root.xp-dark.tcreme #act-sorties .act-head b { font: 500 20px/1.2 'Newsreader', Georgia, serif; color: #0C2036; }
-:root.xp-dark.tcreme #act-sorties .act-head small { color: #6E6A62; }
-:root.xp-dark.tcreme #act-sorties .act-tags span { background: transparent !important; color: #6E6A62 !important; border: 1px solid #DCD5C6; font-weight: 600; }
-:root.xp-dark.tcreme #act-sorties .act-tags .real { color: #2F7A4A !important; border-color: #BFDCC8; }
-:root.xp-dark.tcreme #act-sorties .stats { gap: 0; border: 1px solid #E6E1D6; border-radius: 14px; overflow: hidden; }
-:root.xp-dark.tcreme #act-sorties .stat { background: transparent; border-radius: 0; padding: 9px 10px; }
-:root.xp-dark.tcreme #act-sorties .stat:nth-child(3n+2), :root.xp-dark.tcreme #act-sorties .stat:nth-child(3n+3) { border-left: 1px solid #E6E1D6; } :root.xp-dark.tcreme #act-sorties .stat:nth-child(n+4) { border-top: 1px solid #E6E1D6; }
-:root.xp-dark.tcreme #act-sorties .stat span { color: #6E6A62; } :root.xp-dark.tcreme #act-sorties .stat b { color: #0C2036; }
-:root.xp-dark.tcreme #act-sorties .act-more { color: #6E6A62; } :root.xp-dark.tcreme #act-sorties .act-more strong { color: #0C2036; }
-:root.xp-dark.tcreme #act-sorties .act-foot .close { color: #C2642C; }
+:root.xp-dark.tcreme :is(#act-sorties, #so-body) .act { background: #fff; border: 1px solid #E6E1D6; box-shadow: none; border-radius: 20px; padding: 16px; }
+:root.xp-dark.tcreme :is(#act-sorties, #so-body) .act.free { border-style: solid; }
+:root.xp-dark.tcreme :is(#act-sorties, #so-body) .act-head span { font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #6E6A62; }
+:root.xp-dark.tcreme :is(#act-sorties, #so-body) .act-head b { font: 500 20px/1.2 'Newsreader', Georgia, serif; color: #0C2036; }
+:root.xp-dark.tcreme :is(#act-sorties, #so-body) .act-head small { color: #6E6A62; }
+:root.xp-dark.tcreme :is(#act-sorties, #so-body) .act-tags span { background: transparent !important; color: #6E6A62 !important; border: 1px solid #DCD5C6; font-weight: 600; }
+:root.xp-dark.tcreme :is(#act-sorties, #so-body) .act-foot .close { color: #C2642C; }
 /* flèche retour intégrée à la ligne « Activité » (sans contour), écran remonté */
-:root.xp-dark.tcreme #page-act:has(:is(#act-badges, #act-stats, #act-sorties):not([hidden])) #act-topbar { display: none; }
 :root.xp-dark.tcreme #page-act:has(:is(#act-badges, #act-stats, #act-sorties):not([hidden])) .xp { top: 20px; }
 :root.xp-dark.tcreme :is(#act-badges, #act-stats, #act-sorties) .xp-head { position: relative; }
 :root.xp-dark.tcreme :is(#act-badges, #act-stats, #act-sorties) .xp-head::before { padding-left: 24px; }
-.xp-kb { display: none; }
-:root.xp-dark.tcreme :is(#act-badges, #act-stats, #act-sorties) .xp-kb { display: flex; position: absolute; left: -10px; top: -4px; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: #0C2036; align-items: center; justify-content: center; cursor: pointer; }
-.xp-kb svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.xp-kb:focus-visible { outline: 2px solid #C2642C; outline-offset: -4px; border-radius: 10px; }
 /* badges d'une seule couleur : bleu nuit, picto cuivre, liseré crème */
 .bdg.bm:not(.off) { color: #E3A06C; background: radial-gradient(circle at 32% 24%, rgba(255,255,255,.14), rgba(255,255,255,0) 58%), linear-gradient(155deg, var(--b1), var(--b2)) !important; box-shadow: inset 0 0 0 1.5px rgba(247,243,234,.55), 0 0 0 1px rgba(14,42,71,.08); filter: none !important; }
 .bdg.bm:not(.off) svg { filter: none; stroke-width: 1.7; }
@@ -951,10 +926,10 @@ body {
 #sej.sjcx .wx2-n { color: #C2642C !important; }
 #sej.sjcx .s3-ban { border-color: #E6E1D6; }
 #sej.sjcx .sj-past:not([hidden]) { gap: 16px; padding-bottom: 6px !important; }
-#sej.sjcx .mj-s { border-left-color: #E6E1D6; } #sej.sjcx .mj-s svg { stroke: #0C2036; } #sej.sjcx .mj-s b { color: #0C2036; } #sej.sjcx .mj-s span { color: #6E6A62; }
-#sej.sjcx .mj-map { border-color: #E6E1D6; }
-#sej.sjcx .mj-peps h3 { color: #0C2036; } #sej.sjcx .mj-peps li { border-bottom-color: #E6E1D6; } #sej.sjcx .mj-peps b { color: #0C2036; } #sej.sjcx .mj-peps small { color: #6E6A62; }
-#sej.sjcx .mj-share { border-color: #0C2036; color: #0C2036; }
+:is(#sej.sjcx, #act-day) .mj-s { border-left-color: #E6E1D6; } :is(#sej.sjcx, #act-day) .mj-s svg { stroke: #0C2036; } :is(#sej.sjcx, #act-day) .mj-s b { color: #0C2036; } :is(#sej.sjcx, #act-day) .mj-s span { color: #6E6A62; }
+:is(#sej.sjcx, #act-day) .mj-map { border-color: #E6E1D6; }
+:is(#sej.sjcx, #act-day) .mj-peps h3 { color: #0C2036; } :is(#sej.sjcx, #act-day) .mj-peps li { border-bottom-color: #E6E1D6; } :is(#sej.sjcx, #act-day) .mj-peps b { color: #0C2036; } :is(#sej.sjcx, #act-day) .mj-peps small { color: #6E6A62; }
+:is(#sej.sjcx, #act-day) .mj-share { border-color: #0C2036; color: #0C2036; }
 #sej.sjcx #sej-end:empty, #sej.sjcx #sej-suite:empty, #sej.sjcx #sej-map[hidden] { display: none; }
 /* contenu posé directement sur le crème : plus de cadres blancs, seulement des filets */
 #sej.sjcx .wx2-w { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0; border-radius: 0; }
@@ -963,7 +938,7 @@ body {
 #sej.sjcx .s3-shop { margin-top: 6px; border: 0 !important; }
 #sej.sjcx #sej-sheet > #sej-tom:not([hidden]) { padding-bottom: 14px; }
 #sej.sjcx #sej-list { gap: 18px; }
-#sej.sjcx .mj-map { border: 0; }
+:is(#sej.sjcx, #act-day) .mj-map { border: 0; }
 /* ---------- Mon séjour : carte du jour sur fond crème, posée sur la photo ---------- */
 .sjc > .s2-day { margin: 10px -8px 0; }
 .sjc > .s2-day .dcard.dv, .sjc > .s2-day .dcard.dv.todo { background: #F7F3EA !important; border-radius: 26px 26px 0 0 !important; padding: 20px 20px 6px; color: #0C2036; box-shadow: 0 -8px 30px rgba(12,32,54,.18) !important; border: 0 !important; }
@@ -1319,7 +1294,6 @@ body {
 .s3-row > i { font-style: normal; font-size: 22px; color: rgba(255,255,255,.7); }
 #page-fav:has(.sj2) #sej-end { display: flex; flex-direction: column; gap: 16px; }
 #page-fav:has(.sj2) .sej-share { background: transparent; border-color: rgba(255,255,255,.4); color: #fff; }
-#page-fav:has(.sj2) .pa-first { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); } #page-fav:has(.sj2) .pa-first b, #page-fav:has(.sj2) .pa-first .sej-it-t b { color: #fff; } #page-fav:has(.sj2) .pa-first .sej-it { border-top-color: rgba(255,255,255,.1); }
 /* ---------- Explorer sombre (même interrupteur que Mon séjour immersif) ---------- */
 .fc-dots { display: none; }
 :root.xp-dark #page-xp:has(#xp-home:not([hidden])) { background: #0C2036; }
@@ -1892,7 +1866,6 @@ body {
 .shop-it { display: flex; align-items: center; } .shop-it > span:not(.pd-img) { flex: 1; min-width: 0; }
 #prod-sheet { z-index: 52; } #prod-sheet .sheet-panel { max-height: 92%; }
 .pd-x.pd-bk { right: auto; left: 14px; display: flex; align-items: center; justify-content: center; } .pd-bk svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.s4-lk { cursor: pointer; } .s4-lk:focus-visible { outline: 2px solid #C2642C; outline-offset: 2px; border-radius: 10px; }
 .pd-x { position: absolute; right: 14px; top: 14px; z-index: 2; background: #fff; box-shadow: 0 2px 8px rgba(14,42,71,.12); }
 .pd-body { padding: 6px 12px 0; gap: 0; }
 .pd-info { padding: 14px 6px 6px; }
@@ -2843,7 +2816,7 @@ button.frb:focus-visible { outline: 2px solid var(--mono); outline-offset: 4px; 
 :root.xp-dark .onb-head .onb-logo { visibility: hidden; }
 :root.xp-dark .onb-head { margin-bottom: 0 !important; }
 :root.xp-dark .onb-sub { margin: 10px 0 0 !important; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
-.onb-body { flex: 1 0 auto; margin: 26px -20px 0; padding: 26px 20px 120px; border-radius: 26px 26px 0 0; background: #F7F3EA; color: #0C2036; display: flex; flex-direction: column; gap: 12px; }
+.onb-body { flex: 1 0 auto; margin: 26px -20px 0; padding: 26px 20px 12px; border-radius: 26px 26px 0 0; background: #F7F3EA; color: #0C2036; display: flex; flex-direction: column; gap: 12px; }
 .onb-h-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :root.xp-dark .onb-body .onb-st, :root.xp-dark .onb-body .onb-sec > h2:not(.onb-h-sr) { margin: 0; font: 700 11.5px/1 var(--font); letter-spacing: .26em; text-transform: uppercase; color: #6E6A62; }
 :root.xp-dark .onb-body .onb-sec { margin: 0; gap: 12px; }
@@ -3158,13 +3131,132 @@ button.pl-od { cursor: pointer; }
 /* carte de guidage */
 :root.xp-dark.gcreme #phone #card { bottom: 0; padding-bottom: calc(4px + var(--tb-free)); }
 :root.xp-dark.gcreme #phone.tb-run #card { padding-bottom: 22px; }
-/* barre masquée : fiche dès que ses boutons sont affichés, guidage une fois l'itinéraire démarré */
-:root.xp-dark #phone:is(.tb-run, :has(#page-xp:not([hidden]) #xp-itin:not([hidden]) .cta-wrap:not(.cta-wait))) nav.tabbar { transform: translateY(calc(100% + var(--tb-b) + 30px)); opacity: 0; visibility: hidden; transition: transform .3s cubic-bezier(.4,0,.6,1), opacity .22s, visibility 0s .3s; }
-#phone:has(#page-xp:not([hidden]) #xp-itin:not([hidden]) .cta-wrap:not(.cta-wait)) .tb-veil { opacity: 0; }
+/* barre masquée : sur toute fiche itinéraire (version 640) et les pages de détail d'Activité (version 643), guidage une fois l'itinéraire démarré */
+:root.xp-dark #phone:is(.tb-run, :has(#page-xp:not([hidden]) #xp-itin:not([hidden])), :has(#page-act:not([hidden]) #act-main[hidden])) nav.tabbar { transform: translateY(calc(100% + var(--tb-b) + 30px)); opacity: 0; visibility: hidden; transition: transform .3s cubic-bezier(.4,0,.6,1), opacity .22s, visibility 0s .3s; }
+#phone:is(:has(#page-xp:not([hidden]) #xp-itin:not([hidden])), :has(#page-act:not([hidden]) #act-main[hidden])) .tb-veil { opacity: 0; }
+/* pages de détail d'Activité (Défis, fiche d'un défi, Statistiques, Mes sorties) : sans barre d'onglets, marge de bas de page réduite (version 643) */
+:root.xp-dark #phone #page-act:has(#act-main[hidden]) > .xp { padding-bottom: 28px; }
 :root.xp-dark #phone #page-xp:has(#xp-itin:not([hidden])) > .xp { padding-bottom: 16px; }
 :root.xp-dark #phone #xp-itin .cta-wrap { padding-bottom: 24px; }
 .share-toast { bottom: calc(var(--tb-free) + 4px); }
 .swipe-dim { bottom: 0; }
+
+/* ===================== version 630 ===================== */
+/* Défis, Statistiques, Mes sorties : plus de ligne « Activité », flèche de retour à gauche du titre */
+:root.xp-dark.tcreme :is(#act-badges, #act-stats, #act-sorties) .xp-head { padding-left: 50px; }
+:root.xp-dark.tcreme :is(#act-badges, #act-stats, #act-sorties) .xp-head::before { content: none; display: none; }
+/* panneau ouvert depuis un onglet : il passe devant la barre d'onglets */
+:root.xp-dark #phone .page:has(> :is(.bmodal, .sheet):not([hidden])) { z-index: 10; }
+/* fiche itinéraire : plus de bande crème en haut au défilement, seuls les boutons ronds restent */
+:root.xp-dark #phone #page-xp:has(#xp-itin:not([hidden]))::before { content: none !important; display: none !important; }
+/* jour sans itinéraire : « La Reco de Mono » en beige, « Choisir dans Explorer » en cuivre */
+:root.xp-dark #phone .dv-acts .dc-b[data-mono] { background: #E6E1D6 !important; color: #0C2036 !important; box-shadow: none !important; }
+:root.xp-dark #phone .dv-acts .dc-b[data-pick] { background: #C2642C !important; color: #fff !important; box-shadow: none !important; }
+/* Bienvenue : un seul domaine disponible, choisi d'office et non modifiable */
+#onb-dom-btn.fixed { cursor: default; opacity: 1; }
+#onb-dom-btn.fixed > svg { display: none; }
+/* Mon séjour : la feuille s'arrête 20 px au-dessus de la barre d'onglets ; espacements identiques sur tous les écrans */
+#sej.sjcx #sej-sheet.sj-sheet { padding-bottom: calc(var(--tb-h) + var(--tb-b) + 6px) !important; }
+#sej.sjcx #sej-sheet > #sej-past:not([hidden]), #sej.sjcx #sej-sheet > #sej-list:not([hidden]) { padding-bottom: 14px !important; }
+#sej.sjcx .wx2-n { margin-top: 12px; display: block; text-align: center; text-wrap: balance; }
+#sej.sjcx .wx2-n::before { display: inline-block; margin: 0 7px 0 0; vertical-align: -2px; }
+/* Activité (Défis, Statistiques, Mes sorties, fiche d'un défi) : retour dans un cercle, comme sur les fiches, fond crème légèrement transparent ; il reste visible au défilement */
+:root.xp-dark.tcreme #page-act:has(#act-main[hidden]) #act-topbar .tb-back { background: rgba(247,243,234,.78) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+:root.xp-dark.tcreme #page-act:has(:is(#act-badges, #act-stats, #act-sorties):not([hidden])) #act-topbar { transform: translateY(19px); }
+:root.xp-dark.tcreme #phone #page-act:has(:is(#act-badges, #act-stats, #act-sorties):not([hidden])) > .xp { top: 0; }
+:root.xp-dark.tcreme :is(#act-badges, #act-stats, #act-sorties) .xp-head { margin-top: 20px; }
+@media (prefers-reduced-transparency: reduce) { :root.xp-dark.tcreme #page-act:has(#act-main[hidden]) #act-topbar .tb-back { background: #F7F3EA !important; } }
+/* pépite verrouillée : le cadenas et toute la carte ouvrent le panneau d'achat */
+.pep-lock { cursor: pointer; } button.sl-ic { padding: 0; border: 0; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; } button.sl-ic:focus-visible { outline: 2px solid #C2642C; outline-offset: 3px; }
+/* fiche : changement de couleur des boutons ronds en douceur */
+#page-xp .xp-topbar :is(.tb-back, .heart.share) { transition: background-color .18s, color .18s; }
+@media (prefers-reduced-motion: reduce) { #page-xp .xp-topbar :is(.tb-back, .heart.share) { transition: none; } }
+/* panneau d'achat allégé (version 641) */
+.pw-lt .pw-opts { margin-top: 8px; }
+.pw-lt .pw-o { min-height: 68px; }
+.pw-rd { flex: none; width: 20px; height: 20px; box-sizing: border-box; border: 1.5px solid #A8A293; border-radius: 50%; background: #fff; }
+.pw-o[aria-checked="true"] .pw-rd { border: 6px solid #C2642C; }
+.pw-lt .pw-gar { font-size: 13px; line-height: 1.4; text-wrap: balance; }
+.pw-lt > .pw-rest { align-self: center; min-height: 44px; margin: -8px 0 -12px; padding: 0 12px; font: 400 13px/1 var(--font); text-underline-offset: 3px; }
+/* sortie d'un record (Statistiques) : panneau crème qui monte du bas, carte identique à Mes sorties (version 646) */
+#sortie-modal .so-k { display: block; margin: 0 0 -4px 2px; font: 700 11.5px/1 var(--font); letter-spacing: .26em; text-transform: uppercase; color: #6E6A62; }
+:root.xp-dark #sortie-modal h2::after { content: ''; display: block; width: 30px; height: 3px; margin-top: 12px; border-radius: 2px; background: #C2642C; }
+#sortie-modal .so-body { width: 100%; margin-top: 6px; }
+/* Mes sorties, Statistiques : texte et filet sous le titre alignés à gauche avec les cartes, sous le bouton de retour (version 647) */
+:root.xp-dark.tcreme :is(#act-stats, #act-sorties) .xp-head p { margin: 14px 0 0 -48px; }
+:root.xp-dark.tcreme :is(#act-stats, #act-sorties) .xp-head::after { margin-left: -48px; }
+/* Mes sorties (version 648) : filtres, titre plus grand, quatre chiffres sur une ligne sans cadre */
+:root.xp-dark.tcreme :is(#act-sorties, #so-body) .act { padding: 18px 16px 14px; gap: 0; }
+:root.xp-dark.tcreme :is(#act-sorties, #so-body) .act-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; align-items: center; } :root.xp-dark.tcreme :is(#act-sorties, #so-body) .act-head > div { display: contents; } :root.xp-dark.tcreme :is(#act-sorties, #so-body) .act-head > div > :is(b, small) { grid-column: 1 / -1; } :root.xp-dark.tcreme :is(#act-sorties, #so-body) .act-head > .act-tags { grid-column: 2; grid-row: 1; margin: -4px 0; }
+:root.xp-dark.tcreme :is(#act-sorties, #so-body) .act-head b { font: 500 24px/1.14 'Newsreader', Georgia, serif; text-wrap: balance; }
+:root.xp-dark.tcreme :is(#act-sorties, #so-body) .act-head small { font-size: 13px; font-weight: 400; }
+:root.xp-dark.tcreme :is(#act-sorties, #so-body) .act-tags { padding: 0; border: 0; }
+:root.xp-dark.tcreme :is(#act-sorties, #so-body) .act-tags > span { display: block; padding: 5px 10px; border: 0; border-radius: 12px; background: #F1ECE1 !important; font-size: 11.5px; letter-spacing: .08em; line-height: 1.2; white-space: nowrap; }
+.ak { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 16px; padding: 14px 0 0; border-top: 1px solid #E6E1D6; }
+.ak-s { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; text-align: center; }
+.ak-s + .ak-s { border-left: 1px solid #E6E1D6; }
+.ak-s svg { width: 22px; height: 22px; fill: none; stroke: #0C2036; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ak-s b { font: 500 20px/1.1 'Newsreader', Georgia, serif; color: #0C2036; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.ak-s b i { margin-left: 2px; font: 600 12px/1 var(--font); }
+.ak-s small { font-size: 12px; line-height: 1.2; color: #6E6A62; white-space: nowrap; letter-spacing: -.01em; }
+:root.xp-dark.tcreme :is(#act-sorties, #so-body) .act { padding-bottom: 16px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:root.xp-dark.tcreme #act-sorties .ssn { background: transparent; border: 1px solid #0C2036; color: #0C2036; } :root.xp-dark.tcreme #act-sorties .ssn[aria-pressed="true"] { background: #0C2036; color: #fff; }
+#act-sorties .ssn-bar { margin: -4px 0 0; padding: 2px 0 4px; overflow: visible; } #act-sorties .ssn { flex: 1 1 auto; padding: 0 8px; }
+@media (max-width: 374px) { :root.xp-dark.tcreme :is(#act-sorties, #so-body) .act-head span { letter-spacing: .07em; } :root.xp-dark.tcreme :is(#act-sorties, #so-body) .act-tags > span { letter-spacing: .03em; padding: 5px 8px; } #act-sorties .ssn-bar { gap: 5px; } #act-sorties .ssn { padding: 0 5px; font-size: 12.5px !important; } .ak-s b { font-size: 18px; } .ak-s b i { margin-left: 1px; } .ak-s small { font-size: 11.5px; letter-spacing: -.02em; } }
+/* carte d'une sortie : toute la carte ouvre la journée (version 651) */
+:root.xp-dark.tcreme :is(#act-sorties, #so-body) .act-head > div > b { grid-column: 1; grid-row: 2; }
+:root.xp-dark.tcreme :is(#act-sorties, #so-body) .ak-go { grid-column: 2; grid-row: 2; align-self: center; justify-self: end; font: 600 22px/1 var(--font); font-style: normal; color: #C2642C; }
+:root.xp-dark.tcreme :is(#act-sorties, #so-body) .act:active { background: #FCFAF5; } :root.xp-dark.tcreme :is(#act-sorties, #so-body) .act:focus-visible { outline: 2px solid #C2642C; outline-offset: 2px; }
+/* page d'une journée passée */
+:root.xp-dark.tcreme #phone #page-act:has(#act-day:not([hidden])) > .xp { top: 0; }
+:root.xp-dark.tcreme #page-act:has(#act-day:not([hidden])) #act-topbar { transform: translateY(19px); }
+#act-day { display: flex; flex-direction: column; gap: 20px; color: #0C2036; } #act-day[hidden] { display: none; }
+.dy-head { padding: 27px 2px 0; }
+.dy-k { display: flex; align-items: center; min-height: 42px; padding-left: 50px; font: 700 11.5px/1.3 var(--font); letter-spacing: .14em; text-transform: uppercase; color: #6E6A62; }
+.dy-head h1 { margin: 12px 0 0; font: 500 34px/1.08 'Newsreader', Georgia, serif; letter-spacing: -.01em; color: #0C2036; text-wrap: balance; }
+.dy-head p { margin: 8px 0 0; font-size: 15px; color: #6E6A62; }
+.dy-head > i { display: block; width: 30px; height: 3px; margin-top: 14px; border-radius: 2px; background: #C2642C; }
+/* chiffres de la journée sur fond de couleur principale (version 654) */
+#act-day .ak { margin: 0; padding: 18px 6px 17px; border: 0; border-radius: 20px; background: #0C2036; }
+#act-day .ak-s svg { stroke: #fff; } #act-day .ak-s b { color: #fff; } #act-day .ak-s small { color: rgba(255,255,255,.8); } #act-day .ak-s + .ak-s { border-left-color: rgba(255,255,255,.2); }
+.dy-acts { display: flex; flex-direction: column; gap: 6px; }
+.dy-it { align-self: center; min-height: 44px; padding: 0 14px; border: 0; background: none; font: 600 15px/1 var(--font); color: #C2642C; cursor: pointer; }
+/* image de partage (version 652) */
+.rc-in img { background: #F7F3EA; border-radius: 20px; }
+.recap-ov .rc-acts .cta { background: #C2642C !important; color: #fff !important; box-shadow: none !important; }
+.recap-ov .rc-save { height: 52px; border-radius: 26px; border: 1.5px solid rgba(255,255,255,.7); background: transparent; color: #fff; font: 600 16px/1 var(--font); }
+.recap-ov .rc-x { min-height: 44px; font-weight: 600; }
+/* Mes sorties : carnet de saison (version 653) */
+.ms-sea { padding: 18px 18px 16px; border-radius: 20px; background: #0C2036; color: #fff; } .ms-list + .ms-sea, .ms-big + .ms-sea { margin-top: 16px; }
+.ms-sea small { display: block; font: 700 11.5px/1 var(--font); letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+.ms-sea h2 { margin: 9px 0 0; font: 500 26px/1.1 'Newsreader', Georgia, serif; color: #fff; }
+.ms-sea div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 15px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.2); }
+.ms-sea p { margin: 0; text-align: center; font: 400 12px/1.35 var(--font); color: rgba(255,255,255,.8); } .ms-sea p + p { border-left: 1px solid rgba(255,255,255,.2); }
+.ms-sea b { display: block; margin-bottom: 2px; font: 500 22px/1.15 'Newsreader', Georgia, serif; color: #fff; white-space: nowrap; font-variant-numeric: lining-nums; } .ms-sea em { margin-left: 2px; font: 600 12px/1 var(--font); }
+.ms-big { overflow: hidden; border: 1px solid #E6E1D6; border-radius: 20px; background: #fff; }
+.ms-img { position: relative; height: 190px; background: #DFE6EE center 45% / cover no-repeat; } .ms-img canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.ms-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(12,32,54,.04) 28%, rgba(12,32,54,.84)); }
+.ms-t { position: absolute; left: 16px; right: 36px; bottom: 14px; z-index: 1; color: #fff; } .ms-t span { display: block; font: 700 11.5px/1.2 var(--font); letter-spacing: .13em; text-transform: uppercase; } .ms-t b { display: block; margin-top: 6px; font: 500 24px/1.1 'Newsreader', Georgia, serif; text-wrap: balance; } .ms-t i { position: absolute; right: -20px; bottom: 2px; font: 600 24px/1 var(--font); font-style: normal; }
+.ms-big .ak { margin: 0; padding: 14px 8px 15px; border: 0; }
+.ms-list { padding: 0 14px; border: 1px solid #E6E1D6; border-radius: 20px; background: #fff; }
+.ms-row { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 0; } .ms-row + .ms-row { border-top: 1px solid #E6E1D6; }
+.ms-row, .ms-big { cursor: pointer; -webkit-tap-highlight-color: transparent; } .ms-row:active { opacity: .7; } .ms-big:active { opacity: .92; } :is(.ms-row, .ms-big):focus-visible { outline: 2px solid #C2642C; outline-offset: 2px; border-radius: 16px; }
+.ms-th { width: 84px; height: 84px; overflow: hidden; border-radius: 14px; background: #DFE6EE center / cover no-repeat; } .ms-th canvas { display: block; width: 100%; height: 100%; }
+.ms-x span { display: block; font: 700 11px/1.2 var(--font); letter-spacing: .11em; text-transform: uppercase; color: #6E6A62; } .ms-x b { display: block; margin: 6px 0; font: 500 20px/1.12 'Newsreader', Georgia, serif; color: #0C2036; text-wrap: balance; } .ms-x p { margin: 0; font: 400 13px/1.35 var(--font); color: #6E6A62; } .ms-x strong { font-weight: 700; color: #0C2036; }
+.ms-row > i { font: 600 22px/1 var(--font); font-style: normal; color: #C2642C; }
+@media (max-width: 374px) { .ms-row { grid-template-columns: 72px minmax(0, 1fr) auto; gap: 11px; } .ms-th { width: 72px; height: 72px; } .ms-x p { font-size: 12.5px; letter-spacing: -.01em; } .ms-x b { font-size: 19px; } }
+/* fin de page : le contenu s'arrête 20 px au-dessus de la barre d'onglets, dans Explorer et Activité aussi (version 661) */
+:root.xp-dark #phone #page-xp:not(:has(#xp-itin:not([hidden]))) > .xp { padding-bottom: calc(var(--tb-free) + 2px); }
+#phone #act-main .a5-sheet { margin-bottom: 0 !important; padding-bottom: calc(var(--tb-free) + 2px) !important; }
+/* Dernières sorties, petits écrans : vignette réduite pour que le nom et les chiffres tiennent (version 662) */
+@media (max-width: 374px) { #act-main .a2-row .s3-th { width: 56px !important; min-width: 0 !important; height: 50px !important; flex-basis: 56px !important; } #act-main .a2-row { grid-template-columns: 56px 42px minmax(0, 1fr) auto !important; } }
+/* séjour terminé : partage et prochain séjour sous la carte (version 663) */
+#sej.sjcx .sjc > .s2-end { order: 4; display: flex; flex-direction: column; align-items: center; margin-top: 16px; }
+.s2-go { width: 100%; height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; border: 0; border-radius: 26px; background: #C2642C; color: #fff; font: 600 16px/1 var(--font); cursor: pointer; } .s2-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.s2-nx { height: 44px; margin-top: 4px; padding: 0 12px; border: 0; background: none; color: #E9A877; font: 600 15px/1 var(--font); cursor: pointer; } .s2-nx i { margin-left: 7px; font-style: normal; }
+#sej.sjcx .sjc:has(> .s2-end) > .s2-dots { margin-top: 16px; }
+:is(.s2-go, .s2-nx):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.s2-mk { font-family: var(--font); max-width: 34%; }
 </style>
 
 <div class="phone" id="phone">
@@ -3410,7 +3502,7 @@ button.pl-od { cursor: pointer; }
       <div class="bm-card lvl-card ctry-card chx" role="dialog" aria-modal="true" aria-labelledby="ctry-title">
         <button type="button" class="sum-x bm-x" aria-label="Fermer" data-cclose>×</button>
         <h2 id="ctry-title">Pays</h2>
-        <div class="ctry-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="ctry-q" placeholder="Rechercher un pays" aria-label="Rechercher un pays" autocomplete="off"></div>
+        <div class="ctry-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="ctry-q" placeholder="Rechercher un pays" aria-label="Rechercher un pays" autocomplete="off"></div>
         <div class="ctry-list" id="ctry-list" role="radiogroup" aria-labelledby="ctry-title"></div>
       </div>
     </div>
@@ -3434,6 +3526,7 @@ button.pl-od { cursor: pointer; }
       <div class="xp-view" id="act-stats" hidden></div>
       <div class="xp-view" id="act-sorties" hidden></div>
       <div class="xp-view" id="act-bdg" hidden></div>
+      <div class="xp-view" id="act-day" hidden></div>
     </div>
     <div class="bmodal" id="bmodal" hidden>
       <div class="bm-back" data-close></div>
@@ -3485,7 +3578,7 @@ button.pl-od { cursor: pointer; }
     <div class="bm-back" data-sfclose></div>
     <div class="bm-card lvl-card safe-card" role="dialog" aria-modal="true" aria-labelledby="safe-title">
       <button type="button" class="sum-x bm-x" aria-label="Fermer" data-sfclose>×</button>
-      <span class="safe-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5"/><path d="M12 17.3v.2"/></svg></span>
+      <span class="safe-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19Z"/><path d="M12 10v4.5M12 17.2v.3"/></svg></span>
       <h2 id="safe-title">Avant de partir</h2>
       <p class="bm-txt">Quelques règles pour skier en sécurité :</p>
       <ul class="safe-list">
@@ -3508,11 +3601,11 @@ button.pl-od { cursor: pointer; }
       <div class="cf-btns"><button type="button" class="danger" id="it-yes">Interrompre l’itinéraire</button><button type="button" class="sec" data-itclose>Continuer l’itinéraire</button></div>
     </div>
   </div>
-  <div class="bmodal free-modal" id="sortie-modal" hidden>
+  <div class="bmodal" id="sortie-modal" hidden>
     <div class="bm-back" data-soclose></div>
     <div class="bm-card so-card" role="dialog" aria-modal="true" aria-labelledby="so-title">
       <button type="button" class="sum-x bm-x" aria-label="Fermer" data-soclose>×</button>
-      <span class="bm-state ok" id="so-rec"></span>
+      <span class="so-k" id="so-rec"></span>
       <h2 id="so-title">Sortie</h2>
       <div id="so-body" class="so-body"></div>
     </div>
@@ -3534,7 +3627,7 @@ button.pl-od { cursor: pointer; }
   <nav class="tabbar" aria-label="Navigation principale">
     <button type="button" class="tab" data-tab="explorer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Explorer</span></button>
     <button type="button" class="tab" data-tab="favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9.3 15 1.8 1.8 3.6-3.6"/></svg><span>Mon séjour</span></button>
-    <button type="button" class="tab" data-tab="naviguer" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h6.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H16"/></svg><span>Naviguer</span></button>
+    <button type="button" class="tab" data-tab="naviguer" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19h7a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7h7"/></svg><span>Naviguer</span></button>
     <button type="button" class="tab" data-tab="activite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>Activité</span></button>
     <button type="button" class="tab" data-tab="compte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6"/></svg><span>Mon compte</span></button>
   </nav>
@@ -3569,12 +3662,12 @@ button.pl-od { cursor: pointer; }
       <h1 id="onb-title"></h1>
       <p class="onb-sub">Pour que Mono vous propose les meilleures recommandations, personnalisez votre compte en quelques clics.</p>
       <div class="onb-body"><h2 class="onb-st">Mon séjour</h2><div class="onb-grp">
-      <div class="onb-sec"><h2 class="onb-h-sr">Mon domaine</h2><button type="button" class="onb-sel" id="onb-dom-btn" aria-haspopup="dialog"><span class="stn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 19.5 9 8.5l3.6 6.1 2.4-3.6 6.5 8.5Z"/></svg></span><span class="onb-sel-t"><em class="onb-lbl">Domaine</em><b id="onb-dom-v"></b><small id="onb-dom-k"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button></div>
+      <div class="onb-sec"><h2 class="onb-h-sr">Mon domaine</h2><button type="button" class="onb-sel" id="onb-dom-btn" aria-haspopup="dialog"><span class="stn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 19.5 9 8l4 6.5 2.5-3.5 6 8.5Z"/></svg></span><span class="onb-sel-t"><em class="onb-lbl">Domaine</em><b id="onb-dom-v"></b><small id="onb-dom-k"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button></div>
       <div id="onb-after">
       <div class="onb-sec"><h2 class="onb-h-sr">Ma station de départ</h2><button type="button" class="onb-sel" id="onb-stn-btn" aria-haspopup="dialog"><span class="stn-ic" aria-hidden="true"></span><span class="onb-sel-t"><em class="onb-lbl">Station de départ</em><b id="onb-stn-v"></b><small id="onb-stn-k"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button></div>
       <div class="onb-sec" id="onb-pass-sec"><h2 class="onb-h-sr" id="onb-pass-t">Mon forfait</h2><button type="button" class="onb-sel" id="onb-pass-btn" aria-haspopup="dialog"><span class="stn-ic" aria-hidden="true"></span><span class="onb-sel-t"><em class="onb-lbl">Forfait</em><b id="onb-pass-v"></b><small id="onb-pass-k"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><div id="onb-pass" hidden></div></div>
       </div>
-      <div class="onb-sec"><h2 class="onb-h-sr">Mes dates de séjour</h2><button type="button" class="onb-sel" id="onb-dates-btn" aria-haspopup="dialog"><span class="stn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="onb-sel-t"><em class="onb-lbl">Dates de séjour <span class="onb-opt">(facultatif)</span></em><b id="onb-dates-v"></b><small id="onb-dates-k"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button></div>
+      <div class="onb-sec"><h2 class="onb-h-sr">Mes dates de séjour</h2><button type="button" class="onb-sel" id="onb-dates-btn" aria-haspopup="dialog"><span class="stn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="onb-sel-t"><em class="onb-lbl">Dates de séjour <span class="onb-opt">(facultatif)</span></em><b id="onb-dates-v"></b><small id="onb-dates-k"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button></div>
       </div>
       <div class="onb-sec"><h2>Mon niveau de ski</h2><div class="onb-lv" id="onb-lv" role="radiogroup" aria-label="Mon niveau de ski"></div></div>
       <div class="onb-sec"><h2 id="onb-notif-t">Notifications</h2><button type="button" class="onb-notif" role="switch" id="onb-notif" aria-checked="true" aria-labelledby="onb-notif-t onb-notif-d"><span id="onb-notif-d">Conditions et ouverture des pistes</span><span class="sw2" aria-hidden="true"></span></button></div>
@@ -4174,11 +4267,11 @@ const parts = L => L.parts || [L];
 const nLifts = arr => arr.reduce((a, st) => a + parts(st.lift).filter(q => !q.ref).length, 0);
 const ICONS = {
   chair: '<path d="M2 6 22 2"/><path d="M12 4v4H8v8.5h8.5V13"/>',
-  gondola: '<path d="M2 6 22 2"/><path d="M12 4v4"/><rect x="7" y="8" width="10" height="11" rx="2"/><path d="M7 13h10"/>',
+  gondola: '<path d="M3 6.5 21 3M12 4.8V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13.5h12"/>',
   drag: '<path d="M2 4l20 5"/><path d="M11 6.5V17"/><circle cx="11" cy="19" r="2"/>',
   bus: '<rect x="4" y="4" width="16" height="13" rx="2.5"/><path d="M4 11h16"/><path d="M8 17v2.5M16 17v2.5"/>',
   flag: '<path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/>',
-  ski: '<circle cx="15.5" cy="4.5" r="1.8"/><path d="M14 8 10 11.5l3.5 2.5-1.8 4.5"/><path d="M13.5 9l3.5 2.5 1.5 4"/><path d="M3 15.5l17.5 5"/>'
+  ski: '<circle cx="13.8" cy="4.4" r="1.9"/><path d="M10.8 7.9 6.2 10.9l4.8 2.7-1.7 3.7"/><path d="m10.8 7.9 3.3 2.8 4-1.2 3.6 7.2"/><path d="M2.4 14.7 15 19.3c1.2.4 2.2 0 2.7-1.1"/>'
 };
 const ICONS_ILL = {
   chair: '<path d="M2 6.2 22 1.8" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M11.2 4.6c1.6.6 1.9 2.3.8 3.9" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5.5 18.5v-5.2a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v5.2" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="7.6" y="14.2" width="8.8" height="3" rx="1" fill="#FF8A00"/><path d="M4.5 18.8h15" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
@@ -4187,7 +4280,7 @@ const ICONS_ILL = {
   cable: '<path d="M2 6.2 22 1.8" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 4.2 9.3 8.4M12 4.2l2.7 4.2" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="5" y="8.4" width="14" height="11" rx="2.6" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="5.9" y="15.2" width="12.2" height="3.5" rx="1.2" fill="#FF8A00"/><path d="M5 11.2h14M9.4 11.2v4M14.6 11.2v4" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
   bus: '<rect x="3.2" y="5" width="17.6" height="12.4" rx="3" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M3.2 10h17.6M8.6 5.2V10M14.4 5.2V10" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 12.4h16v3.4H4z" fill="#FF8A00"/><circle cx="7.8" cy="17.8" r="2" fill="#fff" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.2" cy="17.8" r="2" fill="#fff" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
   flag: '<path d="M6 21V3.8" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M6 4h11l-2.5 4L17 12H6Z" fill="#FF8A00" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
-  ski: '<circle cx="15.5" cy="4.5" r="1.8" fill="#FF8A00"/><path d="M14 8 10 11.5l3.5 2.5-1.8 4.5M13.5 9l3.5 2.5 1.5 4M3 15.5l17.5 5" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+  ski: '<circle cx="13.8" cy="4.4" r="1.9" fill="#FF8A00"/><path d="M10.8 7.9 6.2 10.9l4.8 2.7-1.7 3.7M10.8 7.9l3.3 2.8 4-1.2 3.6 7.2M2.4 14.7 15 19.3c1.2.4 2.2 0 2.7-1.1" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
 };
 const ICON_ILL_OF = { 'Téléphérique': 'cable' };
 /* les deux jeux de pictos cohabitent : l’apparence (Simple / Illustrée) choisit lequel s’affiche */
@@ -4414,11 +4507,11 @@ function renderSched() {
   const S = schedAt(step), d = Math.round(S.delay);
   if (step < 0) {
     el.className = 'rt-sched ov'; el.hidden = false;
-    el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Départ conseillé <b>${hhmm(S.P.start)}</b> · fin prévue <b>${hhmm(S.P.end)}</b>${S.P.lunch > 0 ? ' · pause déjeuner incluse' : ''}</span>`;
+    el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.5l3 2"/></svg><span>Départ conseillé <b>${hhmm(S.P.start)}</b> · fin prévue <b>${hhmm(S.P.end)}</b>${S.P.lunch > 0 ? ' · pause déjeuner incluse' : ''}</span>`;
   } else {
     const st = Math.abs(d) < 10 ? 'ok' : d < 0 ? 'early' : 'late', lbl = st === 'ok' ? 'Dans les temps' : st === 'early' ? `En avance de ${fmtMin(-d)}` : `En retard de ${fmtMin(d)}`;
     el.className = 'rt-sched ' + st; el.hidden = false;
-    el.innerHTML = `<span class="rs-clk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>${hhmm(S.now)}</span><span class="rs-plan">prévu ${hhmm(S.plan)}</span><b class="rs-pill">${lbl}</b>`;
+    el.innerHTML = `<span class="rs-clk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.5l3 2"/></svg>${hhmm(S.now)}</span><span class="rs-plan">prévu ${hhmm(S.plan)}</span><b class="rs-pill">${lbl}</b>`;
     el.setAttribute('aria-label', `Il est ${hhmm(S.now)}, passage prévu à ${hhmm(S.plan)} : ${lbl}`);
   }
   const lv = step < 0 ? (S.P.end > LIFT_CLOSE ? 'info' : 'ok') : S.level;
@@ -5113,7 +5206,7 @@ function lvWarn(d, it) {
   if (cnt.n.size) bits.push(`${cnt.n.size} passage${cnt.n.size > 1 ? 's' : ''} en noire`);
   if (cnt.r.size && r >= 2) bits.push(`${cnt.r.size} piste${cnt.r.size > 1 ? 's' : ''} rouge${cnt.r.size > 1 ? 's' : ''}`);
   if (ph.l === 'Soutenu' || ph.l === 'Intense') bits.push(`journée ${ph.l.toLowerCase()}`);
-  return `<div class="lv-warn" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.2M12 17.2v.1"/></svg><span><b>Au-dessus de votre niveau déclaré (${esc0(userLevel().toLowerCase())})</b>${bits.length ? esc0(bits.join(' · ').replace(/^./, c => c.toUpperCase())) + '. ' : ''}À tenter seulement si vous vous sentez à l’aise.</span></div>`;
+  return `<div class="lv-warn" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19Z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><span><b>Au-dessus de votre niveau déclaré (${esc0(userLevel().toLowerCase())})</b>${bits.length ? esc0(bits.join(' · ').replace(/^./, c => c.toUpperCase())) + '. ' : ''}À tenter seulement si vous vous sentez à l’aise.</span></div>`;
 }
 function itinPhys(mins, drop) {
   const e = drop / 1000 * 0.6 + mins / 60 * 0.5;
@@ -5171,7 +5264,7 @@ const itinMinutes = ti => ti.steps.reduce((a, x) => a + liftMin(x.lift) + skiMin
 const duOk = ti => !XF.du || (XF.du === 'half' ? itinMinutes(ti) < 240 : itinMinutes(ti) >= 240);
 let XF_OPEN = null, XF_BOUND = false;
 function applyXf() { renderHomeItins(); filterDomains(); }
-const XF_TOGGLES = { ac: '<span class="xd-wx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Accessibles</span>', nw: '<span>Reste à découvrir</span>', fv: '<span class="xd-wx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Favoris</span>', wx: '<span class="xd-wx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5a3.6 3.6 0 0 1 .3-7.2 4.8 4.8 0 0 1 9.2 1.3 3 3 0 0 1-.3 5.9Z"/><path d="M8.5 4.5 9 3M4 8.5l-1.4-.6M5.5 5.4 4.4 4.3"/></svg>Adapté à la météo</span>' };
+const XF_TOGGLES = { ac: '<span class="xd-wx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Accessibles</span>', nw: '<span>Reste à découvrir</span>', fv: '<span class="xd-wx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>Favoris</span>', wx: '<span class="xd-wx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5a3.6 3.6 0 0 1 .3-7.2 4.8 4.8 0 0 1 9.2 1.3 3 3 0 0 1-.3 5.9Z"/><path d="M8.5 4.5 9 3M4 8.5l-1.4-.6M5.5 5.4 4.4 4.3"/></svg>Adapté à la météo</span>' };
 function buildFilterBar(id, keys, st, apply, count) {
   const bar = $(id); if (!bar) return; const S = bar._st = st || bar._st || XF; bar._apply = apply || bar._apply || applyXf; if (count) bar._count = count; if (bar.childElementCount) return syncFilterBar();
   const countries = [...new Set(DOMAINS.concat(SOON).flatMap(d => [].concat(d.country || 'France')))];
@@ -5197,7 +5290,9 @@ function buildFilterBar(id, keys, st, apply, count) {
   bar._keys = keys; bar._reset = bar.querySelector('.xd-reset');
   syncFilterBar();
 }
-document.querySelector('#page-xp .xp').addEventListener('scroll', e => { const y = e.target.scrollTop, home = !$('xp-home').hidden; $('page-xp').classList.toggle('tb-solid', y > (home ? 24 : $('xp-itin').hidden && $('xp-detail').hidden ? 70 : 130));  }, { passive: true });
+document.querySelector('#page-xp .xp').addEventListener('scroll', e => { const y = e.target.scrollTop, home = !$('xp-home').hidden; /* fiche : les boutons ronds passent du vert translucide au crème quand la feuille crème (24 px avant le bas de la photo) arrive derrière eux */
+  const hero = !$('xp-itin').hidden && $('xp-itin').querySelector('.it2-hero'), tb = hero && document.querySelector('#page-xp .xp-topbar .tb-back').getBoundingClientRect();
+  $('page-xp').classList.toggle('tb-solid', hero ? hero.getBoundingClientRect().bottom - 24 <= tb.top + tb.height / 2 - 5 : y > (home ? 24 : $('xp-detail').hidden ? 70 : 130));  }, { passive: true });
 document.querySelector('#page-fav .xp').addEventListener('scroll', e => { $('page-fav').classList.toggle('tb-solid', e.target.scrollTop > 120); }, { passive: true });
 /* menus de la barre défilante : positionnés sous leur bouton, recalés au défilement */
 function placeXf() {
@@ -5446,7 +5541,7 @@ function itinMeta(it, noSteps) {
   const min = st.reduce((a, s) => a + liftMin(s.lift) + skiMin(s.runs.reduce((x, r) => x + r.l, 0)), 0);
   return `${fmtLen(ski)} de ski · ${noSteps ? '' : `${st.length} étapes · `}≈ ${fmtMin(min)}`;
 }
-const SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+const SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>';
 function shareToast(msg) { const t = $('share-toast'); t.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 2800); }
 async function shareItin(d, it) {
   try { localStorage.setItem(SHARE_KEY, String(shareCount() + 1)); } catch (e) {}
@@ -5464,11 +5559,11 @@ function shareBtn(d, it) {
 }
 /* carte de la liste « Tous les itinéraires » : visuel à gauche, infos clés à droite */
 /* infos communes aux cartes d’itinéraire (liste, recommandés, favoris) */
-const IC_CLK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>', IC_RT = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></svg>';
+const IC_CLK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.5l3 2"/></svg>', IC_RT = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19h7a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7h7"/></svg>';
 /* pictos des cartes : les mêmes que les chiffres clés de la fiche */
 const ICF = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-const ICF_T = ICF('<circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.5l3 2"/>'), ICF_D = ICF('<path d="M4 19.5 20 15"/><circle cx="15.5" cy="4.5" r="1.8"/><path d="m8 15.5 3-3.5-1.5-3 4.5-1.5 2 3.5 2.5 1"/>');
-const ICF_L = ICF('<path d="M3 6.5 21 3M12 4.8V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13.5h12"/>'), ICF_H = ICF('<path d="M2.5 19.5 9 8l4 6.5 2.5-3.5 6 8.5Z"/>');
+const ICF_T = ICF('<circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.5l3 2"/>'), ICF_D = ICF('<circle cx="13.8" cy="4.4" r="1.9"/><path d="M10.8 7.9 6.2 10.9l4.8 2.7-1.7 3.7"/><path d="m10.8 7.9 3.3 2.8 4-1.2 3.6 7.2"/><path d="M2.4 14.7 15 19.3c1.2.4 2.2 0 2.7-1.1"/>');
+const ICF_L = ICF('<path d="M3 6.5 21 3M12 4.8V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13.5h12"/>'), /* picto du dénivelé descendu, le même partout (version 655) */ ICF_H = ICF('<path d="M3.5 7l7.5 7.5 3-3 6.5 6.5"/><path d="M14.5 18h6v-6"/>');
 function itinInfo(d, it) {
   const L = LEVELS[it.level], m = L && META[L.t], mins = itinMinutes(it), ski = it.steps.reduce((a, x) => a + x.runs.reduce((y, r) => y + r.l, 0), 0);
   const lifts = nLifts(it.steps.filter(x => !isNav(x) && !isStart(x))), by = {};
@@ -5709,6 +5804,18 @@ function sejEntries(d, P) {
   });
   return out;
 }
+/* carte d'une journée : la hauteur s'adapte aux longs parcours pour que la vue ne déborde pas du relief (2048 unités) */
+function drawDayMap(cv, d, E) {
+  const q = stepsBox(E[0].it.steps), pad = Math.max(q[2] - q[0], q[3] - q[1]) * 0.08 + 20, S = 2048;
+  let w = Math.min(S, q[2] - q[0] + 2 * pad), h = Math.min(S, q[3] - q[1] + 2 * pad); const ar = Math.min(1.6, S / h); if (w / h < ar) w = h * ar; else h = Math.min(S, w / ar);
+  const cx = (q[0] + q[2]) / 2, cy = (q[1] + q[3]) / 2, x = Math.max(0, Math.min(S - w, cx - w / 2)), y = Math.max(0, Math.min(S - h, cy - h / 2));
+  cv.parentElement.style.aspectRatio = (w / h).toFixed(3); const W = cv.clientWidth || 340; drawSejMap(cv, d, E, W, W * h / w, null, null, [x, y, x + w, y + h]);
+}
+/* cadrage du bandeau « La carte de mon séjour » : relief collé au bord droit, centré en hauteur sur le jour choisi (version 663) */
+function bandBox(d, E, sel, W, H) {
+  const L = E.filter(e => e.iso === sel), q = (L.length ? L : E).reduce((a, e) => { const z = stepsBox(e.it.steps); return [Math.min(a[0], z[0]), Math.min(a[1], z[1]), Math.max(a[2], z[2]), Math.max(a[3], z[3])]; }, [1e9, 1e9, -1e9, -1e9]);
+  const w = 2048 / 0.74, h = w * H / W, y = Math.max(0, Math.min(2048 - h, (q[1] + q[3]) / 2 - h / 2)); return PLAN_ROT[d.id] ? [0, y, w, y + h] : [2048 - w, y, 2048, y + h];
+}
 function drawSejMap(cv, d, E, W, H, done, lw, bx) {
   const dpr = cv._dpr || 1; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); const ctx = cv.getContext('2d');
   let b = bx ? bx.slice() : E.length ? E.reduce((a, e) => { const q = stepsBox(e.it.steps); return [Math.min(a[0], q[0]), Math.min(a[1], q[1]), Math.max(a[2], q[2]), Math.max(a[3], q[3])]; }, [1e9, 1e9, -1e9, -1e9]) : [300, 300, 1748, 1748];
@@ -5720,7 +5827,8 @@ function drawSejMap(cv, d, E, W, H, done, lw, bx) {
     ctx.setTransform(SG * dpr, 0, 0, SG * dpr, RT ? W * dpr : 0, RT ? H * dpr : 0); if (SEL) ctx.clearRect(0, 0, W, H); else { ctx.fillStyle = '#EEF3F8'; ctx.fillRect(0, 0, W, H); }
     if (im.complete && im.naturalWidth) { const q = im.naturalWidth / 2048; ctx.globalAlpha = 0.9; ctx.drawImage(im, b[0] * q, b[1] * q, bw * q, bh * q, 0, 0, W, H); ctx.globalAlpha = 1; }
     if (SEL) { /* bandeau : le relief s’estompe sur ses bords dans le fond translucide */ ctx.setTransform(dpr, 0, 0, dpr, 0, 0); let x0 = -b[0] * k, x1 = (2048 - b[0]) * k; if (RT) [x0, x1] = [W - x1, W - x0]; x0 = Math.max(0, x0); x1 = Math.min(W, x1); const f = Math.min(46, (x1 - x0) / 3);
-      const g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(f / (x1 - x0), 'rgba(0,0,0,1)'); g.addColorStop(1 - f / (x1 - x0), 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      let g; if (cv._band) { /* bandeau de Mon séjour : relief jusqu'au bord droit, long fondu progressif à gauche */ g = ctx.createLinearGradient(x0, 0, x0 + W * 0.46, 0); for (let i = 0; i <= 10; i++) { const t = i / 10; g.addColorStop(t, `rgba(0,0,0,${(t * t * (3 - 2 * t)).toFixed(3)})`); } }
+      else { g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(f / (x1 - x0), 'rgba(0,0,0,1)'); g.addColorStop(1 - f / (x1 - x0), 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); }
       ctx.globalCompositeOperation = 'destination-in'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over'; }
     ctx.setTransform(SG * dpr * k, 0, 0, SG * dpr * k, RT ? (W + b[0] * k) * dpr : -b[0] * k * dpr, RT ? (H + b[1] * k) * dpr : -b[1] * k * dpr); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     const g = Math.max(0.6, Math.pow(1 / k, 0.85)) * (lw || 1), line = (p, c, w, dash) => { ctx.strokeStyle = c; ctx.lineWidth = w * g; ctx.setLineDash(dash ? dash.map(v => v * g) : []); ctx.stroke(new Path2D(p)); };
@@ -5774,26 +5882,49 @@ function openSejMap(d, E, title) {
 function closeSejMap() { const m = $('smap-full'); if (!m || m.hidden) return; m.hidden = true; const w = document.querySelector('#sej-map .sm-map'); if (w) w.focus({ preventScroll: true }); }
 /* ---------- récap du séjour en image (à partager) ---------- */
 function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+/* image de partage (version 652) : la carte en grand, une feuille crème avec le nom, quatre chiffres et le logo ; pour un séjour, la liste des journées */
 function makeRecap(d, P, tot, title, range, cb) {
-  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'), F = 'Manrope, system-ui, sans-serif';
-  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, TH('#0E2A47')); g.addColorStop(1, '#174A78'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  c.fillStyle = '#FF8A00'; c.font = `800 44px ${F}`; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText('mono', 72, 108);
-  c.fillStyle = 'rgba(255,255,255,.7)'; c.font = `700 30px ${F}`; c.textAlign = 'right'; c.fillText(range, W - 72, 106);
-  c.textAlign = 'left'; c.fillStyle = '#fff'; c.font = `800 72px ${F}`; c.fillText(title, 72, 210); c.font = `800 72px ${F}`; c.fillStyle = '#FFB866'; c.fillText(d.name, 72, 292);
-  const st = [[tot.pct + ' %', 'du domaine'], [dec(Math.round(tot.km)), 'km'], [nb(Math.round(tot.dm / 10) * 10), 'm de dénivelé'], [tot.ch || 0, (tot.ch || 0) > 1 ? 'défis réussis' : 'défi réussi']], tw = (W - 144 - 3 * 20) / 4;
-  st.forEach(([v, l], i) => { const x = 72 + i * (tw + 20); c.fillStyle = '#FF8A00'; rrect(c, x, 340, tw, 150, 28); c.fill(); c.fillStyle = TH('#0E2A47'); c.textAlign = 'center'; c.font = `800 56px ${F}`; c.fillText(String(v), x + tw / 2, 418); c.font = `700 24px ${F}`; c.fillText(l, x + tw / 2, 462); });
-  const E = sejEntries(d, P).filter(e => (!tot.iso || e.iso === tot.iso) && (e.st === 'Fait' || e.st === 'En cours')), m = document.createElement('canvas'); m._dpr = 1;
-  const outs = sejDays().filter(x => x.k <= 0 && (!tot.iso || x.iso === tot.iso)).map(x => ({ x, o: sejOuting(d, x.iso, x.k) })).filter(z => z.o && !z.o.rest);
-  drawSejMap(m, d, E.length ? E : sejEntries(d, P), 936, 500, () => {
-    c.save(); rrect(c, 72, 530, 936, 500, 36); c.clip(); c.drawImage(m, 72, 530); c.restore();
-    let y = 1090; outs.slice(0, 4).forEach(z => { const e = E.find(q => q.iso === z.x.iso), col = e ? e.col : 'rgba(255,255,255,.45)', nm = z.o.free ? 'Sortie libre' : z.o.it.name, day = (s => s.charAt(0).toUpperCase() + s.slice(1))(dayLbl(z.x.iso));
-      c.fillStyle = col; c.beginPath(); c.arc(90, y - 10, 13, 0, Math.PI * 2); c.fill();
-      c.textAlign = 'left'; c.fillStyle = 'rgba(255,255,255,.65)'; c.font = `700 26px ${F}`; c.fillText(day, 122, y); const dw = c.measureText(day).width;
-      c.fillStyle = '#fff'; c.font = `800 30px ${F}`; c.fillText(nm, 122 + Math.max(dw, 150) + 18, y); const nw = c.measureText(nm).width;
-      c.fillStyle = 'rgba(255,255,255,.65)'; c.font = `700 26px ${F}`; c.fillText(`${dec(Math.round(z.o.a.km * 10) / 10)} km`, 122 + Math.max(dw, 150) + 18 + nw + 18, y); y += 52; });
-    c.fillStyle = 'rgba(255,255,255,.55)'; c.font = `600 24px ${F}`; c.textAlign = 'center'; c.fillText('Itinéraires guidés · pépites · mono', W / 2, H - 40);
+  const W = 1080, H = 1350, M = 72, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  const SF = "Newsreader, Georgia, serif", TF = 'Manrope, system-ui, sans-serif', INK = TH('#0C2036'), GR = '#6E6A62', CU = '#C2642C', CR = '#F7F3EA';
+  const E = tot.ent ? tot.ent : sejEntries(d, P).filter(e => (!tot.iso || e.iso === tot.iso) && (e.st === 'Fait' || e.st === 'En cours')).map(e => tot.iso ? Object.assign({}, e, { col: CU }) : e);
+  const outs = tot.outs ? tot.outs : sejDays().filter(x => x.k <= 0 && (!tot.iso || x.iso === tot.iso)).map(x => ({ x, o: sejOuting(d, x.iso, x.k) })).filter(z => z.o && !z.o.rest);
+  const day = !!tot.iso, o0 = outs.length ? outs[0].o : {}, a0 = o0.a || {}, free = !o0.it || o0.free, list = day ? [] : outs.slice(0, 6), rows = Math.ceil(list.length / 2), MH = 830 - rows * 78;
+  /* texte en petites capitales espacées (letterSpacing n'existe pas partout) */
+  const caps = (t, x, y, px, sp, col) => { c.font = `700 ${px}px ${TF}`; c.fillStyle = col; c.textAlign = 'left'; [...t.toUpperCase()].forEach(ch => { c.fillText(ch, x, y); x += c.measureText(ch).width + sp; }); return x; };
+  const fit = (t, wt, fam, px, mn, w) => { let f = px; do { c.font = `${wt} ${f}px ${fam}`; f -= 2; } while (c.measureText(t).width > w && f >= mn); while (c.measureText(t).width > w && t.length > 4) t = t.replace(/.…?$/, '').trimEnd() + '…'; return t; };
+  const m = document.createElement('canvas'); m._dpr = 1; m._noN = true;
+  /* cadrage : le tracé reste dans la partie visible de la carte et la vue dans le relief */
+  const A = E.length ? E : sejEntries(d, P), S = 2048, q = A.length ? A.reduce((b, e) => { const r = stepsBox(e.it.steps); return [Math.min(b[0], r[0]), Math.min(b[1], r[1]), Math.max(b[2], r[2]), Math.max(b[3], r[3])]; }, [1e9, 1e9, -1e9, -1e9]) : [300, 300, 1748, 1748];
+  const RT = !!PLAN_ROT[d.id], vis = MH - 74, pad = Math.max(q[2] - q[0], q[3] - q[1]) * 0.07 + 20; let w = q[2] - q[0] + 2 * pad, h = q[3] - q[1] + 2 * pad; const ar = W / vis; if (w / h < ar) w = h * ar; else h = w / ar; if (w > S && S / ar >= q[3] - q[1] + 70) { w = S; h = S / ar; } /* à peine trop large : on réduit la marge plutôt que de laisser une bande */
+  let bx = (q[0] + q[2]) / 2 - w / 2, by = (q[1] + q[3]) / 2 - h / 2; if (w <= S) bx = Math.max(0, Math.min(S - w, bx)); const ex = h * MH / vis - h; if (RT) by -= ex; h += ex; /* la bande sous la feuille crème est ajoutée en bas de l'image (la carte est tournée comme le plan papier) */
+  const span = () => { const D = sejDays(); if (D.length < 2) return range; const f = (iso, o) => new Date(iso + 'T12:00').toLocaleDateString('fr-FR', o), a = D[0].iso, z = D[D.length - 1].iso; return `du ${a.slice(0, 7) === z.slice(0, 7) ? f(a, { day: 'numeric' }) : f(a, a.slice(0, 4) === z.slice(0, 4) ? { day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long', year: 'numeric' })} au ${f(z, { day: 'numeric', month: 'long', year: 'numeric' })}`; };
+  const paint = () => {
+    c.fillStyle = CR; c.fillRect(0, 0, W, H); c.drawImage(m, 0, 0, W, MH);
+    { /* parcours très étendu : le relief s'estompe dans le crème sur les côtés */ const k = W / w; let x0 = -bx * k, x1 = (S - bx) * k; if (RT) [x0, x1] = [W - x1, W - x0]; const fade = (a, b2, from, to) => { const g = c.createLinearGradient(a, 0, b2, 0); g.addColorStop(0, from); g.addColorStop(1, to); c.fillStyle = g; }, FW = 150, C0 = 'rgba(247,243,234,0)';
+      if (x0 > 0) { c.fillStyle = CR; c.fillRect(0, 0, x0 + 1, MH); fade(x0, x0 + FW, CR, C0); c.fillRect(x0, 0, FW, MH); } if (x1 < W) { c.fillStyle = CR; c.fillRect(x1 - 1, 0, W - x1 + 1, MH); fade(x1 - FW, x1, C0, CR); c.fillRect(x1 - FW, 0, FW, MH); }
+      if (x0 > 0 && x1 < W) { const g = c.createLinearGradient(0, MH - 150, 0, MH - 60); g.addColorStop(0, C0); g.addColorStop(1, CR); c.fillStyle = g; c.fillRect(0, MH - 150, W, 90); } }
+    const top = MH - 60; c.fillStyle = CR; rrect(c, 0, top, W, H - top + 80, 56); c.fill();
+    c.textBaseline = 'alphabetic'; let y = top + 82;
+    const when = day ? new Date(tot.iso + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : span();
+    caps(`${d.name} · ${when}`, M, y, 25, 4.5, GR); y += 88;
+    let nm = day ? (free ? 'Sortie libre' : o0.it.name) : `${title} ${/^Les /.test(d.name) ? 'aux ' + d.name.slice(4) : 'à ' + d.name}`;
+    nm = fit(nm, 500, SF, 78, 54, W - 2 * M); c.fillStyle = INK; c.textAlign = 'left'; c.fillText(nm, M, y); y += 38;
+    c.fillStyle = CU; rrect(c, M, y, 84, 8, 4); c.fill(); y += 92;
+    const np = day && !free ? (tot.p || itinPeps(d, o0.it).length) : 0, km = dec(Math.round((day ? a0.km || 0 : tot.km) * 10) / 10), dm = nb(Math.round((day ? a0.dm || 0 : tot.dm) / 10) * 10);
+    const st = day ? [[km, 'km', 'Distance'], [dm, 'm', 'Dénivelé −'], np ? [String(np), '', np > 1 ? 'Pépites' : 'Pépite'] : [fmtH(Math.round(a0.ski || 0)), '', 'Temps de ski'], [fmtH(Math.round(a0.dur || 0)), '', 'Durée totale']]
+      : [[String(outs.length), '', outs.length > 1 ? 'Sorties' : 'Sortie'], [dec(Math.round(tot.km)), 'km', 'Distance'], [dm, 'm', 'Dénivelé −'], [String(tot.pct), '%', 'du domaine']];
+    const tw = (W - 2 * M) / 4;
+    st.forEach(([v, u, l], i) => { const cx = M + tw * (i + 0.5); c.textAlign = 'left'; let f = 56, vw, uw; do { c.font = `500 ${f}px ${SF}`; vw = c.measureText(v).width; c.font = `600 28px ${TF}`; uw = u ? c.measureText(u).width + 8 : 0; f -= 2; } while (vw + uw > tw - 24 && f > 36);
+      const x = cx - (vw + uw) / 2; c.fillStyle = INK; c.font = `500 ${f + 2}px ${SF}`; c.fillText(v, x, y); if (u) { c.font = `600 28px ${TF}`; c.fillText(u, x + vw + 8, y); }
+      c.textAlign = 'center'; c.fillStyle = GR; c.font = `500 26px ${TF}`; c.fillText(l, cx, y + 44); if (i) { c.fillStyle = '#DDD6C8'; c.fillRect(M + tw * i - 1, y - 50, 2, 100); } });
+    y += 124;
+    list.forEach((k, i) => { const e = E.find(r => r.iso === k.x.iso), x = M + (i % 2) * ((W - 2 * M) / 2 + 10), yy = y + Math.floor(i / 2) * 78; c.fillStyle = e ? e.col : '#B9B2A4'; c.beginPath(); c.arc(x + 10, yy + 9, 10, 0, Math.PI * 2); c.fill();
+      caps(new Date(k.x.iso + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric' }), x + 38, yy, 19, 3, GR); const t = fit(k.o.free ? 'Sortie libre' : k.o.it.name, 500, SF, 32, 26, (W - 2 * M) / 2 - 52); c.fillStyle = INK; c.textAlign = 'left'; c.fillText(t, x + 38, yy + 35); });
+    const lg = document.querySelector('.wc-logo3'); if (lg && lg.naturalWidth) { const lh = 112, lw = lh * lg.naturalWidth / lg.naturalHeight; c.drawImage(lg, (W - lw) / 2, H - 48 - lh, lw, lh); }
     cb(cv);
-  }, 2.2);
+  };
+  const F = document.fonts && document.fonts.load ? Promise.all(['500 78px Newsreader', '500 26px Manrope', '600 28px Manrope', '700 25px Manrope'].map(f => document.fonts.load(f).catch(() => {}))) : Promise.resolve();
+  Promise.race([F, new Promise(r => setTimeout(r, 1500))]).then(() => drawSejMap(m, d, A, W, MH, paint, 2.4, [bx, by, bx + w, by + h]));
 }
 function openRecap(d, P, tot, title, range) {
   let m = $('recap-ov');
@@ -5801,14 +5932,14 @@ function openRecap(d, P, tot, title, range) {
     m.innerHTML = '<div class="bm-back" data-rx></div><div class="rc-in"><img alt="Récap du séjour"><div class="rc-acts"><button type="button" class="cta rc-share">Partager l’image</button><button type="button" class="rc-save" hidden>Enregistrer l’image</button><button type="button" class="rc-x" data-rx>Fermer</button></div></div>';
     $('phone').appendChild(m); m.querySelectorAll('[data-rx]').forEach(e => e.addEventListener('click', () => { m.hidden = true; const b = document.querySelector('.sej-share'); if (b) b.focus({ preventScroll: true }); }));
     addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) m.hidden = true; }); }
-  const img = m.querySelector('img'); img.removeAttribute('src'); m.hidden = false;
+  const img = m.querySelector('img'); img.removeAttribute('src'); img.alt = tot.iso ? 'Image de ma journée à partager' : 'Image de mon séjour à partager'; const FN = tot.iso ? 'mono-journee.png' : 'mono-sejour.png'; m.hidden = false;
   makeRecap(d, P, tot, title, range, cv => {
     const url = cv.toDataURL('image/png'); img.src = url; cv.toBlob(bl => { m._blob = bl; });
     const sv = m.querySelector('.rc-save'); sv.hidden = true;
     (window.claude && claude.use ? claude.use('downloads') : Promise.resolve(null)).then(dl => { if (!dl) return; sv.hidden = false;
-      sv.onclick = async () => { if (!m._blob) return; try { await dl.save({ filename: 'mono-sejour.png', data: m._blob }); } catch (e) { const c = e && e.code; if (c === 'declined') return; if (c === 'rate_limited') return shareToast('Patientez un instant puis réessayez.'); if (c === 'host_unavailable') { sv.hidden = true; return shareToast('Ouvrez la maquette dans un navigateur pour enregistrer l’image.'); } sv.hidden = true; shareToast('Enregistrement indisponible ici.'); } }; }).catch(() => {});
-    m.querySelector('.rc-share').onclick = () => cv.toBlob(async bl => { const f = new File([bl], 'mono-sejour.png', { type: 'image/png' });
-      try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Mon séjour Mono' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+      sv.onclick = async () => { if (!m._blob) return; try { await dl.save({ filename: FN, data: m._blob }); } catch (e) { const c = e && e.code; if (c === 'declined') return; if (c === 'rate_limited') return shareToast('Patientez un instant puis réessayez.'); if (c === 'host_unavailable') { sv.hidden = true; return shareToast('Ouvrez la maquette dans un navigateur pour enregistrer l’image.'); } sv.hidden = true; shareToast('Enregistrement indisponible ici.'); } }; }).catch(() => {});
+    m.querySelector('.rc-share').onclick = () => cv.toBlob(async bl => { const f = new File([bl], FN, { type: 'image/png' });
+      try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: tot.iso ? 'Ma journée avec Mono' : 'Mon séjour avec Mono' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
       shareToast(m.querySelector('.rc-save').hidden ? 'Partage d’image indisponible ici.' : 'Partage d’image indisponible ici : utilisez « Enregistrer l’image ».'); });
     m.querySelector('.rc-share').focus({ preventScroll: true });
   });
@@ -5861,7 +5992,7 @@ function renderJournal(d, P) {
   const ST = (c, t) => `<em class="dc-st ${c}">${t}</em>`;
   const img = (dd, it, extra) => { const ph = !it.free && photoOf(dd, it), ill = !it.free && illOf(dd, it); jobs.push({ dd, it }); return `<span class="fc-img dc-img"${ph ? ` data-ph="${ph}"` : ''}${ill ? ` data-ill="${ill}"` : ''} data-j="${jobs.length - 1}">${extra || ''}</span>`; };
   const real = o => `<span class="dc-real">${dec(Math.round(o.a.km * 10) / 10)} km<i></i>${nb(o.a.dm)} m ↓<i></i>${fmtH(o.a.dur)}${o.peps ? `<i></i>${o.peps} pépite${o.peps > 1 ? 's' : ''}` : ''}</span>`;
-  const IC = { moon: '<path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10Z"/>', spark: '<path d="M12 3.5 13.8 9 19.5 10.5 13.8 12 12 17.5 10.2 12 4.5 10.5 10.2 9z"/>', flag: '<path d="M6 21V4M6 4.5h11l-2.5 4 2.5 4H6"/>' };
+  const IC = { moon: '<path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10Z"/>', spark: '<path d="M12 3.5 13.8 9 19.5 10.5 13.8 12 12 17.5 10.2 12 4.5 10.5 10.2 9z"/>', flag: '<path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/>' };
   const blank = (ic, t, sub) => `<div class="dc-empty"><span class="dc-eic" aria-hidden="true"><svg viewBox="0 0 24 24">${IC[ic]}</svg></span><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
   /* cartes épurées : la photo occupe toute la carte, l’essentiel en surimpression, une seule action */
   const SH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>';
@@ -5883,7 +6014,7 @@ function renderJournal(d, P) {
         if (x.k >= 0) { const PL = itinPlan(p.it); extra = `<span class="dv-tm">Départ conseillé ${hm(PL.start)} · fin vers ${hm(Math.round(PL.end / 5) * 5)}</span>`; }
         cta = isT ? `<button type="button" class="dv-cta" data-start="${p.it.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>C’est parti</button>` : ''; }
       else { cls = 'todo';
-        return `<article class="dcard dv todo" data-iso="${x.iso}" role="listitem" aria-label="${lbl} ${sub}, pas encore d’itinéraire"><span class="dv-tday">${lbl}</span><div class="dv-empty"><span class="dv-plus" aria-hidden="true">+</span><b>Pas encore d’itinéraire</b></div><div class="dv-acts"><button type="button" class="dc-b" data-mono="${x.iso}">La Reco de Mono</button><button type="button" class="dc-b alt" data-pick="${x.iso}">Choisir dans Explorer</button></div></article>`; } }
+        return `<article class="dcard dv todo" data-iso="${x.iso}" role="listitem" aria-label="${lbl} ${sub}, pas encore d’itinéraire"><span class="dv-tday">${lbl}</span><div class="dv-empty"><span class="dv-plus" aria-hidden="true">+</span><b>Pas encore d’itinéraire</b></div><div class="dv-acts"><button type="button" class="dc-b alt" data-pick="${x.iso}">Choisir dans Explorer</button><button type="button" class="dc-b" data-mono="${x.iso}">La Reco de Mono</button></div></article>`; } }
     else { cls = 'none'; return `<article class="dcard dv todo none" data-iso="${x.iso}" role="listitem" aria-label="${lbl} ${sub}, pas de sortie"><span class="dv-tday">${lbl}</span><div class="dv-empty"><b>Pas de sortie</b></div></article>`; }
     return `<article class="dcard dv ${cls}" data-iso="${x.iso}" role="listitem" aria-label="${lbl} ${sub} : ${esc(name)}">${bg}<span class="dv-shade" aria-hidden="true"></span>${open ? `<button type="button" class="dv-open" ${open} aria-label="Voir ${esc(name)}"></button>` : ''}<div class="dv-top"><span class="dv-day">${lbl}${cls === 'done' && x.k < 0 ? '<em class="dv-ok dv-okt">✓ Skié</em>' : ''}</span><span class="dv-icons">${icons}</span></div><div class="dv-bot"><b class="dv-n">${esc(name)}</b>${extra}<span class="dv-m">${line}</span>${cta}</div></article>`;
   };
@@ -5895,7 +6026,7 @@ function renderJournal(d, P) {
   /* le bouton s’adapte : jours libres à remplir, propositions à renouveler, ou tout reprogrammer */
   const reIsos = futs.filter(x => { const p = dayEntry(d, x.iso); return !p || p.by === 'mono'; }).map(x => x.iso), allIsos = futs.filter(x => !(SEJ.rest || {})[x.iso]).map(x => x.iso);
   const sgMode = empt.length ? 'fill' : reIsos.length ? 're' : 'all', banner = ACC_PREFS.vision && gen && empt.length >= 2, sgLbl = sgMode === 'fill' ? (empt.length === futs.length ? (empt.length > 1 ? `Planifier mes ${empt.length} jours avec Mono` : 'Planifier ma journée avec Mono') : (empt.length > 1 ? `Planifier mes ${empt.length} jours libres avec Mono` : 'Planifier mon jour libre avec Mono')) : sgMode === 're' ? 'Voir d’autres propositions de Mono' : 'Tout replanifier avec Mono';
-  const stayEnd = m !== 'season' && days.length > 1 && days[days.length - 1].k <= 0;
+  const ended = m !== 'season' && days.length > 0 && days[days.length - 1].k < 0; /* séjour terminé (version 663) : l'en-tête le dit, le partage et le prochain séjour sont sous la carte */
   const rib = days.map((x, i) => { const o = x.k < 0 ? sejOuting(d, x.iso, x.k) : x.k === 0 ? sejOuting(d, x.iso, 0) : null, isT = x.k === 0, dt = new Date(x.iso + 'T12:00');
     const st = isT ? 'now' : o && o.rest ? 'rest' : o ? 'done' : x.k < 0 ? 'rest' : SEJ.rest && SEJ.rest[x.iso] ? 'rest' : 'fut', wd = dt.toLocaleDateString('fr-FR', { weekday: 'short' }).charAt(0).toUpperCase();
     const full = dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }), what = isT ? 'aujourd’hui' : st === 'done' ? 'skié' : st === 'rest' ? 'repos' : 'à venir';
@@ -5908,23 +6039,25 @@ function renderJournal(d, P) {
     const nd = days.length, subline = m === 'season' ? 'Toute la saison' : nd > 1 ? `Du ${new Date(days[0].iso + 'T12:00').getDate()}${days[0].iso.slice(0, 7) !== days[nd - 1].iso.slice(0, 7) ? ' ' + new Date(days[0].iso + 'T12:00').toLocaleDateString('fr-FR', { month: 'long' }) : ''} au ${fmtD(days[nd - 1].iso)}` : fmtD(days[0].iso);
     const x0 = days.find(x => x.iso === DC_ISO) || days[0], ST2 = (ic, v, l) => `<div class="s2-s"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><b>${v}</b><span>${l}</span></div>`;
     td.innerHTML = `<section class="sj2${PAST ? ' sj-pastsel' : ''} sjc" aria-label="Mon séjour">
-      <div class="s2-head"><div><small>Mon séjour</small><button type="button" class="s2-dom" aria-haspopup="dialog" aria-label="Domaine skiable : ${esc(d.name)}. Changer"><h1>${esc(d.name)}</h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><p>${subline}</p></div><span class="s2-ic">${tot.n ? `<button type="button" class="s2-b" data-share-all aria-label="Partager mon séjour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg></button>` : ''}<button type="button" class="s2-b sb-mod" aria-label="Mes dates de séjour"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></button></span></div>
+      <div class="s2-head"><div><small>${ended ? 'Séjour terminé' : 'Mon séjour'}</small><button type="button" class="s2-dom" aria-haspopup="dialog" aria-label="Domaine skiable : ${esc(d.name)}. Changer"><h1>${esc(d.name)}</h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><p>${subline}</p></div><span class="s2-ic">${tot.n && !ended ? `<button type="button" class="s2-b" data-share-all aria-label="Partager mon séjour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg></button>` : ''}<button type="button" class="s2-b sb-mod" aria-label="Mes dates de séjour"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></button></span></div>
       <div class="s2-rib${days.length > 7 ? ' wrap' : ''}" role="group" aria-label="Jours du séjour">${rib}</div>
-      <div class="s2-stats">${ST2('<path d="M2.5 19 9 8l3.5 6 2.5-3.5L21.5 19Z"/>', tot.pct + ' %', 'du domaine')}${ST2('<circle cx="6" cy="18" r="2"/><path d="M8 18h6.5a3 3 0 0 0 0-6h-5a3 3 0 0 1 0-6H16"/><path d="M18 3.5a2.2 2.2 0 0 1 2.2 2.2c0 1.7-2.2 3.8-2.2 3.8s-2.2-2.1-2.2-3.8A2.2 2.2 0 0 1 18 3.5Z"/>', dec(Math.round(tot.km)) + ' km', 'parcourus')}${ST2('<path d="M3 17 9.5 10.5l4 4L21 7"/><path d="M15.5 7H21v5.5"/>', nb(Math.round(tot.dm / 10) * 10) + ' m', 'de dénivelé')}${ST2('<path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 3.4M16 6h2.5a2.5 2.5 0 0 1-2.6 3.4M12 13v4M8.5 20h7M10 17h4"/>', tot.ch, 'défi' + (tot.ch > 1 ? 's' : '') + ' réussi' + (tot.ch > 1 ? 's' : ''))}</div>
-      ${PAST ? '' : '<!--'}<button type="button" class="s2-map" aria-label="La carte du séjour : ouvrir en plein écran"><canvas aria-hidden="true"></canvas><span class="s2-mk" aria-hidden="true">La carte de mon séjour</span><span class="s2-mo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></svg></span></button>${PAST ? '' : '-->'}
+      <div class="s2-stats">${ST2('<path d="M2.5 19.5 9 8l4 6.5 2.5-3.5 6 8.5Z"/>', tot.pct + ' %', 'du domaine')}${ST2('<circle cx="13.8" cy="4.4" r="1.9"/><path d="M10.8 7.9 6.2 10.9l4.8 2.7-1.7 3.7"/><path d="m10.8 7.9 3.3 2.8 4-1.2 3.6 7.2"/><path d="M2.4 14.7 15 19.3c1.2.4 2.2 0 2.7-1.1"/>', dec(Math.round(tot.km)) + ' km', 'parcourus')}${ST2('<path d="M3.5 7l7.5 7.5 3-3 6.5 6.5"/><path d="M14.5 18h6v-6"/>', nb(Math.round(tot.dm / 10) * 10) + ' m', 'de dénivelé')}${ST2('<path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 3.4M16 6h2.5a2.5 2.5 0 0 1-2.6 3.4M12 13v4M8.5 20h7M10 17h4"/>', tot.ch, 'défi' + (tot.ch > 1 ? 's' : '') + ' réussi' + (tot.ch > 1 ? 's' : ''))}</div>
+      ${PAST ? '' : '<!--'}<button type="button" class="s2-map" aria-label="La carte du séjour : ouvrir en plein écran"><canvas aria-hidden="true"></canvas><span class="s2-mk" aria-hidden="true">La carte de mon séjour</span><span class="s2-mo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></svg></span></button>${PAST ? '' : '-->'}
+      ${ended ? `<div class="s2-end">${tot.n ? `<button type="button" class="s2-go" data-share-all><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>Partager mon séjour</button>` : ''}<button type="button" class="s2-nx" data-next aria-haspopup="dialog">Préparer mon prochain séjour<i aria-hidden="true">›</i></button></div>` : ''}
       <div class="s2-day" aria-live="polite">${card(x0)}</div>
       <div class="s2-dots" role="tablist" aria-label="Changer de jour">${days.map((x, i) => `<button type="button" role="tab" class="s2-dot${x.iso === x0.iso ? ' on' : ''}" data-dot="${i}" aria-selected="${x.iso === x0.iso}" aria-label="${esc(dayLbl(x.iso))}"></button>`).join('')}</div>
     </section>
-    ${tot.n && stayEnd ? `<div class="sh-card"><span class="sh-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg></span><span><b>${days.length && days[days.length - 1].k < 0 ? 'Votre séjour est terminé !' : 'Dernier jour de votre séjour'}</b><small>${tot.n} sortie${tot.n > 1 ? 's' : ''} · ${dec(Math.round(tot.km))} km · ${tot.pct} % du domaine</small></span><button type="button" class="sh-go" data-share-all>Partager</button></div>` : ''}
+    
     ${banner ? `<button type="button" class="sg-go sg-bar"><span><b>Laissez Mono planifier ${empt.length > 1 ? `vos ${empt.length} jours` : 'votre journée'}</b><small>Itinéraires choisis selon vos envies</small></span><i aria-hidden="true">›</i></button>` : ''}`;
   }
   td.querySelector('.sb-mod').addEventListener('click', () => openCal(days));
+  { const nx = td.querySelector('[data-next]'); if (nx) nx.addEventListener('click', () => openCal(days, { ok: r => { if (!r.a || !r.b) return; SEJ.mode = 'dates'; SEJ.start = r.a; SEJ.end = r.b; saveSej(); DC_ISO = null; buildSejour(); $('page-fav').querySelector('.xp').scrollTop = 0; } })); }
   /* carrousel ↔ pastilles : toucher un jour fait défiler, faire défiler allume le jour */
   const pills = [...td.querySelectorAll('[data-rb]')];
   { const sj = td.querySelector('.sj2'), xp = $('page-fav').querySelector('.xp'), go = iso => { DC_ISO = iso; renderJournal(d, P); const dd = td.querySelector('.s2-day'); if (dd) { dd.classList.remove('in'); void dd.offsetWidth; dd.classList.add('in'); } };
     /* plus d'image de fond plein écran : le bandeau bleu nuit prend sa hauteur naturelle, la feuille crème suit les chiffres */
     { const bm = td.querySelector('.s2-map'), E = sejEntries(d, P); if (!bm) {} else if (!E.length) bm.hidden = true; else { const cv = bm.querySelector('canvas'); cv._dpr = Math.min(2, devicePixelRatio || 1); cv._sel = DC_ISO; cv._noN = true; bm.classList.toggle('sm', xp.clientHeight < 700);
-      requestAnimationFrame(() => drawSejMap(cv, d, E, cv.clientWidth || 340, cv.clientHeight || 100)); bm.addEventListener('click', () => openSejMap(d, E)); } }
+      cv._band = true; requestAnimationFrame(() => { const W = cv.clientWidth || 340, H = cv.clientHeight || 100; drawSejMap(cv, d, E, W, H, null, null, bandBox(d, E, DC_ISO, W, H)); }); bm.addEventListener('click', () => openSejMap(d, E)); } }
     pills.forEach((b, i) => b.addEventListener('click', () => go(days[i].iso)));
     td.querySelectorAll('[data-dot]').forEach(b => b.addEventListener('click', () => go(days[+b.dataset.dot].iso)));
     window.SEJ_GO = dir => { const i = days.findIndex(x => x.iso === DC_ISO), j = Math.max(0, Math.min(days.length - 1, i + dir)); if (j !== i) go(days[j].iso); };
@@ -6003,15 +6136,15 @@ function renderPastDay(d, x, back) {
   const peps = o.it && !o.free ? itinPeps(d, o.it) : [];
   const S = (ic, v, l) => `<div class="mj-s"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><b>${v}</b><span>${l}</span></div>`;
   const stats = S('<circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.5l3 2"/>', fmtH(Math.round(a.dur || 0)), 'Durée')
-    + S('<path d="M4 19.5 20 15"/><circle cx="15.5" cy="4.5" r="1.8"/><path d="m8 15.5 3-3.5-1.5-3 4.5-1.5 2 3.5 2.5 1"/>', dec(Math.round((a.km || 0) * 10) / 10) + ' km', 'Distance')
-    + S('<path d="M2.5 19.5 9 8l4 6.5 2.5-3.5 6 8.5Z"/>', nb(Math.round((a.dm || 0) / 10) * 10) + ' m', 'Dénivelé −')
-    + (a.lifts ? S('<path d="M3 6.5 21 3M12 4.8V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13.5h12"/>', a.lifts, 'Remontées') : S('<path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12Z"/>', fmtH(Math.round(a.ski || 0)), 'Temps de ski'));
+    + S('<circle cx="13.8" cy="4.4" r="1.9"/><path d="M10.8 7.9 6.2 10.9l4.8 2.7-1.7 3.7"/><path d="m10.8 7.9 3.3 2.8 4-1.2 3.6 7.2"/><path d="M2.4 14.7 15 19.3c1.2.4 2.2 0 2.7-1.1"/>', dec(Math.round((a.km || 0) * 10) / 10) + ' km', 'Distance')
+    + S('<path d="M3.5 7l7.5 7.5 3-3 6.5 6.5"/><path d="M14.5 18h6v-6"/>', nb(Math.round((a.dm || 0) / 10) * 10) + ' m', 'Dénivelé −')
+    + (a.lifts ? S('<path d="M3 6.5 21 3M12 4.8V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13.5h12"/>', a.lifts, 'Remontées') : S('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5 15 10.5M9.5 2.8h5M12 2.8V6"/>', fmtH(Math.round(a.ski || 0)), 'Temps de ski'));
   box.innerHTML = `<div class="mj-stats">${stats}</div>
     ${t ? `<div class="mj-map" role="button" tabindex="0" aria-label="Ouvrir la carte de la journée en plein écran"><canvas aria-hidden="true"></canvas><span class="map-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></svg></span></div>` : ''}
     ${peps.length ? `<div class="mj-peps"><h3>Les pépites découvertes</h3><ul>${peps.map(pp => `<li><i style="background:${PEP_META[pp.t].col}">${pepIcon(pp.t)}</i><span><b>${esc(pp.n)}</b><small>${PEP_META[pp.t].label}</small></span></li>`).join('')}</ul></div>` : ''}
     <button type="button" class="mj-share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>Partager cette journée</button>`;
   box.querySelector('.mj-share').addEventListener('click', () => { const b = document.querySelector(`#sej-today [data-share-day="${x.iso}"]`); if (b) b.click(); });
-  const cv = box.querySelector('.mj-map canvas'); if (cv && t) { cv._dpr = Math.min(2, devicePixelRatio || 1); requestAnimationFrame(() => drawSejMap(cv, d, [{ it: t, col: '#C2642C' }], cv.clientWidth || 340, cv.clientHeight || 210));
+  const cv = box.querySelector('.mj-map canvas'); if (cv && t) { cv._dpr = Math.min(2, devicePixelRatio || 1); requestAnimationFrame(() => drawDayMap(cv, d, [{ it: t, col: '#C2642C' }]));
     const mw = box.querySelector('.mj-map'), go = () => o.it && !o.free ? openItinMap(d, o.it) : openSejMap(d, [{ it: t, col: '#C2642C', lbl: dayLong(x.iso) }], 'Sortie libre · ' + dayLong(x.iso));
     mw.addEventListener('click', go); mw.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }
 }
@@ -6192,29 +6325,20 @@ function buildSejour() {
   $('sej-sub').textContent = ''; $('sej-sub').hidden = true;
   renderJournal(d, P);
   const tm = $('sej-tom');
-  /* « Pense à… » : seulement ce qui change pour demain, sans check-list quotidienne */
-  const items = sejItems(d, it), ls = $('sej-list'), ord = SEJ.ordered || []; ls.hidden = !!P.rest;
+  /* section « À prévoir » retirée (version 633) : la liste ne contient plus que la boutique, masquée pour le lancement */
+  const items = sejItems(d, it), ls = $('sej-list');
   SEJ.miss = SEJ.miss.filter(k => items.some(x => x.id === k && x.p));
-  const tips = items.filter(x => x.sug).slice(0, 3), D0 = sejDays(), first = D0.length && D0[0].k === 1;
-  const ess = items.filter(x => !x.sug && x.id !== 'forfait');
-  const essRow = x => { const have = SEJ.have.includes(x.id); return `<div class="sej-it${have ? ' have' : ''}" data-id="${x.id}"><button type="button" class="sej-ck" role="checkbox" aria-checked="${have}" aria-label="${esc(x.n)} : dans la valise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></button><span class="sej-it-t"><b>${esc(x.n)}</b></span>${PROD[x.id] && ACC_PREFS.shop && !have ? `<button type="button" class="sej-lk" data-prod="${x.id}">Voir ›</button>` : ''}</div>`; };
   const FC = WX_FC[WX_ID] || WX_FC.sun, AL = DOM_ALT[d.id] || [1300, 2800], deg = v => `${v < 0 ? '−' : ''}${Math.abs(v)}°`;
   const wxCol = (lbl, alt, c) => `<div class="wx2-c" role="group" aria-label="${lbl}, ${nb(alt)} m : ${c.l}, ${deg(c.am)} le matin, ${deg(c.pm)} l’après-midi"><small><b>${lbl}</b>${nb(alt)} m</small><div class="wx2-t" aria-hidden="true"><span><small>Matin</small><svg viewBox="0 0 24 24">${WX_MIN[c.ic]}</svg><b>${deg(c.am)}</b></span><span><small>Après-midi</small><svg viewBox="0 0 24 24">${WX_MIN[c.ip || c.ic]}</svg><b>${deg(c.pm)}</b></span></div></div>`;
   const wx2 = `<div class="wx2" role="group" aria-label="Météo prévue demain">${wxCol('Bas du domaine', AL[0], FC.lo)}<i aria-hidden="true"></i>${wxCol('Haut du domaine', AL[1], FC.hi)}</div>${FC.note ? `<p class="wx2-n">${esc(FC.note(d))}</p>` : ''}`;
   {
     tm.innerHTML = `<div class="wx2-w" aria-label="Météo">${wx2}</div>`;
-    ls.hidden = false;
-    ls.innerHTML = (P.rest ? '' : `<section class="s4-prev" aria-label="À prévoir"><h3>À prévoir</h3>${tips.length ? tips.map(x => { const pr = PROD[x.id] && ACC_PREFS.shop, done = ord.includes(x.id), inC = SEJ.miss.includes(x.id);
-        const nm = esc(x.n.replace(/\s*\(.*\)$/, ''));
-        return `<div class="s4-it${pr ? ' s4-lk' : ''}"${pr ? ` role="button" tabindex="0" data-prod="${x.id}" aria-label="${nm} : voir la fiche dans la boutique"` : ''}>${PROD[x.id] ? prodImg(x.id, 0, 'sm') : ''}<span class="s4-t"><b>${nm}</b><small>${esc(x.tip || '')}</small>${done ? '<em class="s4-ok">✓ Commandé</em>' : pr ? `<span class="s4-buy">${inC ? '✓ Dans le panier' : 'Commander'}<span aria-hidden="true"> ›</span></span>` : ''}</span></div>`; }).join('') : '<p class="s4-calm">Rien de spécial, votre équipement habituel suffit.</p>'}</section>`)
-      + (ACC_PREFS.shop ? `<button type="button" class="s3-ban s3-shop pa-all"><span class="s3-bt"><b>La boutique Mono</b><span class="s3-shop-t">${shopLine(DC_ISO || isoDay(Date.now()))}</span><em aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6.5 19.5 12 14 17.5"/></svg></em></span></button>` : '')
-      + (first ? `<div class="sej-grp pa-first"><div class="bag-gt"><span><b>Vous n’avez rien oublié ?</b><small class="pa-fs">Avant votre premier jour, vérifiez l’essentiel dans votre valise.</small></span></div>${ess.map(essRow).join('')}</div>` : '');
+    ls.hidden = !ACC_PREFS.shop;
+    ls.innerHTML = (ACC_PREFS.shop ? `<button type="button" class="s3-ban s3-shop pa-all"><span class="s3-bt"><b>La boutique Mono</b><span class="s3-shop-t">${shopLine(DC_ISO || isoDay(Date.now()))}</span><em aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6.5 19.5 12 14 17.5"/></svg></em></span></button>` : '');
 
   }
   SHOP_LAST = items;
-  ls.querySelectorAll('[data-prod]').forEach(b => { const go = () => openProd(b.dataset.prod, items.find(x => x.id === b.dataset.prod)); b.addEventListener('click', go); if (b.getAttribute('role') === 'button') b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); });
   const all = ls.querySelector('.pa-all'); if (all) all.addEventListener('click', () => openCatalog(items));
-  ls.querySelectorAll('.sej-it .sej-ck').forEach(b => b.addEventListener('click', () => { const id = b.closest('.sej-it').dataset.id; SEJ.have = SEJ.have.includes(id) ? SEJ.have.filter(x => x !== id) : SEJ.have.concat(id); saveSej(); buildSejour(); }));
   /* panier Mono Shop */
   const cart = $('sej-cart'), sel = ACC_PREFS.shop && !P.rest ? items.filter(x => SEJ.miss.includes(x.id)).map(x => PROD[x.id] ? Object.assign({}, x, prodSel(x.id)) : x) : [], tot = sel.reduce((a, x) => a + x.p, 0);
   cart.hidden = !sel.length;
@@ -6253,16 +6377,15 @@ function openCatalog(items) {
   body.querySelectorAll('[data-prod]').forEach(b => b.addEventListener('click', () => { sh.hidden = true; openProd(b.dataset.prod, (items || []).find(x => x.id === b.dataset.prod)); }));
   sh.hidden = false;
 }
-/* notification du soir (simulée) : seulement s’il y a un conseil pour demain */
+/* notification du soir (simulée) : la journée prévue demain, avec l’alerte météo s’il y en a une */
 function eveningNotif() {
-  const P = sejPlan(), d = P.d, tips = P.rest ? [] : sejItems(d, P.it).filter(x => x.sug);
-  if (!tips.length) { accToast('Pas de notification ce soir : rien de spécial pour demain.'); return; }
-  const NM = { jourblanc: 'Brouillard demain : pensez à un écran jaune pour bien lire le relief.', chauffe: 'Grand froid demain : glissez des chauffe-mains dans vos gants.', tour: 'Vent fort demain : un tour de cou protégera votre visage sur les remontées.', gants2: 'Neige fraîche demain : prévoyez une paire de gants de rechange.', levres: 'Grand beau demain : n’oubliez pas votre stick à lèvres.', batterie: 'Longue journée demain : pensez à une batterie pour le guidage.', encas: 'Pas de resto sur votre parcours demain : prenez de quoi grignoter.' };
-  const t = tips[0], wi = wxInfo(d), msg = (NM[t.id] || `Pour demain : pensez à ${t.n.charAt(0).toLowerCase() + t.n.slice(1)}.`) + (tips.length > 1 ? ` Et ${tips.length - 1} autre${tips.length > 2 ? 's' : ''} conseil${tips.length > 2 ? 's' : ''}.` : '') + (ACC_PREFS.shop && PROD[t.id] ? ' Mono Shop livre avant 8 h 30 si vous commandez avant 21 h.' : '');
+  const P = sejPlan(), d = P.d, it = P.it, tom = tomIso();
+  if (!it || !sejDays().some(x => x.iso === tom)) { accToast('Pas de notification ce soir : aucun itinéraire prévu demain.'); return; }
+  const note = (WX_FC[WX_ID] || {}).note, msg = `Départ conseillé ${hm(itinPlan(it).start)}.${note ? ' ' + note(d) : ''}`;
   let n = $('eve-notif'); if (!n) { n = document.createElement('button'); n.type = 'button'; n.id = 'eve-notif'; n.className = 'eve-n'; $('phone').appendChild(n); }
-  n.innerHTML = `<span class="en-ic" aria-hidden="true">M</span><span class="en-t"><span><b>Mono</b><small>maintenant</small></span><b>Votre conseil pour demain</b><span>${esc0(msg)}</span></span>`;
+  n.innerHTML = `<span class="en-ic" aria-hidden="true">M</span><span class="en-t"><span><b>Mono</b><small>maintenant</small></span><b>Demain : ${esc0(it.name)}</b><span>${esc0(msg)}</span></span>`;
   n.hidden = false; n.classList.remove('in'); void n.offsetWidth; n.classList.add('in'); clearTimeout(n._t); n._t = setTimeout(() => { n.hidden = true; }, 7000);
-  n.onclick = () => { n.hidden = true; if (SEJ.ack) delete SEJ.ack[tomIso()]; setTab('favoris'); requestAnimationFrame(() => { const c = document.querySelector('#sej-list .pa-card'); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); } }); };
+  n.onclick = () => { n.hidden = true; setTab('favoris'); buildSejour(); flashDay(tom); };
 }
 function openProd(id, item) {
   const P = PROD[id]; if (!P) return; let sh = $('prod-sheet');
@@ -6318,7 +6441,7 @@ function closeShop() { const sh = $('shop-sheet'); if (!sh || sh.hidden) return;
 const PEP_META = {
   vue: { label: 'Point de vue', col: '#2F6FD0', bg: '#E3EDFB', ic: '<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.5-2h5.6l1.5 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5Z"/><circle cx="12" cy="12.8" r="3.4"/>' },
   resto: { label: 'Restaurant', col: '#C2410C', bg: '#FDEBDD', ic: '<path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2 1.5-3 4-3 7v2h3"/>' },
-  secret: { label: 'Coin secret', col: '#0E2A47', bg: '#E4E9F0', ic: '<path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6-4.5-4.2 6.1-.7Z"/>' }
+  secret: { label: 'Coin secret', col: '#0E2A47', bg: '#E4E9F0', ic: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>' }
 };
 /* repérage « terrain » de la maquette (contenu indicatif) — rattaché aux remontées / pistes, donc valable pour toutes les variantes de départ */
 const PEPITES = {
@@ -6510,7 +6633,7 @@ function openFly(d, it) {
 function closeFly() { const m = $('fly'); if (!m || m.hidden) return; m.hidden = true; cancelAnimationFrame(FLY.raf); FLY.play = false; const b = document.querySelector('#xp-itin .fly-tile'); if (b) b.focus({ preventScroll: true }); }
 function flyUI() {
   const m = $('fly'), b = m.querySelector('.fly-pp'), end = FLY.u >= 1;
-  b.innerHTML = end ? '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>' : FLY.play ? '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>' : '<svg viewBox="0 0 24 24" class="fill"><path d="M7 4.5v15l12.5-7.5Z"/></svg>';
+  b.innerHTML = end ? '<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>' : FLY.play ? '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>' : '<svg viewBox="0 0 24 24" class="fill"><path d="M7 4.5v15l12.5-7.5Z"/></svg>';
   b.setAttribute('aria-label', end ? 'Revoir le survol' : FLY.play ? 'Pause' : 'Lecture');
 }
 function flyFrame(now) {
@@ -6586,7 +6709,7 @@ const WX_MIN = {
 };
 const WX_FC = {
   sun: { lo: { ic: 'sun', ip: 'sun', l: 'Soleil', am: -3, pm: 5 }, hi: { ic: 'sun', ip: 'sun', l: 'Soleil', am: -8, pm: -4 } },
-  fog: { lo: { ic: 'cloud', ip: 'part', l: 'Nuageux puis éclaircies', am: -1, pm: 3 }, hi: { ic: 'fog', ip: 'fog', l: 'Brouillard', am: -6, pm: -4 }, note: d => `Plafond vers ${nb(wxAlt(d).fog)} m : visibilité faible au-dessus.` },
+  fog: { lo: { ic: 'cloud', ip: 'part', l: 'Nuageux puis éclaircies', am: -1, pm: 3 }, hi: { ic: 'fog', ip: 'fog', l: 'Brouillard', am: -6, pm: -4 }, note: d => `Plafond vers ${nb(wxAlt(d).fog)} m : visibilité faible au\u2060-\u2060dessus.` },
   wind: { lo: { ic: 'cloud', ip: 'part', l: 'Nuageux puis éclaircies', am: -4, pm: 1 }, hi: { ic: 'wind', ip: 'wind', l: 'Vent fort, rafales à 80 km/h', am: -14, pm: -10 }, note: d => `Remontées exposées au-dessus de ${nb(wxAlt(d).wind)} m : fermetures possibles.` },
   snow: { lo: { ic: 'snow', ip: 'part', l: 'Neige le matin puis éclaircies', am: -4, pm: -1 }, hi: { ic: 'heavysnow', ip: 'part', l: 'Neige le matin puis éclaircies', am: -12, pm: -8 }, note: () => 'Éclaircies l’après-midi : belle poudreuse en altitude.' }
 };
@@ -6805,9 +6928,9 @@ function itinKeyBlock(d, it) {
       <div class="it2-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12Z"/></svg><span><small>Niveau physique</small><em class="it2-phy" data-phy="${ph.l}">${ph.l}</em></span></div>
     </div><div class="it2-stats">
       ${SI('<circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.5l3 2"/>', fmtMin(total), 'Durée estimée')}
-      ${SI('<path d="M4 19.5 20 15"/><circle cx="15.5" cy="4.5" r="1.8"/><path d="m8 15.5 3-3.5-1.5-3 4.5-1.5 2 3.5 2.5 1"/>', fmtLen(ski), 'Distance')}
+      ${SI('<circle cx="13.8" cy="4.4" r="1.9"/><path d="M10.8 7.9 6.2 10.9l4.8 2.7-1.7 3.7"/><path d="m10.8 7.9 3.3 2.8 4-1.2 3.6 7.2"/><path d="M2.4 14.7 15 19.3c1.2.4 2.2 0 2.7-1.1"/>', fmtLen(ski), 'Distance')}
       ${SI('<path d="M3 6.5 21 3M12 4.8V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13.5h12"/>', nLifts(lifts), 'Remontées')}
-      ${SI('<path d="M2.5 19.5 9 8l4 6.5 2.5-3.5 6 8.5Z"/>', fmtM(REL.drop), 'Dénivelé −')}
+      ${SI('<path d="M3.5 7l7.5 7.5 3-3 6.5 6.5"/><path d="M14.5 18h6v-6"/>', fmtM(REL.drop), 'Dénivelé −')}
     </div></div>`;
 }
 function showItin(d, it, from) {
@@ -6844,13 +6967,13 @@ function showItin(d, it, from) {
     ${lvWarn(d, it)}
     <div class="it2-stats">
       ${SI('<circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.5l3 2"/>', fmtMin(total), 'Durée estimée')}
-      ${SI('<path d="M4 19.5 20 15"/><circle cx="15.5" cy="4.5" r="1.8"/><path d="m8 15.5 3-3.5-1.5-3 4.5-1.5 2 3.5 2.5 1"/>', fmtLen(ski), 'Distance')}
+      ${SI('<circle cx="13.8" cy="4.4" r="1.9"/><path d="M10.8 7.9 6.2 10.9l4.8 2.7-1.7 3.7"/><path d="m10.8 7.9 3.3 2.8 4-1.2 3.6 7.2"/><path d="M2.4 14.7 15 19.3c1.2.4 2.2 0 2.7-1.1"/>', fmtLen(ski), 'Distance')}
       ${SI('<path d="M3 6.5 21 3M12 4.8V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13.5h12"/>', nLifts(lifts), 'Remontées')}
-      ${SI('<path d="M2.5 19.5 9 8l4 6.5 2.5-3.5 6 8.5Z"/>', fmtM(REL.drop), 'Dénivelé −')}
+      ${SI('<path d="M3.5 7l7.5 7.5 3-3 6.5 6.5"/><path d="M14.5 18h6v-6"/>', fmtM(REL.drop), 'Dénivelé −')}
     </div>
     <section class="it2-sec"><h2 class="sec-t">L’essentiel</h2><div class="it2-rows">
       ${ER('<circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.5l3 2"/>', 'Horaires', `Départ ${hhmm(PLN.start)} · fin vers ${hhmm(PLN.end)}`)}
-      ${ER('<path d="M12 21.5s-7-6.3-7-11.7a7 7 0 0 1 14 0c0 5.4-7 11.7-7 11.7Z"/><circle cx="12" cy="9.8" r="2.4"/>', 'Départ / arrivée', esc(itinStart(it)))}
+      ${ER('<path d="M12 21s-6.5-6.2-6.5-11.2A6.5 6.5 0 0 1 18.5 9.8C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/>', 'Départ / arrivée', esc(itinStart(it)))}
       ${ER('<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M8 6v12"/>', 'Forfait', esc(pass.n))}
       ${ER('<path d="M2.5 19.5 9 8l4 6.5 2.5-3.5 6 8.5Z"/>', 'Altitude', `${fmtM(REL.lo)} – ${fmtM(REL.hi)}`)}
       ${ER('<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a2.8 2.8 0 0 1 0 5.5M17.5 14a5 5 0 0 1 3 5"/>', 'Idéal pour', ideal)}
@@ -6881,20 +7004,21 @@ function showItin(d, it, from) {
   else if (PLAN_FOR) { const c = el.querySelector('.cta'); c.textContent = `Planifier pour le ${PLAN_FOR.lbl}`; c.classList.add('cta-plan'); }
   { const pl = el.querySelector('.cta-pl'); if (pl) pl.addEventListener('click', () => openPlanSheet(d, it)); }
   const LK = !hasAccess(d, it);
-  if (LK && !PLAN_FOR) { const c = el.querySelector('.cta'); c.innerHTML = LOCK_IC + 'Débloquer cet itinéraire'; c.classList.add('cta-lock'); }
+  if (LK && !PLAN_FOR) { const c = el.querySelector('.cta'); c.textContent = `Débloquer dès ${itinPrice(it).l.replace(/ /g, '\u00a0')}`; c.setAttribute('aria-label', `Débloquer cet itinéraire, dès ${itinPrice(it).l}`); c.classList.add('cta-lock'); }
   if (LK) { const LOCK_BIG = `<span class="sl-ic" aria-hidden="true">${LOCK_IC}</span>`;
-    [el.querySelector('.itin-map'), el.querySelector('.itin-prof .pf-chart') || el.querySelector('.pf-chart'), el.querySelector('.it2-desc .itin-desc-w')].forEach(x => { if (!x) return; x.classList.add('sec-lock'); x.insertAdjacentHTML('beforeend', LOCK_BIG); x.setAttribute('aria-label', 'Réservé aux abonnés Mono. Débloquer'); x.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); openPaywall(d, it, () => showItin(d, it, from)); }, true); }); }
-  if (LK) { const ft = el.querySelector('.fly-tile'); if (ft) { ft.classList.add('ft-lock'); ft.querySelector('.ft-play').innerHTML = LOCK_IC; const sm = ft.querySelector('.ft-t small'); if (sm) sm.textContent = 'Réservé aux abonnés Mono'; ft.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); openPaywall(d, it, () => showItin(d, it, from)); }, true); } }
+    [el.querySelector('.itin-map'), el.querySelector('.itin-prof .pf-chart') || el.querySelector('.pf-chart'), el.querySelector('.it2-desc .itin-desc-w')].forEach(x => { if (!x) return; x.classList.add('sec-lock'); x.insertAdjacentHTML('beforeend', LOCK_BIG); x.setAttribute('aria-label', 'Inclus avec l’itinéraire ou le pass. Débloquer'); x.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); openPaywall(d, it, () => showItin(d, it, from)); }, true); }); }
+  if (LK) { const ft = el.querySelector('.fly-tile'); if (ft) { ft.classList.add('ft-lock'); ft.querySelector('.ft-play').innerHTML = LOCK_IC; const sm = ft.querySelector('.ft-t small'); if (sm) sm.textContent = 'Inclus avec l’itinéraire ou le pass'; ft.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); openPaywall(d, it, () => showItin(d, it, from)); }, true); } }
   if (LK && el.classList.contains('it2')) { /* carte, profil et survol 3D regroupés en un seul bloc « Le parcours guidé » */
     const map = el.querySelector('.itin-map'), sts = [...el.querySelectorAll('.it2-st')], prof = el.querySelector('.itin-prof'), ft = el.querySelector('.fly-tile');
-    if (map && sts[0]) { const IC = { m: '<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/>', p: '<path d="M2.5 19.5 8 9l4 6 3-4 6.5 8.5Z"/>', f: '<path d="M12 3.5 20 8v8l-8 4.5L4 16V8Z"/><path d="M12 12.5 20 8M12 12.5 4 8M12 12.5v8"/>', g: '<path d="M12 21.5s-7-6.3-7-11.7a7 7 0 0 1 14 0c0 5.4-7 11.7-7 11.7Z"/><circle cx="12" cy="9.8" r="2.4"/>', s: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>' };
+    if (map && sts[0]) { const IC = { m: '<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/>', p: '<path d="M2.5 19.5 9 8l4 6.5 2.5-3.5 6 8.5Z"/>', f: '<path d="M12 3.5 20 8v8l-8 4.5L4 16V8Z"/><path d="M12 12.5 20 8M12 12.5 4 8M12 12.5v8"/>', g: '<path d="M12 21s-6.5-6.2-6.5-11.2A6.5 6.5 0 0 1 18.5 9.8C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/>', s: '<path d="M6.5 4h11L21 9l-9 11L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/>' };
       const blk = document.createElement('section'); blk.className = 'pg-blk';
-      blk.innerHTML = `<h2 class="sec-t">Le parcours guidé</h2><div class="pg-card" role="button" tabindex="0" aria-label="Le parcours guidé : carte du tracé, toutes les pépites et guidage étape par étape, réservés aux abonnés Mono. Débloquer"><div class="pg-map"></div><div class="pg-list">${[['m', 'Carte du tracé'], ['s', 'Toutes les pépites'], ['g', 'Guidage pas à pas']].map(([k, t]) => `<span><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${t}</span>`).join('')}</div><p class="pg-note">${LOCK_IC}Réservés aux abonnés Mono</p></div>`;
+      blk.innerHTML = `<h2 class="sec-t">Le parcours guidé</h2><div class="pg-card" role="button" tabindex="0" aria-label="Le parcours guidé : carte du tracé, toutes les pépites et guidage étape par étape, inclus avec l’itinéraire ou le pass. Débloquer"><div class="pg-map"></div><div class="pg-list">${[['m', 'Carte du tracé'], ['s', 'Toutes les pépites'], ['g', 'Guidage pas à pas']].map(([k, t]) => `<span><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${t}</span>`).join('')}</div></div>`;
       sts[0].before(blk); blk.querySelector('.pg-map').appendChild(map);
       [sts[0], sts[1], prof, ft].forEach(x => { if (x) x.hidden = true; });
-      blk.querySelector('.pg-card').addEventListener('click', () => openPaywall(d, it, () => showItin(d, it, from))); }
-    const cw = el.querySelector('.cta-wrap'); if (cw && !PLAN_FOR) cw.insertAdjacentHTML('beforeend', `<p class="cta-note">Guidage étape par étape, pépites et horaires · dès ${itinPrice(it).l}</p>`); }
-  if (LK) { el.querySelectorAll('.it2-pep').forEach((e, i) => { if (i) { e.classList.add('pep-lock'); const im = e.querySelector('.ip-img'); if (im) im.insertAdjacentHTML('afterend', `<span class="sl-ic" aria-hidden="true">${LOCK_IC}</span>`); } }); }
+      blk.querySelector('.pg-card').addEventListener('click', () => openPaywall(d, it, () => showItin(d, it, from))); } }
+  if (LK) { el.querySelectorAll('.it2-pep').forEach((e, i) => { if (i) { e.classList.add('pep-lock'); const im = e.querySelector('.ip-img'); if (im) im.insertAdjacentHTML('afterend', `<button type="button" class="sl-ic" aria-label="Pépite à débloquer : voir les offres" aria-haspopup="dialog">${LOCK_IC}</button>`);
+    /* cadenas ou carte floutée : ouvre le panneau d'achat de l'itinéraire ; après l'achat, retour sur les pépites débloquées */
+    e.addEventListener('click', () => openPaywall(d, it, () => { showItin(d, it, from); requestAnimationFrame(() => { const p = $('xp-itin').querySelector('.it2-pepsec'); if (p) p.scrollIntoView({ block: 'center' }); }); })); } }); }
   el.querySelector('.cta').addEventListener('click', () => {
     if (PLAN_FOR) return doPlan(d, it);
     if (!hasAccess(d, it)) return openPaywall(d, it, () => showItin(d, it, from));
@@ -7062,33 +7186,33 @@ const BICON = {
   map: '<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/>',
   crown: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
   blue: '<circle cx="12" cy="12" r="7"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/>',
-  peak: '<path d="M2.5 19.5 9 8l3.5 6 2.5-4 6.5 9.5z"/><path d="M7.3 11 9 12.5l1.5-1.3"/>',
-  bolt: '<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>',
+  peak: '<path d="M2.5 19.5 9 8l4 6.5 2.5-3.5 6 8.5Z"/>',
+  bolt: '<path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12Z"/>',
   ruler: '<path d="M4 17 17 4l3 3L7 20z"/><path d="M8 13l2 2M11 10l2 2M14 7l2 2"/>',
-  down: '<path d="M12 4v14"/><path d="M6 12l6 6 6-6"/>',
+  down: '<path d="M3.5 7l7.5 7.5 3-3 6.5 6.5"/><path d="M14.5 18h6v-6"/>',
   flag: '<path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/>',
   door: '<path d="M5 20.5h14"/><path d="M7 20.5V4.5h10v16"/><circle cx="14.2" cy="12.5" r="1"/>',
-  heart: '<path d="M12 20s-7-4.4-8.7-8.8C2.1 8 4.2 5 7.3 5c2 0 3.4 1.1 4.7 2.8C13.3 6.1 14.7 5 16.7 5c3.1 0 5.2 3 4 6.2C19 15.6 12 20 12 20z"/>',
-  week: '<rect x="3.5" y="5.5" width="17" height="14" rx="2.5"/><path d="M3.5 10h17"/><path d="M7 14h1.5M10.5 14H12M14 14h1.5M7 17h1.5M10.5 17H12M14 17h1.5"/>',
+  heart: '<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/>',
+  week: '<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9.3 15 1.8 1.8 3.6-3.6"/>',
   flake: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5 12 6l2.5-1.5M9.5 19.5 12 18l2.5 1.5"/>',
-  early: '<path d="M2.5 19.5 9 8.5l3.6 6.1 2.4-3.6 6.5 8.5Z"/><path d="m7.2 11.6 1.8 1.6 1.6-1.4"/>',
-  gondola: '<path d="M2 6 22 2"/><path d="M12 4v4"/><rect x="7" y="8" width="10" height="11" rx="2"/><path d="M7 13h10"/>',
-  chrono: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.5h4M18.5 6.5l1.5-1.5"/>',
+  early: '<circle cx="12" cy="12" r="3.8"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6"/>',
+  gondola: '<path d="M3 6.5 21 3M12 4.8V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13.5h12"/>',
+  chrono: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5 15 10.5M9.5 2.8h5M12 2.8V6"/>',
   nonstop: '<path d="M6.5 15.5a3.5 3.5 0 1 1 0-7c2.5 0 3.5 3.5 5.5 3.5s3-3.5 5.5-3.5a3.5 3.5 0 1 1 0 7c-2.5 0-3.5-3.5-5.5-3.5s-3 3.5-5.5 3.5z"/>',
   pin: '<path d="M12 21s-6.5-6.2-6.5-11.2A6.5 6.5 0 0 1 18.5 9.8C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/>',
-  share: '<path d="M12 3.5v11"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
+  share: '<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/>',
   star: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
   moon: '<path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z"/>',
   thermo: '<path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v8"/>',
   flower: '<path d="M12 20.5v-8"/><path d="M12 12.5c0-3.6-2.6-6.2-6.8-6.2 0 3.9 2.7 6.2 6.8 6.2z"/><path d="M12 14.5c0-3.2 2.3-5.5 6.1-5.5 0 3.5-2.4 5.5-6.1 5.5z"/><path d="M8 20.5h8"/>',
   group: '<circle cx="8" cy="8.5" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M2.5 19.5c.6-3.4 2.9-5.5 5.5-5.5s4.9 2.1 5.5 5.5"/><path d="M14 14.5c.8-.4 1.6-.5 2.5-.5 2.2 0 4.2 1.8 5 5"/>',
-  compass: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.6 3.6 5.5 3.6 8.5s-1 5.9-3.6 8.5c-2.6-2.6-3.6-5.5-3.6-8.5s1-5.9 3.6-8.5z"/>',
-  cal: '<rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="M9 14.5l2 2 4-4"/>',
+  cal: '<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9.3 15 1.8 1.8 3.6-3.6"/>',
   sun: '<circle cx="12" cy="12" r="3.8"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6"/>',
   repeat: '<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>'
 };
-BICON.gem = '<path d="M6.5 4h11L21 9l-9 11L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/>';
+BICON.skier = '<circle cx="13.8" cy="4.4" r="1.9"/><path d="M10.8 7.9 6.2 10.9l4.8 2.7-1.7 3.7"/><path d="m10.8 7.9 3.3 2.8 4-1.2 3.6 7.2"/><path d="M2.4 14.7 15 19.3c1.2.4 2.2 0 2.7-1.1"/>'; BICON.level = '<path d="M5 20v-3M10 20v-7M15 20v-11M20 20V4"/>'; BICON.gem = '<path d="M6.5 4h11L21 9l-9 11L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/>';
 /* badges débloqués par la sortie : comparaison avant / après l’enregistrement */
 const badgeSnap = () => { try { return new Set(badges().filter(b => b.done).map(b => b.name)); } catch (e) { return null; } };
 function showNewBadges(before) {
@@ -7148,7 +7272,7 @@ function badges() {
   B.push({ icon: 'peak', color: '#5B6B82', name: 'Cap des 3 000 m', desc: 'Skier au-dessus de 3 000 m', long: `Atteignez au moins 3 000 m d’altitude pendant une sortie. Votre record : ${nb(mx('alt'))} m.`, done: mx('alt') >= 3000 });
   B.push({ icon: 'bolt', color: '#CC3B3B', name: 'Fusée', desc: 'Dépasser 80 km/h', long: `Dépassez 80 km/h, mesuré sur 10 secondes de descente. Votre record : ${mx('max')} km/h.`, done: mx('max') >= 80, prog: mx('max') / 80 });
   B.push({ icon: 'down', color: '#1B2430', name: 'Everest à l’envers', desc: '8 849 m de D− en une sortie', long: `Descendez en une seule journée l’équivalent de la hauteur de l’Everest, soit 8 849 m de dénivelé négatif. Votre record : ${nb(mx('dm'))} m.`, done: mx('dm') >= 8849, prog: mx('dm') / 8849 });
-  B.push({ icon: 'ruler', color: '#3E9B5F', name: '250 km', desc: `Ski cumulé (${Math.round(sum('km'))}/250 km)`, long: `Cumulez 250 km de ski sur l’ensemble de vos sorties. Vous en êtes à ${Math.round(sum('km'))} km.`, done: sum('km') >= 250, prog: sum('km') / 250 });
+  B.push({ icon: 'skier', color: '#3E9B5F', name: '250 km', desc: `Ski cumulé (${Math.round(sum('km'))}/250 km)`, long: `Cumulez 250 km de ski sur l’ensemble de vos sorties. Vous en êtes à ${Math.round(sum('km'))} km.`, done: sum('km') >= 250, prog: sum('km') / 250 });
   B.push({ icon: 'repeat', color: '#7A4FC4', name: 'Fidèle', desc: `10 sorties (${ACTS.length}/10)`, long: `Enregistrez 10 sorties sur Mono. Vous en avez ${ACTS.length}.`, done: ACTS.length >= 10, prog: ACTS.length / 10 });
   B.push({ icon: 'sun', color: '#E8A200', name: 'Lève-tôt', desc: 'Première remontée avant 8 h 30', long: 'Prenez votre première remontée de la journée avant 8 h 30 et profitez des pistes fraîchement damées.', done: ACTS.some(a => parseInt(a.start) * 60 + parseInt(a.start.split('h')[1]) < 510) });
   /* nouveaux défis */
@@ -7168,11 +7292,11 @@ function badges() {
   B.push({ cat: 'dom', icon: 'globe', color: '#1971C2', name: 'Globe-trotteur', desc: `Skier dans 3 pays (${Math.min(3, nC)}/3)`, long: `Faites au moins une sortie sur des domaines skiables de 3 pays différents. Pays déjà visités : ${[...countries].join(', ') || 'aucun'}.`, done: nC >= 3, prog: nC / 3 });
   B.push({ cat: 'dom', icon: 'globe', color: '#5F3DC4', name: 'Grand explorateur', desc: `Skier sur 5 domaines (${doms}/5)`, long: `Faites au moins une sortie sur cinq domaines skiables différents. Vous avez skié sur ${doms} domaine${doms > 1 ? 's' : ''}.`, done: doms >= 5, prog: doms / 5 });
   B.push({ cat: 'perf', icon: 'bolt', color: '#E03131', name: 'Mur du son', desc: 'Dépasser 100 km/h', long: `Dépassez 100 km/h, mesuré sur 10 secondes de descente. Votre record : ${mx('max')} km/h.`, done: mx('max') >= 100, prog: mx('max') / 100 });
-  B.push({ cat: 'perf', icon: 'ruler', color: '#2B8A3E', name: 'Marathon blanc', desc: '70 km de ski en une sortie', long: `Skiez au moins 70 km en une seule journée. Votre record : ${dec(mx('km'))} km.`, done: mx('km') >= 70, prog: mx('km') / 70 });
-  B.push({ cat: 'perf', icon: 'ruler', color: '#087F5B', name: 'Ultra-skieur', desc: '100 km de ski en une sortie', long: `Skiez au moins 100 km en une seule journée. Votre record : ${dec(mx('km'))} km.`, done: mx('km') >= 100, prog: mx('km') / 100 });
+  B.push({ cat: 'perf', icon: 'skier', color: '#2B8A3E', name: 'Marathon blanc', desc: '70 km de ski en une sortie', long: `Skiez au moins 70 km en une seule journée. Votre record : ${dec(mx('km'))} km.`, done: mx('km') >= 70, prog: mx('km') / 70 });
+  B.push({ cat: 'perf', icon: 'skier', color: '#087F5B', name: 'Ultra-skieur', desc: '100 km de ski en une sortie', long: `Skiez au moins 100 km en une seule journée. Votre record : ${dec(mx('km'))} km.`, done: mx('km') >= 100, prog: mx('km') / 100 });
   B.push({ cat: 'assid', icon: 'repeat', color: '#9C36B5', name: 'Habitué', desc: `25 sorties (${ACTS.length}/25)`, long: `Enregistrez 25 sorties sur Mono. Vous en avez ${ACTS.length}.`, done: ACTS.length >= 25, prog: ACTS.length / 25 });
-  B.push({ cat: 'assid', icon: 'ruler', color: '#2F9E44', name: '500 km', desc: `Ski cumulé (${Math.min(500, Math.round(sum('km')))}/500 km)`, long: `Cumulez 500 km de ski sur l’ensemble de vos sorties. Vous en êtes à ${Math.round(sum('km'))} km.`, done: sum('km') >= 500, prog: sum('km') / 500 });
-  B.push({ cat: 'assid', icon: 'ruler', color: '#1864AB', name: '1 000 km', desc: `Ski cumulé (${Math.min(1000, Math.round(sum('km')))}/1 000 km)`, long: `Cumulez 1 000 km de ski sur l’ensemble de vos sorties. Vous en êtes à ${nb(Math.round(sum('km')))} km.`, done: sum('km') >= 1000, prog: sum('km') / 1000 });
+  B.push({ cat: 'assid', icon: 'skier', color: '#2F9E44', name: '500 km', desc: `Ski cumulé (${Math.min(500, Math.round(sum('km')))}/500 km)`, long: `Cumulez 500 km de ski sur l’ensemble de vos sorties. Vous en êtes à ${Math.round(sum('km'))} km.`, done: sum('km') >= 500, prog: sum('km') / 500 });
+  B.push({ cat: 'assid', icon: 'skier', color: '#1864AB', name: '1 000 km', desc: `Ski cumulé (${Math.min(1000, Math.round(sum('km')))}/1 000 km)`, long: `Cumulez 1 000 km de ski sur l’ensemble de vos sorties. Vous en êtes à ${nb(Math.round(sum('km')))} km.`, done: sum('km') >= 1000, prog: sum('km') / 1000 });
   B.push({ cat: 'assid', icon: 'cal', color: '#F08C00', name: 'Saison complète', desc: `Skier chaque mois de décembre à avril (${bestSeason}/5)`, long: 'Faites au moins une sortie en décembre, janvier, février, mars et avril d’une même saison.', done: fullSeason, prog: bestSeason / 5 });
   B.push({ cat: 'assid', icon: 'cal', color: '#E64980', name: 'Week-end à fond', desc: 'Deux jours de ski d’affilée', long: 'Enregistrez des sorties deux jours de suite.', done: consec });
   /* --- défis ajoutés : assiduité, itinéraires, domaines, performances, conditions, social --- */
@@ -7204,7 +7328,7 @@ function badges() {
   add({ cat: 'itin', icon: 'nonstop', color: '#2B8A3E', name: 'Non-stop', desc: 'Un itinéraire sans arrêt de plus de 20 min', long: 'Terminez un itinéraire sans faire de pause de plus de 20 minutes.', done: nonstop });
   add({ cat: 'dom', icon: 'pin', color: '#E8590C', name: 'Toutes les stations', desc: `Partir de chaque station d’un domaine (${stationsBest.c}/${stationsBest.n})`, long: `Partez au moins une fois de chacune des stations d’un même domaine. Meilleure progression : ${stationsBest.c}/${stationsBest.n} sur ${stationsBest.d.name}.`, done: stationsBest.c === stationsBest.n, prog: stationsBest.c / stationsBest.n });
   add({ cat: 'dom', icon: 'share', color: '#1098AD', name: 'Ambassadeur', desc: `Partager 3 itinéraires (${Math.min(3, shares)}/3)`, long: `Partagez 3 itinéraires avec vos proches grâce au bouton de partage. Vous en avez partagé ${shares}.`, done: shares >= 3, prog: shares / 3 });
-  add({ cat: 'dom', icon: 'star', color: '#FAB005', name: 'Cœur d’artichaut', desc: `5 domaines en favoris (${Math.min(5, favs)}/5)`, long: `Ajoutez 5 domaines à « Mes domaines » en touchant leur cœur dans Explorer. Vous en avez ${favs}.`, done: favs >= 5, prog: favs / 5 });
+  add({ cat: 'dom', icon: 'heart', color: '#FAB005', name: 'Cœur d’artichaut', desc: `5 domaines en favoris (${Math.min(5, favs)}/5)`, long: `Ajoutez 5 domaines à « Mes domaines » en touchant leur cœur dans Explorer. Vous en avez ${favs}.`, done: favs >= 5, prog: favs / 5 });
   add({ cat: 'perf', icon: 'gondola', color: '#5F3DC4', name: 'Cent remontées', desc: `100 remontées cumulées (${Math.min(100, sum('lifts'))}/100)`, long: `Prenez 100 remontées au total sur l’ensemble de vos sorties. Vous en êtes à ${sum('lifts')}.`, done: sum('lifts') >= 100, prog: sum('lifts') / 100 });
   add({ cat: 'perf', icon: 'gondola', color: '#AE3EC9', name: 'Journée à 30 remontées', desc: `30 remontées en une sortie (${Math.min(30, mx('lifts'))}/30)`, long: `Prenez 30 remontées en une seule journée. Votre record : ${mx('lifts')}.`, done: mx('lifts') >= 30, prog: mx('lifts') / 30 });
   add({ cat: 'perf', icon: 'down', color: '#495057', name: 'Dénivelé Mont-Blanc', desc: '4 808 m de D− en une sortie', long: `Descendez en une journée l’équivalent de la hauteur du mont Blanc, soit 4 808 m de dénivelé négatif. Votre record : ${nb(mx('dm'))} m.`, done: mx('dm') >= 4808, prog: mx('dm') / 4808 });
@@ -7319,9 +7443,8 @@ function itinColors(a) {
 let SO_FROM = null;
 function openSortie(a, label, from) {
   if (!a) return; const c = actCard(a); if (!c) return;
-  SO_FROM = from; $('so-rec').textContent = 'Record'; $('so-title').textContent = label;
+  SO_FROM = from; $('so-rec').textContent = 'Mon record'; { const v = from && from.querySelector('b'); $('so-title').textContent = label + (v ? ' · ' + v.textContent.trim().replace(/(\d)([a-zà-ÿ])/i, '$1\u00a0$2') : ''); }
   const body = $('so-body'); body.innerHTML = ''; body.appendChild(c);
-  const rv = c.querySelector('.close'); if (rv) rv.addEventListener('click', () => { $('sortie-modal').hidden = true; }, { capture: true });
   $('sortie-modal').hidden = false; $('sortie-modal').querySelector('.bm-x').focus({ preventScroll: true });
 }
 function closeSortie() { const m = $('sortie-modal'); if (m.hidden) return; m.hidden = true; if (SO_FROM) SO_FROM.focus({ preventScroll: true }); }
@@ -7364,9 +7487,9 @@ function showStats(sel) {
   const RECS = []; const rec = (ic, label, val, sub, a) => { RECS.push(a); return `<button type="button" class="rec" data-rec="${RECS.length - 1}" aria-label="${label} : ${val}, ${sub}. Voir la sortie"><span class="rec-i" aria-hidden="true">${ic}</span><span class="rec-t"><span>${label}</span><small>${sub}</small></span><b>${val}</b><span class="go" aria-hidden="true">›</span></button>`; };
   const kmT = top('km'), dmT = top('dm'), vT = top('max'), aT = top('alt'), durT = top('ski');
   const records = L.length ? [
-    rec('<svg viewBox="0 0 24 24"><path d="M4 6l7 7 3-3 6 6"/><path d="M14 16h6v-6"/></svg>', 'Plus gros dénivelé', `${nb(dmT.dm)} m`, fmtD(dmT.date), dmT),
-    rec('<svg viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M7 8l-4 4 4 4"/><path d="M17 8l4 4-4 4"/></svg>', 'Plus longue journée', `${dec(kmT.km)} km`, fmtD(kmT.date), kmT),
-    rec('<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>', 'Plus longue série', `${best} jour${best > 1 ? 's' : ''}`, best > 1 ? `jusqu’au ${fmtD(bestEnd)}` : 'jours consécutifs', L.find(a => a.date === bestEnd))
+    rec('<svg viewBox="0 0 24 24"><path d="M3.5 7l7.5 7.5 3-3 6.5 6.5"/><path d="M14.5 18h6v-6"/></svg>', 'Plus gros dénivelé', `${nb(dmT.dm)} m`, fmtD(dmT.date), dmT),
+    rec('<svg viewBox="0 0 24 24"><circle cx="13.8" cy="4.4" r="1.9"/><path d="M10.8 7.9 6.2 10.9l4.8 2.7-1.7 3.7"/><path d="m10.8 7.9 3.3 2.8 4-1.2 3.6 7.2"/><path d="M2.4 14.7 15 19.3c1.2.4 2.2 0 2.7-1.1"/></svg>', 'Plus longue journée', `${dec(kmT.km)} km`, fmtD(kmT.date), kmT),
+    rec('<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9.3 15 1.8 1.8 3.6-3.6"/></svg>', 'Plus longue série', `${best} jour${best > 1 ? 's' : ''}`, best > 1 ? `jusqu’au ${fmtD(bestEnd)}` : 'jours consécutifs', L.find(a => a.date === bestEnd))
   ].join('') : '';
   /* équivalences */
   const dm = sum('dm'), km = sum('km'), lift = Math.max(0, sum('dur') - sum('ski') - sum('pause'));
@@ -7384,7 +7507,7 @@ function showStats(sel) {
     ${equiv ? `<section class="st-card"><h2>En images</h2><div class="eqs">${equiv}</div></section>` : ''}
     ${ctot > 1 ? `<section class="st-card"><h2>Répartition par couleur de piste</h2><div class="colbar">${bar}</div><div class="lvl-cols col-tiles">${leg}</div><p class="note">En kilomètres skiés</p></section>` : ''}
     ${records ? `<section class="st-card"><h2>Mes records</h2><div class="recs">${records}</div></section>` : ''}
-    <p class="note">Calculées sur les itinéraires parcourus avec Mono (sorties « Démo » comprises). Les sorties libres n’y sont pas comptées.</p>`;
+    <p class="note">Calculées sur les itinéraires parcourus avec Mono (exemples de la maquette compris). Les sorties libres n’y sont pas comptées.</p>`;
   el.querySelectorAll('[data-sa]').forEach(b2 => b2.addEventListener('click', () => openSortie(STAT_LINKS[+b2.dataset.sa], b2.querySelector('span').textContent, b2)));
   el.querySelectorAll('[data-rec]').forEach(b2 => b2.addEventListener('click', () => openSortie(RECS[+b2.dataset.rec], b2.querySelector('.rec-t span').textContent, b2)));
   el.querySelectorAll('[data-ssn]').forEach(b2 => b2.addEventListener('click', () => { const v = b2.dataset.ssn; const sc = $('page-act').querySelector('.xp').scrollTop; showStats(v === 'all' ? 'all' : +v); $('page-act').querySelector('.xp').scrollTop = sc; el.querySelector(`[data-ssn="${v}"]`).focus({ preventScroll: true }); }));
@@ -7399,68 +7522,137 @@ function buildActivity() {
   const mini = recent.slice(0, 3).map(b => `<span class="chal-b">${bdgEl(b)}<em>${escB(b.name)}</em></span>`).join('');
   /* feuille crème : défis sur la photo, statistiques et sorties en dessous */
   const A = ACTS.filter(a => !a.free), sum = k => A.reduce((a, x) => a + (x[k] || 0), 0), km = sum('km'), dm = Math.round(sum('dm') / 10) * 10, days = new Set(A.map(a => a.date)).size;
-  const IC = { d: '<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19h7a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7h7"/>', j: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>', m: '<path d="M2.5 19.5 9 8.5l3.6 6.1 2.4-3.6 6.5 8.5Z"/><path d="m7.2 11.6 1.8 1.6 1.6-1.4"/>' };
+  const IC = { d: '<circle cx="13.8" cy="4.4" r="1.9"/><path d="M10.8 7.9 6.2 10.9l4.8 2.7-1.7 3.7"/><path d="m10.8 7.9 3.3 2.8 4-1.2 3.6 7.2"/><path d="M2.4 14.7 15 19.3c1.2.4 2.2 0 2.7-1.1"/>', j: '<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9.3 15 1.8 1.8 3.6-3.6"/>', m: '<path d="M3.5 7l7.5 7.5 3-3 6.5 6.5"/><path d="M14.5 18h6v-6"/>' };
   const st = (ic, v, u, l, sub, lab) => `<button type="button" class="a2-st a5-st" data-gst aria-label="${lab}. Voir toutes les statistiques"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg><b>${v}<small>${u}</small></b><span>${l}</span><em>${sub || ''}</em></button>`;
   const L = sortedActs(), last = L.slice(0, 3), th = [];
   const row = a => { const d = DOMAINS.find(x => x.id === a.dom), it = !a.free && d && d.itins.find(x => x.id === a.itin), ph = it && photoOf(d, it), dt = new Date(a.date + 'T12:00:00');
     let trk = null; if (!ph && d) { try { trk = it || freeTrack(d, a.date + ' ' + a.start, a.km); } catch (e) {} } if (trk) th.push({ d, steps: trk.steps, k: a.date + a.start });
-    return `<button type="button" class="s3-row a2-row" data-srt><span class="s3-th${ph ? ' fc-img dc-img' : ' a5-trk'}"${ph ? ` data-ph="${ph}"` : ` data-th="${trk ? th.length - 1 : ''}"`} aria-hidden="true"></span><span class="s3-d"><b>${dt.getDate()}</b><small>${dt.toLocaleDateString('fr-FR', { month: 'short' })}</small></span><span class="s3-tx"><b>${escB(it ? it.name : 'Sortie libre')}</b><small><span class="a2-km">${dec(a.km)}&nbsp;km</span> · ${nb(Math.round(a.dm / 10) * 10)}&nbsp;m · ${fmtH(Math.round(a.dur))}</small></span><i aria-hidden="true">›</i></button>`; };
+    return `<button type="button" class="s3-row a2-row" data-srt><span class="s3-th${ph ? ' fc-img dc-img' : ' a5-trk'}"${ph ? ` data-ph="${ph}"` : ` data-th="${trk ? th.length - 1 : ''}"`} aria-hidden="true"></span><span class="s3-d"><b>${dt.getDate()}</b><small>${dt.toLocaleDateString('fr-FR', { month: 'short' })}</small></span><span class="s3-tx"><b>${escB(it ? it.name : 'Sortie libre')}</b><small><span class="a2-km">${dec(a.km)}&nbsp;km</span> · ${nb(Math.round(a.dm / 10) * 10)}&nbsp;m</small></span><i aria-hidden="true">›</i></button>`; };
   el.innerHTML = `<section class="a2 a5 a6"><div class="a2-hero"><span class="a2-k">Activité</span><div class="a2-th"><h1>Mes défis</h1></div><i class="a6-ul" aria-hidden="true"></i>
       <button type="button" class="a2-chal a7" id="chal2" aria-label="Défis : ${got.length} badges obtenus sur ${B.length}. Voir tous les défis"><span class="a5-cnt">${got.length} badges obtenus sur ${B.length}</span><span class="chal-bar"><i style="width:${Math.round(got.length / B.length * 100)}%"></i></span><span class="chal-row">${mini}</span><span class="a7-go">Voir tous les défis<span aria-hidden="true"> ›</span></span></button></div>
     <div class="a5-sheet"><div class="a2-sec"><button type="button" class="a2-h" id="gstats" aria-label="Statistiques : voir toutes les statistiques"><span>Statistiques</span><i aria-hidden="true">›</i></button>
       <div class="a2-stats">${st('d', dec(km.toFixed(1)), 'km', 'distance cumulée', '', `Distance cumulée : ${dec(km.toFixed(1))} km`)}<i></i>${st('j', days, '', days > 1 ? 'jours skiés' : 'jour skié', '', `${days} jours skiés`)}<i></i>${st('m', nb(dm), 'm', 'dénivelé', `≈ ${dec((sum('dm') / 8849).toFixed(1))} Everest`, `Dénivelé : ${nb(dm)} m`)}</div></div>
     <div class="a2-sec"><button type="button" class="a2-h" id="sorties" aria-label="Dernières sorties : voir les ${L.length} sorties"><span>Dernières sorties</span><em>${L.length} sorties</em><i aria-hidden="true">›</i></button>
       <div class="s3-suite a2-list a5-list">${last.map(row).join('')}</div></div>
-    <p class="note">Les sorties marquées « Démo » sont des exemples pour la maquette ; la sortie « Trace GPX » est calculée depuis votre enregistrement.</p></div></section>`;
+    <p class="note">La plupart des sorties sont des exemples pour la maquette ; celle du 10 mars 2025 est calculée depuis votre enregistrement.</p></div></section>`;
   $('chal2').addEventListener('click', () => showBadges());
-  el.querySelectorAll('[data-srt]').forEach(b => b.addEventListener('click', showSorties));
+  el.querySelectorAll('[data-srt]').forEach((b, i) => b.addEventListener('click', () => openDayPage(last[i])));
   el.querySelectorAll('[data-gst]').forEach(b => b.addEventListener('click', () => showStats()));
   th.forEach((t, k) => { const e2 = el.querySelector(`[data-th="${k}"]`); if (!e2) return; const bx = stepsBox(t.steps), cx = (bx[0] + bx[2]) / 2, cy = (bx[1] + bx[3]) / 2; let bw = (bx[2] - bx[0]) * 1.2 + 20, bh = (bx[3] - bx[1]) * 1.2 + 20; const ar = 76 / 54; if (bw / bh < ar) bw = bh * ar; else bh = bw / ar;
     thumb(t.d, [cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2], t.steps, 228, 162, 'act-' + t.k, url => { e2.style.backgroundImage = `url(${url})`; }); });
   $('gstats').addEventListener('click', () => showStats());
-  $('sorties').addEventListener('click', showSorties);
+  $('sorties').addEventListener('click', () => showSorties());
 }
 const sortedActs = () => ACTS.slice().sort((a, b) => b.date.localeCompare(a.date));
 function actCard(a) {
     const d = DOMAINS.find(x => x.id === a.dom), it = d && d.itins.find(x => x.id === a.itin); if (!it && !a.free) return null;
     const c = document.createElement('article'); c.className = 'act' + (a.free ? ' free' : '');
-    c.innerHTML = `<div class="act-head"><div><span>${fmtDate(a.date)}</span><b></b><small></small></div><span class="act-tags">${a.free ? '<span class="libre">Sortie libre</span>' : a.demo ? '<span class="demo">Démo</span>' : a.rec ? (a.partial ? '<span class="demo">Interrompu</span>' : '<span class="real">Terminé</span>') : '<span class="real">Trace GPX</span>'}</span></div>
-      <div class="stats">
-        <div class="stat"><span>Temps de ski</span><b>${fmtH(a.ski)}</b></div>
-        <div class="stat"><span>Distance</span><b>${dec(a.km)}<small>km</small></b></div>
-        <div class="stat"><span>Dénivelé −</span><b>${nb(a.dm)}<small>m</small></b></div>
-        <div class="stat"><span>Vit. moyenne</span><b>${dec(a.avg)}<small>km/h</small></b></div>
-        <div class="stat"><span>Vit. max</span><b>${a.max}<small>km/h</small></b></div>
-        <div class="stat"><span>Durée totale</span><b>${fmtH(a.dur)}</b></div>
+    /* version 648 : quatre chiffres sur une ligne comme sur les fiches, étiquette seulement pour un itinéraire interrompu */
+    const AK = (path, v, u, l) => `<div class="ak-s"><svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg><b>${v}${u ? `<i>${u}</i>` : ''}</b><small>${l}</small></div>`;
+    c.innerHTML = `<div class="act-head"><div><span>${fmtDate(a.date)}</span><b></b>${DOMAINS.length > 1 ? '<small></small>' : ''}</div><i class="ak-go" aria-hidden="true">›</i>${a.partial && !a.free ? '<span class="act-tags"><span class="libre">Interrompu</span></span>' : ''}</div>
+      <div class="ak">
+        ${AK('<circle cx="13.8" cy="4.4" r="1.9"/><path d="M10.8 7.9 6.2 10.9l4.8 2.7-1.7 3.7"/><path d="m10.8 7.9 3.3 2.8 4-1.2 3.6 7.2"/><path d="M2.4 14.7 15 19.3c1.2.4 2.2 0 2.7-1.1"/>', dec(a.km), 'km', 'Distance')}
+        ${AK('<path d="M3.5 7l7.5 7.5 3-3 6.5 6.5"/><path d="M14.5 18h6v-6"/>', nb(a.dm), 'm', 'Dénivelé −')}
+        ${AK('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5 15 10.5M9.5 2.8h5M12 2.8V6"/>', fmtH(a.ski), '', 'Temps de ski')}
+        ${AK('<circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.5l3 2"/>', fmtH(a.dur), '', 'Durée totale')}
       </div>
-      <div class="act-more"><span><strong>${a.start}</strong> → <strong>${a.end}</strong></span><span><strong>${a.lifts}</strong> remontées</span><span>D+ remontées <strong>${nb(a.dp)} m</strong></span><span>Alt. max <strong>${nb(a.alt)} m</strong></span></div>
-      <div class="act-foot"><button type="button" class="close">Revoir l’itinéraire ›</button></div>`;
-    c.querySelector('b').textContent = a.free ? 'Sortie libre' : it.name; c.querySelector('small').textContent = d.name + (a.free && a.station ? ' · départ ' + a.station : '');
-    if (a.free) c.querySelector('.act-foot').remove();
-    else c.querySelector('.close').addEventListener('click', () => { const x = $('page-act').querySelector('.xp'), sc = x.scrollTop, inList = !$('act-sorties').hidden, inStats = !$('act-stats').hidden, sel = STAT_SEL; openFromTab('activite', d, it, inStats ? 'aux statistiques' : 'à l’activité', () => { setTab('activite'); if (inList) showSorties(); else if (inStats) { showStats(); showStats(sel); } x.scrollTop = sc; }); });
+`;
+    c.querySelector('b').textContent = a.free ? 'Sortie libre' : it.name; { const sm = c.querySelector('.act-head small'); if (sm) sm.textContent = d.name; }
+    c.setAttribute('role', 'button'); c.tabIndex = 0; c.setAttribute('aria-label', `${a.free ? 'Sortie libre' : it.name}, ${fmtDate(a.date)}. Voir la journée`);
+    const go = () => { $('sortie-modal').hidden = true; openDayPage(a); };
+    c.addEventListener('click', go); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
     return c;
 }
-let SRT_N = 0, SRT_OBS = null;
+/* page d'une journée passée (version 651) : chiffres, tracé skié, pépites découvertes, partage ; ouverte depuis l'accueil d'Activité, Mes sorties ou un record */
+let DAY_RET = null;
+const ACT_VIEWS = ['act-main', 'act-badges', 'act-bdg', 'act-stats', 'act-sorties', 'act-day'];
+function openDayPage(a, ret) {
+  const d = DOMAINS.find(x => x.id === a.dom), it = !a.free && d && d.itins.find(x => x.id === a.itin); if (!d || (!it && !a.free)) return;
+  const xp = $('page-act').querySelector('.xp'), el = $('act-day'), esc = esc0;
+  DAY_RET = ret || { view: ACT_VIEWS.find(v => !$(v).hidden) || 'act-main', sc: xp.scrollTop, n: SRT_N, sel: STAT_SEL };
+  /* itinéraire interrompu : seulement les étapes et les pépites parcourues */
+  const part = it && a.partial && a.steps, t = it ? (part ? Object.assign({}, it, { id: it.id + '#' + a.steps, steps: it.steps.slice(0, a.steps) }) : it) : freeTrack(d, a.date + ' ' + a.start, a.km);
+  const peps = it ? itinPeps(d, it).filter(p => !part || p.step < a.steps) : [], name = it ? it.name : 'Sortie libre', E = t ? [{ iso: a.date, it: t, col: '#C2642C', lbl: dayLong(a.date), st: 'Fait' }] : [];
+  el.innerHTML = `<div class="dy-head"><span class="dy-k">${fmtDate(a.date)}</span><h1>${esc(name)}</h1>${part ? '<p>Itinéraire interrompu</p>' : ''}<i aria-hidden="true"></i></div>
+    ${actCard(a).querySelector('.ak').outerHTML}
+    ${t ? `<div class="mj-map" role="button" tabindex="0" aria-label="Ouvrir la carte de la journée en plein écran"><canvas aria-hidden="true"></canvas><span class="map-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></svg></span></div>` : ''}
+    ${peps.length ? `<div class="mj-peps"><h3>Les pépites découvertes</h3><ul>${peps.map(pp => `<li><i style="background:${PEP_META[pp.t].col}">${pepIcon(pp.t)}</i><span><b>${esc(pp.n)}</b><small>${PEP_META[pp.t].label}</small></span></li>`).join('')}</ul></div>` : ''}
+    <div class="dy-acts"><button type="button" class="mj-share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>Partager cette journée</button>
+    ${it ? '<button type="button" class="dy-it">Voir l’itinéraire ›</button>' : ''}</div>`;
+  ACT_VIEWS.forEach(v => { $(v).hidden = v !== 'act-day'; }); $('act-topbar').hidden = false; xp.scrollTop = 0;
+  $('act-back').setAttribute('aria-label', { 'act-sorties': 'Retour à Mes sorties', 'act-stats': 'Retour aux statistiques' }[DAY_RET.view] || 'Retour à l’activité');
+  const cv = el.querySelector('.mj-map canvas');
+  if (cv) { cv._dpr = Math.min(2, devicePixelRatio || 1); requestAnimationFrame(() => drawDayMap(cv, d, E));
+    const mw = el.querySelector('.mj-map'), go = () => it && !part ? openItinMap(d, it) : openSejMap(d, E, name + ' · ' + dayLong(a.date));
+    mw.addEventListener('click', go); mw.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }
+  el.querySelector('.mj-share').addEventListener('click', () => {
+    const seen = new Set(), all = new Set(d.data.items.filter(x => 'vbrn'.includes(x.t) && x.n).map(x => x.t + '|' + x.n)).size; if (t) t.steps.forEach(st => st.runs.forEach(r => { if (r.t !== 'h') seen.add(r.t + '|' + r.n); }));
+    openRecap(d, sejPlan(), { n: 1, ch: sejChallenges(d, [{ iso: a.date }], []), km: a.km || 0, dm: a.dm || 0, p: peps.length, runs: seen.size, all, pct: all ? Math.max(seen.size ? 1 : 0, Math.round(seen.size / all * 100)) : 0, iso: a.date, ent: E, outs: [{ x: { iso: a.date, k: -1 }, o: { a, it, free: !it, trk: t } }] }, 'Ma journée', new Date(a.date + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })); });
+  const vi = el.querySelector('.dy-it'); if (vi) vi.addEventListener('click', () => { const R = DAY_RET, sc = xp.scrollTop, F = SRT_F;
+    openFromTab('activite', d, it, 'à la journée', () => { setTab('activite');
+      if (R.view === 'act-sorties') { SRT_F = F; showSorties(true); while (SRT_N < R.n) moreSorties(); } else if (R.view === 'act-stats') { showStats(); showStats(R.sel); }
+      openDayPage(a, R); xp.scrollTop = sc; }); });
+  $('act-back').focus({ preventScroll: true });
+}
+/* retour depuis la page d'une journée : la vue d'origine est restée en place, à la même position */
+function closeDayPage() {
+  const R = DAY_RET || { view: 'act-main', sc: 0 }; ACT_VIEWS.forEach(v => { $(v).hidden = v !== R.view; }); $('act-topbar').hidden = R.view === 'act-main';
+  $('act-back').setAttribute('aria-label', 'Retour à l’activité'); $('page-act').querySelector('.xp').scrollTop = R.sc;
+}
+let SRT_N = 0, SRT_OBS = null, SRT_F = 'all';
+/* filtres de Mes sorties : toutes, itinéraires Mono, sorties libres */
+const srtList = () => sortedActs().filter(a => SRT_F === 'all' || !!a.free === (SRT_F === 'free'));
+/* Mes sorties en carnet de saison (version 653) : un bandeau par saison, la dernière sortie en grand, les autres en lignes avec vignette */
+function srtMedia(a, cls, w, h) {
+  const d = DOMAINS.find(x => x.id === a.dom), it = !a.free && d.itins.find(x => x.id === a.itin), ph = it && photoOf(d, it), el = document.createElement('div'); el.className = cls; el.setAttribute('aria-hidden', 'true');
+  if (ph) { el.style.backgroundImage = `var(--ph-${ph})`; return el; }
+  const t = it || freeTrack(d, a.date + ' ' + a.start, a.km); if (!t) return el;
+  const c = document.createElement('canvas'); c._dpr = Math.min(2, devicePixelRatio || 1); c._noN = true; el.appendChild(c);
+  const q = stepsBox(t.steps), p = 60, ar = w / h; let bw = q[2] - q[0] + 2 * p, bh = q[3] - q[1] + 2 * p; if (bw / bh < ar) bw = bh * ar; else bh = bw / ar; const cx = (q[0] + q[2]) / 2, cy = (q[1] + q[3]) / 2;
+  requestAnimationFrame(() => drawSejMap(c, d, [{ it: t, col: '#C2642C' }], w, h, null, w < 100 ? 0.95 : 1, [cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2])); return el;
+}
+function srtItem(a, big) {
+  const d = DOMAINS.find(x => x.id === a.dom), it = d && !a.free && d.itins.find(x => x.id === a.itin); if (!d || (!it && !a.free)) return null;
+  const nm = it ? it.name : 'Sortie libre', dm = DOMAINS.length > 1 ? ' · ' + esc0(d.name) : '', c = document.createElement('article'); c.className = big ? 'ms-big' : 'ms-row';
+  if (big) { const m = srtMedia(a, 'ms-img', 358, 190); m.insertAdjacentHTML('beforeend', `<div class="ms-t"><span>${fmtDate(a.date)}${dm}${a.partial && it ? ' · Interrompu' : ''}</span><b>${esc0(nm)}</b><i>›</i></div>`); c.append(m, actCard(a).querySelector('.ak')); }
+  else { c.appendChild(srtMedia(a, 'ms-th', 84, 84)); c.insertAdjacentHTML('beforeend', `<div class="ms-x"><span>${new Date(a.date + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'long' })}${dm}</span><b>${esc0(nm)}</b><p>${a.partial && it ? 'Interrompu · ' : ''}<strong>${dec(a.km)} km</strong> · ${nb(a.dm)} m · ${fmtH(a.dur)}</p></div><i aria-hidden="true">›</i>`); }
+  c.setAttribute('role', 'button'); c.tabIndex = 0; c.setAttribute('aria-label', `${nm}, ${fmtDate(a.date)}. Voir la journée`);
+  c.addEventListener('click', () => openDayPage(a)); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDayPage(a); } }); return c;
+}
+/* bandeau d'une saison : totaux des sorties affichées par le filtre */
+function srtSeason(y, T) {
+  const sum = k => T.reduce((x, a) => x + (a[k] || 0), 0), peps = new Set();
+  T.filter(a => !a.free && !a.partial).forEach(a => { const d = DOMAINS.find(x => x.id === a.dom), it = d && d.itins.find(x => x.id === a.itin); if (it) itinPeps(d, it).forEach(pp => peps.add(d.id + '/' + pp.n)); });
+  const c = document.createElement('section'); c.className = 'ms-sea'; c.setAttribute('aria-label', seasonLbl(y));
+  c.innerHTML = `<small>${seasonLbl(y)}</small><h2>${T.length} sortie${T.length > 1 ? 's' : ''}</h2><div><p><b>${dec(Math.round(sum('km')))}<em>km</em></b>parcourus</p><p><b>${nb(Math.round(sum('dm') / 10) * 10)}<em>m</em></b>de dénivelé</p>${peps.size ? `<p><b>${peps.size}</b>pépite${peps.size > 1 ? 's' : ''}</p>` : `<p><b>${fmtH(Math.round(sum('ski')))}</b>de ski</p>`}</div>`; return c;
+}
 function moreSorties() {
-  const L = sortedActs(), list = $('srt-all'), next = L.slice(SRT_N, SRT_N + 5);
-  next.forEach(a => { const c = actCard(a); if (c) list.appendChild(c); });
+  const L = srtList(), list = $('srt-all'), next = L.slice(SRT_N, SRT_N + 8);
+  next.forEach((a, k) => { const i = SRT_N + k, y = seasonOf(a.date);
+    if (!i || seasonOf(L[i - 1].date) !== y) list.appendChild(srtSeason(y, L.filter(x => seasonOf(x.date) === y)));
+    const c = srtItem(a, !i); if (!c) return; if (!i) return list.appendChild(c);
+    let g = list.lastElementChild; if (!g || !g.classList.contains('ms-list')) { g = document.createElement('div'); g.className = 'ms-list'; list.appendChild(g); } g.appendChild(c); });
   SRT_N += next.length;
   $('srt-more').hidden = SRT_N >= L.length;
   $('srt-end').hidden = SRT_N < L.length;
 }
-function showSorties() {
-  const el = $('act-sorties'), L = sortedActs();
-  el.innerHTML = `<div class="xp-head"><h1>Mes sorties</h1><p>${L.length} sorties, de la plus récente à la plus ancienne</p></div>
+function showSorties(keep) {
+  if (!keep) SRT_F = 'all';
+  const el = $('act-sorties'), L = sortedActs(), nF = L.filter(a => a.free).length;
+  el.innerHTML = `<div class="xp-head"><h1>Mes sorties</h1></div>
+    ${nF && nF < L.length ? `<div class="ssn-bar" role="group" aria-label="Type de sortie">${[['all', 'Toutes', L.length], ['itin', 'Itinéraires', L.length - nF], ['free', 'Sorties libres', nF]].map(([k, l, n]) => `<button type="button" class="ssn" data-srf="${k}" aria-pressed="${SRT_F === k}">${l} (${n})</button>`).join('')}</div>` : ''}
     <div class="xp-list" id="srt-all"></div>
     <p class="srt-load" id="srt-more" aria-live="polite">Chargement des sorties suivantes…</p>
-    <p class="note" id="srt-end" hidden>Vous avez vu toutes vos sorties. Les sorties « Démo » sont des exemples pour la maquette.</p>`;
+    <p class="note" id="srt-end" hidden>Vous avez vu toutes vos sorties. La plupart sont des exemples pour la maquette.</p>`;
   $('act-topbar').hidden = false;
   $('act-main').hidden = true; $('act-badges').hidden = true; $('act-stats').hidden = true; el.hidden = false;
   const sc = $('page-act').querySelector('.xp'); sc.scrollTop = 0;
   SRT_N = 0; moreSorties();
   if (SRT_OBS) SRT_OBS.disconnect();
-  SRT_OBS = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && SRT_N < sortedActs().length && !$('act-sorties').hidden) setTimeout(moreSorties, 350); }, { root: sc, rootMargin: '0px 0px 200px 0px' });
+  SRT_OBS = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && SRT_N < srtList().length && !$('act-sorties').hidden) setTimeout(moreSorties, 350); }, { root: sc, rootMargin: '0px 0px 200px 0px' });
   SRT_OBS.observe($('srt-more'));
+  el.querySelectorAll('[data-srf]').forEach(b => b.addEventListener('click', () => { if (SRT_F === b.dataset.srf) return; SRT_F = b.dataset.srf; el.querySelectorAll('[data-srf]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    $('srt-all').innerHTML = ''; SRT_N = 0; moreSorties(); SRT_OBS.unobserve($('srt-more')); SRT_OBS.observe($('srt-more')); }));
   $('act-back').focus({ preventScroll: true });
 }
 function openBadge(b, from) {
@@ -7477,21 +7669,13 @@ function openBadge(b, from) {
 }
 $('phone').appendChild($('bmodal')); /* fiche badge utilisable aussi depuis le récap de sortie */
 function closeBadge() { const m = $('bmodal'); if (m.hidden) return; m.hidden = true; if (m._from) m._from.focus({ preventScroll: true }); }
-$('act-back').addEventListener('click', () => { if (!$('act-bdg').hidden) { const r = BDG_RET; $('act-bdg').hidden = true; showBadges(true); if (r) $('page-act').querySelector('.xp').scrollTop = r; } else showActMain(); });
+$('act-back').addEventListener('click', () => { if (!$('act-day').hidden) return closeDayPage(); if (!$('act-bdg').hidden) { const r = BDG_RET; $('act-bdg').hidden = true; showBadges(true); if (r) $('page-act').querySelector('.xp').scrollTop = r; } else showActMain(); });
 function showActMain() {
-  $('act-topbar').hidden = true; $('act-badges').hidden = true; $('act-bdg').hidden = true; $('act-stats').hidden = true; $('act-sorties').hidden = true; $('act-main').hidden = false; $('page-act').querySelector('.xp').scrollTop = 0; }
+  $('act-day').hidden = true; $('act-topbar').hidden = true; $('act-badges').hidden = true; $('act-bdg').hidden = true; $('act-stats').hidden = true; $('act-sorties').hidden = true; $('act-main').hidden = false; $('page-act').querySelector('.xp').scrollTop = 0; }
 
 
-/* flèche retour posée sur la ligne « Activité » des pages Défis, Statistiques et Mes sorties */
-function actKick(el) {
-  const h = el.querySelector('.xp-head'); if (!h || h.querySelector('.xp-kb')) return;
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'xp-kb'; b.setAttribute('aria-label', 'Retour à l’activité');
-  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
-  b.addEventListener('click', () => $('act-back').click()); h.prepend(b);
-}
-new MutationObserver(() => ['act-badges', 'act-stats', 'act-sorties'].forEach(id => actKick($(id)))).observe($('page-act'), { childList: true, subtree: true });
 /* ---------- Défis v3 : filtres, catégories repliables, fiche d'un défi ---------- */
-const BCAT_IC = { pep: 'gem', assid: 'cal', itin: 'route', dom: 'globe', niv: 'blue', perf: 'bolt', cond: 'flake', soc: 'group' };
+const BCAT_IC = { pep: 'gem', assid: 'cal', itin: 'route', dom: 'globe', niv: 'level', perf: 'bolt', cond: 'flake', soc: 'group' };
 let BDG_OPEN = new Set(), BDG_RET = 0, BDG_DATES = null, BDG_NEW_CAT = null; /* catégories repliées à l'ouverture ; celle d'un badge tout juste débloqué s'ouvre */
 const escB = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const CHK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -7750,21 +7934,21 @@ function accBadge(d, it) { return ''; if (fullAccess(d)) return ''; return hasAc
 function openPaywall(d, it, after, onb) {
   d = d || xdom(); let sh = $('pw-sheet');
   if (!sh) { sh = document.createElement('div'); sh.className = 'sheet pw-sheet'; sh.id = 'pw-sheet'; sh.hidden = true; $('phone').appendChild(sh); }
-  const ph = it && photoOf(d, it), UP = it ? itinPrice(it) : null, S = { plan: it ? 'unit' : 'saison' }, PASS = PASS_PRICE;
+  const ph = it && photoOf(d, it), UP = it ? itinPrice(it) : null, S = { plan: it ? 'unit' : 'saison' }, PASS = PASS_PRICE,
+    NB = new Set(d.itins.map(baseOf)).size, RD = '<i class="pw-rd" aria-hidden="true"></i>'; /* version 641 : panneau allégé, une seule phrase de garantie sous le bouton */
   const refreshAll = () => { try { if (!$('xp-home').hidden) buildHome(); } catch (e) {} try { buildSejour(); } catch (e) {} try { renderNavHome(); } catch (e) {} try { if (!$('page-acc').hidden) refreshAccount(); } catch (e) {} };
   const draw = () => {
     const prevPanel = sh.querySelector('.pw-panel'), prevScroll = prevPanel ? prevPanel.scrollTop : 0;
     const html = `<div class="sheet-back" data-pwx></div><div class="sheet-panel pw-panel" role="dialog" aria-modal="true" aria-labelledby="pw-t"><span class="pw-hero" style="background-image:${ph ? `var(--ph-${ph})` : 'var(--wc-photo)'}" aria-hidden="true"></span><span class="sheet-grip" aria-hidden="true"></span><button type="button" class="sum-x pw-x" aria-label="Fermer" data-pwx>×</button>
-      <div class="pw-body"><span class="pw-k">Mono</span><h2 id="pw-t">Débloquez ${esc0(it ? it.name : d.name)}</h2><i class="pw-ul" aria-hidden="true"></i>
-      <p class="pw-sub">${it ? 'Achetez cet itinéraire seul, ou débloquez tout le domaine avec le Pass 3 Vallées.' : 'Débloquez tous les itinéraires des 3 Vallées et leurs pépites, mis à jour gratuitement et accessibles sans limite de durée.'}</p>
+      <div class="pw-body pw-lt"><h2 id="pw-t">Débloquez ${esc0(it ? it.name : d.name)}</h2><i class="pw-ul" aria-hidden="true"></i>
       <div class="pw-opts" role="radiogroup" aria-label="Offres">
-        ${it ? `<button type="button" class="pw-o" role="radio" aria-checked="${S.plan === 'unit'}" data-pl="unit"><span><b>Cet itinéraire</b><small>Mis à jour gratuitement · sans limite de durée</small></span><strong>${UP.l}<small>une fois</small></strong></button>` : ''}
-        <button type="button" class="pw-o" role="radio" aria-checked="${S.plan === 'saison'}" data-pl="saison"><span><b>Pass 3 Vallées</b><small>Tous les itinéraires et leurs pépites<br>Édition 2029-2030 · sans limite de durée</small></span><strong>${PASS}<small>une fois</small></strong></button>
-        ${onb && !it ? `<button type="button" class="pw-o pw-lite" role="radio" aria-checked="${S.plan === 'free'}" data-pl="free"><span><b>Mono découverte</b><small>${FREE_N(d)} itinéraires offerts par domaine</small></span><strong>Gratuit</strong></button>` : ''}
+        ${it ? `<button type="button" class="pw-o" role="radio" aria-checked="${S.plan === 'unit'}" data-pl="unit">${RD}<span><b>Cet itinéraire</b></span><strong>${UP.l}</strong></button>` : ''}
+        <button type="button" class="pw-o" role="radio" aria-checked="${S.plan === 'saison'}" data-pl="saison">${it || onb ? RD : ''}<span><b>Pass 3 Vallées</b><small>Les ${NB} itinéraires et leurs pépites</small></span><strong>${PASS}</strong></button>
+        ${onb && !it ? `<button type="button" class="pw-o pw-lite" role="radio" aria-checked="${S.plan === 'free'}" data-pl="free">${RD}<span><b>Mono découverte</b><small>${FREE_N(d)} itinéraires offerts par domaine</small></span><strong>Gratuit</strong></button>` : ''}
       </div>
-      <button type="button" class="cta pw-go">${S.plan === 'free' ? 'Continuer avec Mono découverte' : `Continuer · ${S.plan === 'unit' ? UP.l : PASS}`}</button>
-      ${onb ? '' : '<button type="button" class="pw-later" data-pwx>Plus tard</button>'}
-      <p class="pw-fine"><button type="button" class="pw-rest">Restaurer mes achats</button> · Paiement via l’App Store ou Google Play</p></div></div>`;
+      <button type="button" class="cta pw-go">${S.plan === 'free' ? 'Continuer avec Mono découverte' : `Débloquer · ${S.plan === 'unit' ? UP.l : PASS}`}</button>
+      <p class="pw-fine pw-gar"${S.plan === 'free' ? ' style="visibility:hidden"' : ''}>Paiement unique, sans abonnement ni limite de durée</p>
+      <button type="button" class="pw-rest">Restaurer mes achats</button></div></div>`;
     if (prevPanel && !sh.hidden) { const tmp = document.createElement('div'); tmp.innerHTML = html; prevPanel.innerHTML = tmp.querySelector('.pw-panel').innerHTML; prevPanel.scrollTop = prevScroll; }
     else sh.innerHTML = html;
     sh.querySelectorAll('[data-pwx]').forEach(e => e.addEventListener('click', () => { sh.hidden = true; }));
@@ -7822,7 +8006,7 @@ function openPaywallOld(d, it, after, onb) {
       <div class="pw-opts" role="radiogroup" aria-label="Formules">
         ${it ? `<button type="button" class="pw-o" role="radio" aria-checked="${S.plan === 'unit'}" data-pl="unit"><span><b>Cet itinéraire</b><small>Mis à jour gratuitement · sans limite de durée</small></span><strong>${UP.l}<small>une fois</small></strong></button>` : ''}
         <button type="button" class="pw-o" role="radio" aria-checked="${S.plan === 'semaine'}" data-pl="semaine"><span><b>Mono Semaine</b><small>Tous les itinéraires ${esc0(/^Les /.test(d.name) ? 'des ' + d.name.slice(4) : 'de ' + d.name)}<br>7 jours sans renouvellement</small></span><strong>${CR ? `<s>19,99 €</s>${fmtE(Math.max(0, 19.99 - CR))}` : '19,99 €'}<small>/ 7 jours</small></strong></button>
-        ${S.plan === 'semaine' ? `<div class="pw-st"><span>Votre semaine commence</span><div>${starts.map(o => `<button type="button" class="pw-c" aria-pressed="${S.start === o.id}" data-st="${o.id}">${o.l}${o.iso ? ` · ${new Date(o.iso + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}` : ''}</button>`).join('')}<label class="pw-c pw-date${S.start === 'date' ? ' on' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>${S.start === 'date' && S.date ? new Date(S.date + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : 'Choisir une date'}<input type="date" min="${isoDay(Date.now())}" max="2027-04-23" value="${S.date || ''}" aria-label="Choisir la date de début"></label></div></div>` : ''}
+        ${S.plan === 'semaine' ? `<div class="pw-st"><span>Votre semaine commence</span><div>${starts.map(o => `<button type="button" class="pw-c" aria-pressed="${S.start === o.id}" data-st="${o.id}">${o.l}${o.iso ? ` · ${new Date(o.iso + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}` : ''}</button>`).join('')}<label class="pw-c pw-date${S.start === 'date' ? ' on' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>${S.start === 'date' && S.date ? new Date(S.date + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : 'Choisir une date'}<input type="date" min="${isoDay(Date.now())}" max="2027-04-23" value="${S.date || ''}" aria-label="Choisir la date de début"></label></div></div>` : ''}
         <button type="button" class="pw-o" role="radio" aria-checked="${S.plan === 'saison'}" data-pl="saison"><span><em class="pw-tag">Le plus complet</em><b>Mono Saison</b><small>Tous les itinéraires, tous les domaines<br>Jusqu’au 30 avril 2027</small></span><strong>${CR ? `<s>39,99 €</s>${fmtE(39.99 - CR)}` : '39,99 €'}<small>/ saison</small></strong></button>
         ${onb && !it ? `<button type="button" class="pw-o pw-lite" role="radio" aria-checked="${S.plan === 'free'}" data-pl="free"><span><b>Mono Lite</b><small>3 itinéraires disponibles</small></span><strong>Gratuit</strong></button>` : ''}
       </div>
@@ -8038,14 +8222,14 @@ function buildPlanOld() {
   $('pl-pay').addEventListener('click', () => openChoice('Moyen de paiement', 'Choisissez le moyen de paiement utilisé pour vos achats Mono.', PAY_OPTS, 'pay', o => { savePlan(); accToast(`Moyen de paiement : ${o.name}.`); }, PLAN_ST));
   el.querySelectorAll('[data-inv]').forEach(b => b.addEventListener('click', () => accToast('Téléchargement de la facture : à construire dans la maquette.')));
 }
-const ACC_PREFS = { notif: true, units: 'metric', lang: 'fr', shop: true, pace: 'ontime', vision: false };
+const ACC_PREFS = { notif: true, units: 'metric', lang: 'fr', shop: false, pace: 'ontime', vision: false };
 /* charte définitive (décembre 2026) : ces classes sur <html> portent le style de l'app ; il n'y a plus de variantes */
 function applyLook() { document.documentElement.classList.add('look-illus', 'photo-on', 'fiche2', 'xp-dark', 'xcreme', 'pcreme', 'gcreme', 'tcreme'); }
 const UNIT_OPTS = [{ id: 'metric', name: 'Métrique', desc: 'Kilomètres, km/h et mètres' }, { id: 'imperial', name: 'Impérial', desc: 'Miles, mph et pieds' }];
 const LANG_OPTS = [{ id: 'fr', name: 'Français', desc: 'Français' }, { id: 'en', name: 'English', desc: 'Anglais' }, { id: 'de', name: 'Deutsch', desc: 'Allemand' }, { id: 'it', name: 'Italiano', desc: 'Italien' }, { id: 'nl', name: 'Nederlands', desc: 'Néerlandais' }];
-try { const v = JSON.parse(localStorage.getItem('mono-prefs-v1') || '{}'); if (v.units) ACC_PREFS.units = v.units; if (v.lang) ACC_PREFS.lang = v.lang; if (typeof v.notif === 'boolean') ACC_PREFS.notif = v.notif; if (typeof v.shop === 'boolean') ACC_PREFS.shop = v.shop; if (typeof v.vision === 'boolean') ACC_PREFS.vision = v.vision; if (v.pace) ACC_PREFS.pace = v.pace; } catch (e) {}
+try { const v = JSON.parse(localStorage.getItem('mono-prefs-v1') || '{}'); if (v.units) ACC_PREFS.units = v.units; if (v.lang) ACC_PREFS.lang = v.lang; if (typeof v.notif === 'boolean') ACC_PREFS.notif = v.notif; if (typeof v.shopOn === 'boolean') ACC_PREFS.shop = v.shopOn; if (typeof v.vision === 'boolean') ACC_PREFS.vision = v.vision; if (v.pace) ACC_PREFS.pace = v.pace; } catch (e) {}
 applyLook();
-function savePrefs() { try { localStorage.setItem('mono-prefs-v1', JSON.stringify({ units: ACC_PREFS.units, lang: ACC_PREFS.lang, notif: ACC_PREFS.notif, shop: ACC_PREFS.shop, pace: ACC_PREFS.pace, vision: ACC_PREFS.vision })); } catch (e) {} }
+function savePrefs() { try { localStorage.setItem('mono-prefs-v1', JSON.stringify({ units: ACC_PREFS.units, lang: ACC_PREFS.lang, notif: ACC_PREFS.notif, shopOn: ACC_PREFS.shop, pace: ACC_PREFS.pace, vision: ACC_PREFS.vision })); } catch (e) {} }
 function openChoice(title, sub, opts, key, done, store) {
   store = store || ACC_PREFS;
   const m = $('opt-modal'), list = $('opt-list'); list.innerHTML = '';
@@ -8089,7 +8273,7 @@ function buildAccount() {
   ACC_VIEW = 'main'; planCheck(); const PS = planStatus();
   const A = ACCOUNT, el = $('acc-main'), esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), GU = isGuest();
   el.classList.add('acc2', 'acc3');
-  const RIC = { user: '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6"/>', level: '<path d="M2.5 19.5 9 8.5l3.6 6.1 2.4-3.6 6.5 8.5Z"/><path d="m7.2 11.6 1.8 1.6 1.6-1.4"/>', name: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.5-1.6 1.6-2.4 3-2.4s2.5.8 3 2.4M14 10h4M14 13.5h3"/>', email: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/>', phone: '<path d="M6.5 3.5h3l1.5 4.5-2 1.3a11 11 0 0 0 5.7 5.7l1.3-2 4.5 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>', birth: '<rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>', country: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.6 3.6 5.5 3.6 8.5s-1 5.9-3.6 8.5c-2.6-2.6-3.6-5.5-3.6-8.5s1-5.9 3.6-8.5z"/>', pwd: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2"/>', notif: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>', units: '<path d="M4 17 17 4l3 3L7 20z"/><path d="M8 13l2 2M11 10l2 2M14 7l2 2"/>', lang: '<path d="M4 5.5h9M8.5 3.5v2M6 5.5c.5 3.5 2.6 6 5.5 7.5M11 5.5c-.6 3.6-2.8 6.4-6.5 8"/><path d="m12 20.5 3.8-9 3.8 9M13.3 17.5h5"/>', export: '<path d="M12 3.5v11"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 16.5v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/>', cgu: '<path d="M7 3.5h7l4 4v13H7Z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/>', privacy: '<path d="M12 3.5 19 6v5.5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/>', logout: '<path d="M14 4.5H7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h7"/><path d="M10.5 12h10M17 8.5l3.5 3.5-3.5 3.5"/>', delete: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/><path d="M10 11v5.5M14 11v5.5"/>' };
+  const RIC = { user: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6"/>', level: '<path d="M5 20v-3M10 20v-7M15 20v-11M20 20V4"/>', name: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.5-1.6 1.6-2.4 3-2.4s2.5.8 3 2.4M14 10h4M14 13.5h3"/>', email: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/>', phone: '<path d="M6.5 3.5h3l1.5 4.5-2 1.3a11 11 0 0 0 5.7 5.7l1.3-2 4.5 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>', birth: '<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>', country: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.6 3.6 5.5 3.6 8.5s-1 5.9-3.6 8.5c-2.6-2.6-3.6-5.5-3.6-8.5s1-5.9 3.6-8.5z"/>', pwd: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2"/>', notif: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>', units: '<path d="M4 17 17 4l3 3L7 20z"/><path d="M8 13l2 2M11 10l2 2M14 7l2 2"/>', lang: '<path d="M4 5.5h9M8.5 3.5v2M6 5.5c.5 3.5 2.6 6 5.5 7.5M11 5.5c-.6 3.6-2.8 6.4-6.5 8"/><path d="m12 20.5 3.8-9 3.8 9M13.3 17.5h5"/>', export: '<path d="M12 3.5v11"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 16.5v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/>', cgu: '<path d="M7 3.5h7l4 4v13H7Z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/>', privacy: '<path d="M12 3.5 19 6v5.5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/>', logout: '<path d="M14 4.5H7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h7"/><path d="M10.5 12h10M17 8.5l3.5 3.5-3.5 3.5"/>', delete: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/><path d="M10 11v5.5M14 11v5.5"/>' };
   const ric = id => RIC[id] ? `<span class="r-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${RIC[id]}</svg></span>` : '';
   const row = (k, v, action, id) => `<button type="button" class="rowb" data-id="${id}"${action ? ` aria-label="${esc(k)}${v ? ' : ' + esc(v) : ''}. ${esc(action)}"` : ''}>${ric(id)}<span class="k"><b>${esc(k)}</b>${v ? `<span>${esc(v)}</span>` : ''}</span><span class="go" aria-hidden="true">›</span></button>`;
   const tog = (k, v, id) => `<button type="button" class="rowb" role="switch" aria-checked="${ACC_PREFS[id]}" data-tog="${id}">${ric(id)}<span class="k"><b>${esc(k)}</b>${v ? `<span>${esc(v)}</span>` : ''}</span><span class="sw2" aria-hidden="true"></span></button>`;
@@ -8126,7 +8310,7 @@ function buildAccount() {
       ${row('Météo simulée', (WX_OPTS.find(o => o.id === WX_ID) || {}).name + ' · pour tester les recommandations', 'Modifier', 'wx')}
       ${row('Achats simulés', (PLAN_ST.cur === 'saison' ? 'Pass 3 Vallées' : (PLAN_ST.owned || []).length ? 'Un itinéraire acheté' : 'Aucun achat') + ' · pour tester le parcours d’achat', 'Modifier', 'sim-plan')}
       ${tog('Vision : séjour planifié par Mono', 'Feuille de route, pas au lancement : questionnaire et planification de tout le séjour', 'vision')}
-      ${tog('Mono Shop', 'Accessoires à commander dans Mon séjour', 'shop')}
+      ${tog('Mono Shop', 'Masquée pour le lancement : accessoires à commander dans Mon séjour', 'shop')}
       ${row('Notification du soir', 'Simuler le rappel de 19 h pour demain', '', 'eve')}
       ${row('Rythme simulé', PACE_OPTS.find(o => o.id === ACC_PREFS.pace).name + ' · pour tester les alertes d’horaire', 'Modifier', 'pace')}
       ${row('Réinitialiser des badges', demoReset().length ? `${demoReset().length} badges à redébloquer à la prochaine sortie` : 'Pour revoir l’animation de déblocage', '', 'demo-reset')}
@@ -8135,7 +8319,7 @@ function buildAccount() {
     <p class="acc-ver">Maquette Mono · données de compte fictives</p></div>`;
   el.querySelectorAll('[data-au]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.au; AU_CTX = 'upgrade'; AU_MODE = 'signup'; if (k === 'mail') return openAuth('signup', 'upgrade'); accountDone(k === 'apple' ? 'Apple' : 'Google'); }));
   el.querySelectorAll('[data-tog]').forEach(b => b.addEventListener('click', () => {
-    const k = b.dataset.tog; ACC_PREFS[k] = !ACC_PREFS[k]; b.setAttribute('aria-checked', String(ACC_PREFS[k])); savePrefs(); if (k === 'shop') accToast(`Mono Shop ${ACC_PREFS.shop ? 'affiché' : 'masqué'} dans Mon séjour.`); if (k === 'vision') { try { buildSejour(); } catch (e) {} accToast(ACC_PREFS.vision ? 'Vision activée : Mono peut planifier tout le séjour.' : 'Version de lancement : Mono propose une journée à la fois.'); }
+    const k = b.dataset.tog; ACC_PREFS[k] = !ACC_PREFS[k]; b.setAttribute('aria-checked', String(ACC_PREFS[k])); savePrefs(); if (k === 'shop') { try { buildSejour(); } catch (e) {} accToast(`Mono Shop ${ACC_PREFS.shop ? 'affichée' : 'masquée'} dans Mon séjour.`); } if (k === 'vision') { try { buildSejour(); } catch (e) {} accToast(ACC_PREFS.vision ? 'Vision activée : Mono peut planifier tout le séjour.' : 'Version de lancement : Mono propose une journée à la fois.'); }
   }));
   el.querySelectorAll('[data-id]').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.id === 'units') return openChoice('Unités', 'Choisissez le système d’unités utilisé pour les distances, vitesses et altitudes.', UNIT_OPTS, 'units', o => accToast(`Unités : ${o.name.toLowerCase()}.`));
@@ -8299,7 +8483,7 @@ let AVIS = null;
 function renderRate(it, fresh) {
   const box = $('fr-rate'); if (!box) return; box.hidden = !it; if (!it) { box.innerHTML = ''; return; }
   AVIS = !fresh && AVIS && AVIS.itin === it.id ? AVIS : { dom: DOM.id, itin: it.id, stars: 0, diff: '', tags: [], txt: '', sent: false };
-  const A = AVIS, star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8Z"/></svg>';
+  const A = AVIS, star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
   if (A.sent) { box.innerHTML = `<div class="rt-ok"><span aria-hidden="true">✓</span><b>Merci pour votre avis !</b><p>Il aide Mono à améliorer ses itinéraires et ses recommandations.</p></div>`; return; }
   const lbl = ['', 'Décevant', 'Moyen', 'Bien', 'Très bien', 'Exceptionnel'][A.stars];
   box.innerHTML = `<h3 id="fr-rate-t">Qu’avez-vous pensé de cet itinéraire ?</h3>
@@ -8374,13 +8558,13 @@ function renderNavHome() {
   const box = $('nv2'); if (!box) return;
   const d = xdom(); let p = null; try { p = dayPick(d, isoDay(Date.now())); } catch (e) {}
   const it = p && !p.rest && p.it, lk = it && !hasAccess(d, it), run = typeof ITREC !== 'undefined' && ITREC.t0 && CUR_ITIN && CUR_ITIN.id;
-  const RIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18.5" r="2.3"/><path d="M8.3 18.5H15a3.4 3.4 0 0 0 0-6.8H9a3.4 3.4 0 0 1 0-6.8h3.5"/><path d="M18 2.8a2.6 2.6 0 0 1 2.6 2.6c0 2-2.6 4.4-2.6 4.4s-2.6-2.4-2.6-4.4A2.6 2.6 0 0 1 18 2.8Z"/><circle cx="18" cy="5.4" r=".6"/></svg>';
-  const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19.5 9 8l3.5 5.5 2.5-3.5 7 9.5Z"/><path d="m7.4 10.6 1.6 1.4 1.4-1.1"/></svg>';
+  const RIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19h7a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7h7"/></svg>';
+  const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5 9 8l4 6.5 2.5-3.5 6 8.5Z"/></svg>';
   let main;
   if (run) { const k = typeof step !== 'undefined' ? step : 0, n = typeof ROUTE !== 'undefined' ? ROUTE.length : 0;
     main = `<div class="nv3-main" data-nv-main><span class="nv3-ic" aria-hidden="true">${RIC}</span><span class="nv3-tx"><small class="nv3-k">En cours</small><h2>${esc0(CUR_ITIN.name)}</h2><p>Étape ${Math.max(1, k + 1)} sur ${n}</p></span></div><button type="button" class="nv3-go" data-nv-go><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>Reprendre le guidage</button>`; }
   else if (it) { const PL = itinPlan(it);
-    main = `<div class="nv3-main" data-nv-main role="button" tabindex="0" aria-label="Voir la fiche ${esc0(it.name)}"><span class="nv3-ic" aria-hidden="true">${RIC}</span><span class="nv3-tx"><small class="nv3-k">Aujourd’hui</small><h2>${esc0(it.name)}</h2><p>Départ conseillé ${hm(PL.start)} · fin vers ${hm(Math.round(PL.end / 5) * 5)}</p></span><em aria-hidden="true">›</em></div><button type="button" class="nv3-go" data-nv-go>${lk ? LOCK_IC + 'Débloquer cet itinéraire' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>C’est parti'}</button>`; }
+    main = `<div class="nv3-main" data-nv-main role="button" tabindex="0" aria-label="Voir la fiche ${esc0(it.name)}"><span class="nv3-ic" aria-hidden="true">${RIC}</span><span class="nv3-tx"><small class="nv3-k">Aujourd’hui</small><h2>${esc0(it.name)}</h2><p><span style="white-space:nowrap">Départ conseillé ${hm(PL.start)}</span> · <span style="white-space:nowrap">fin vers ${hm(Math.round(PL.end / 5) * 5)}</span></p></span><em aria-hidden="true">›</em></div><button type="button" class="nv3-go" data-nv-go>${lk ? `Débloquer dès ${itinPrice(it).l.replace(/ /g, '\u00a0')}` : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>C’est parti'}</button>`; }
   else main = `<div class="nv3-main" data-nv-main role="button" tabindex="0"><span class="nv3-ic" aria-hidden="true">${RIC}</span><span class="nv3-tx"><h2>Suivre un itinéraire</h2><p>Laissez-vous guider étape par étape et découvrez les secrets du domaine.</p></span><em aria-hidden="true">›</em></div>`;
   box.innerHTML = `<section class="nv2 nv3"><div class="nv2-hero"><span class="a2-k">Naviguer</span><h1>Prêt à skier ?</h1><i class="nv2-bar" aria-hidden="true"></i></div>
     <div class="nv3-sheet"><div class="nv3-card">${main}</div>
@@ -8406,7 +8590,7 @@ $('fr-share').addEventListener('click', async () => {
   const d = DOMAINS.find(x => x.id === a.dom), it = d && !a.free && d.itins.find(x => x.id === a.itin);
   const nb2 = $('fr-badges').hidden ? 0 : $('fr-badges').querySelectorAll('.frb').length;
   const what = it ? `${it.name}${a.partial ? ' (en partie)' : ''}` : 'Sortie libre';
-  const text = `⛷ ${what} · ${d ? d.name : ''}\n${dec(a.km)} km · ${nb(a.dm)} m de dénivelé · ${fmtH(a.ski)} de ski${a.max ? ` · ${a.max} km/h max` : ''}${nb2 ? `\n🏅 ${nb2} badge${nb2 > 1 ? 's' : ''} débloqué${nb2 > 1 ? 's' : ''}` : ''}\nAvec Mono`;
+  const text = `⛷ ${what} · ${d ? d.name : ''}\n${dec(a.km)} km · ${nb(a.dm)} m de dénivelé · ${fmtH(a.ski)} de ski${nb2 ? `\n🏅 ${nb2} badge${nb2 > 1 ? 's' : ''} débloqué${nb2 > 1 ? 's' : ''}` : ''}\nAvec Mono`;
   const url = location.href.split('#')[0] + (it ? '#' + d.id + '/' + (it.variantOf || it.id) : '');
   try { localStorage.setItem(SHARE_KEY, String(shareCount() + 1)); } catch (e) {}
   try { if (navigator.share) { await navigator.share({ title: 'Ma sortie Mono', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
@@ -8466,7 +8650,9 @@ $('au-form').addEventListener('submit', e => {
 const ONB = {}, ONB_LV_SHORT = { 'Débutant': 'Vertes et bleues faciles', 'Intermédiaire': 'À l’aise en bleue, quelques rouges', 'Avancé': 'Toutes les rouges, quelques noires', 'Expert': 'Toutes les pistes, par tous les temps' };
 function showOnboarding() {
   const d0 = xdom();
-  Object.assign(ONB, { level: null, dom: '', stn: '', pass: '', dates: null, lang: ACC_PREFS.lang, units: ACC_PREFS.units, notif: true }); /* version 610 : aucun niveau présélectionné, notifications activées par défaut */
+  const only = DOMAINS.length === 1; /* version 630 : un seul domaine, choisi d’office */
+  $('onb-dom-btn').classList.toggle('fixed', only); $('onb-dom-btn').disabled = only;
+  Object.assign(ONB, { level: null, dom: only ? DOMAINS[0].id : '', stn: only ? null : '', pass: only ? null : '', dates: null, lang: ACC_PREFS.lang, units: ACC_PREFS.units, notif: true }); /* version 610 : aucun niveau présélectionné, notifications activées par défaut */
   $('onb-title').textContent = 'Bienvenue !'; $('onb-q').value = ''; $('onb-dsheet').hidden = true; $('onb-psheet').hidden = true; $('onb-sheet').hidden = true;
   renderOnb(); $('onb').hidden = false; $('onb').querySelector('.onb-scroll').scrollTop = 0; $('onb-ok').focus({ preventScroll: true });
 }
@@ -8568,6 +8754,8 @@ function backAction() {
       else if (C.k === 'soon') { if ($('page-xp').hidden) setTab('explorer'); showSoon(C.d); }
       $('page-xp').querySelector('.xp').scrollTop = sc; } };
   }
+  if (vis('page-act') && $('act-main').hidden) { const xp = $('page-act').querySelector('.xp'), st = ACT_VIEWS.map(v => $(v).hidden), sc = xp.scrollTop, lb = $('act-back').getAttribute('aria-label'), R = DAY_RET;
+    return { back: () => $('act-back').click(), undo: () => { ACT_VIEWS.forEach((v, i) => { $(v).hidden = st[i]; }); $('act-topbar').hidden = false; $('act-back').setAttribute('aria-label', lb); DAY_RET = R; xp.scrollTop = sc; } }; }
   if (vis('page-acc') && ACC_VIEW === 'plan') { const sc = $('acc-main').scrollTop; return { back: () => $('pl-back').click(), undo: () => { buildPlan(); $('acc-main').scrollTop = sc; } }; }
   if (!vis('page-xp') && !vis('page-fav') && !vis('page-act') && !vis('page-acc') && vis('map-back')) {
     const free = mode === 'free', ready = NAV_READY, hash = location.hash;
@@ -8679,7 +8867,7 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     if (window.visualViewport) visualViewport.addEventListener('resize', tick);
     /* ligne de diagnostic en bas de Mon compte */
     setInterval(function(){ var e = document.querySelector('.acc-ver'); if (!e || !e.offsetParent) return; var d = e.querySelector('i') || e.appendChild(document.createElement('i')), v = window.visualViewport, ph = document.getElementById('phone').getBoundingClientRect();
-      var x = 'Web app v10 · barre ' + (document.querySelector('.wa-tint') ? hex(document.querySelector('.wa-tint').style.backgroundColor) : 'non') + ' · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
+      var x = 'Web app v11 · barre ' + (document.querySelector('.wa-tint') ? hex(document.querySelector('.wa-tint').style.backgroundColor) : 'non') + ' · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
       d.style.cssText = 'display:block;font-style:normal;font-size:11px;margin-top:6px'; if (d.textContent !== x) d.textContent = x; }, 700);
   }
   /* couleur moyenne du haut d'une photo (ciel), calculée une fois par photo */
@@ -8732,8 +8920,10 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     root.classList.toggle('wa-bleedb', !!(low && low.closest('.page, #card, #map, #gl, .tabbar, .imap-full')));
     var first = document.elementsFromPoint(r.left + 6, r.top + 2)[0];
     root.classList.toggle('wa-photo', !!(first && first.closest('#welcome, .onb-scroll, .nv2-hero, .it2-hero, .bd-hero, .imap-full, #map, #gl')));
-    var hero = first && first.closest(HERO), px = document.getElementById('page-xp'), veil = hero && hero.matches('.it2-hero') && px.classList.contains('tb-solid');
-    var t = first && first.closest('#welcome') ? 'rgb(138, 165, 198)' : veil ? 'rgb(247, 243, 234)' : sample(r.left + 6, r.top + 2, true);
+    var hero = first && first.closest(HERO);
+    var t = first && first.closest('#welcome') ? 'rgb(138, 165, 198)' : sample(r.left + 6, r.top + 2, true);
+    /* fiche qui défile sur sa photo : la barre d'état descend avec elle, du ciel vers le bas vert de la photo */
+    if (hero && hero.matches('.it2-hero')) { var hr = hero.getBoundingClientRect(), f = Math.min(12, Math.max(0, Math.round((r.top - hr.top) / hr.height * 14))) / 12; if (f) { var a0 = parse(t), b0 = [36, 72, 66]; t = 'rgb(' + [0, 1, 2].map(function(k){ return Math.round(a0[k] + (b0[k] - a0[k]) * f); }).join(', ') + ')'; } }
     if (hero) root.style.setProperty('--wa-own', sample(r.left + 6, r.top + 2, true, true));
     if (t !== lastTop) { lastTop = t; root.style.setProperty('--wa-top', t); if (meta && !(standalone && !root.classList.contains('wa-def'))) meta.setAttribute('content', t); tint(t); }
     else if (standalone && !document.querySelector('.wa-tint')) tint(t);
