@@ -3428,6 +3428,33 @@ button.pl-od { cursor: pointer; }
 /* remontées : même picto partout (version 681) */
 .gx-sg.lf svg, .st-l i { color: #fff; } .gx-sg.sm.lf svg { width: 23px !important; height: 23px !important; } .st-l svg { width: 21px; height: 21px; } .gx-sg.lf:not(.sm) svg { width: 60px; height: 60px; stroke-width: 1.6; }
 @media (max-width: 374px) { .gx-sg.lf:not(.sm) svg { width: 50px; height: 50px; } }
+/* descente à retenir pendant la remontée (version 684) */
+.mm-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 10px 0 6px; } :root.xp-dark #card .mm-h h1 { margin: 0; font: 700 24px/1.15 var(--font) !important; letter-spacing: -.015em; color: #0C2036; } .mm-h span { flex: none; font: 600 15px/1.2 var(--font); color: #6E6A62; }
+.mm-l > div + div { border-top: 1px solid #E1DBCE; } #gx .mm-r { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 46px; padding: 5px 0; box-sizing: border-box; border: 0; background: transparent; text-align: left; }
+.mm-r .gx-sg.sm, .mm-r .ps { width: 42px; height: 34px; border-radius: 10px; } .mm-r .gx-sg.sm svg { width: 24px !important; height: 24px !important; } .mm-r .gx-sg.sm.lf svg { width: 27px !important; height: 27px !important; }
+.mm-t { min-width: 0; } .mm-r b { font: 700 20px/1.15 var(--font); letter-spacing: -.01em; color: #0C2036; min-width: 0; } .mm-r em { margin-left: auto; flex: none; font: 600 16px/1 var(--font); color: #6E6A62; } .mm-r.to b { font-weight: 600; font-size: 18px; } .mm-r.to em { font-size: 15px; } .mm-r.st b { font-weight: 600; font-size: 17px; color: #AB5423; }
+.mm-t small { display: flex; align-items: center; gap: 6px; margin-top: 3px; font: 600 14px/1.2 var(--font); color: #6E6A62; } .mm-t small i { flex: none; width: 18px; height: 18px; border-radius: 9px; display: flex; align-items: center; justify-content: center; } .mm-t small svg { width: 11px; height: 11px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#gx .ps { flex: none; background: #F3E3D6; color: #AB5423; display: flex; align-items: center; justify-content: center; } #gx .ps svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } #gx button .ps { color: #fff; } .gx-n .ps { width: 34px; height: 28px; border-radius: 8px; } .gx-n b.w { white-space: normal; color: #AB5423; }
+#gx .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#card.gd.compact .mm-l { display: none; } #phone.gt1 .side .fab:not(#gx-snd), #phone.gt2 #gx-snd, #phone.gt3 .rl:not(.rl-lift), #phone.gt3 .rl-ln { display: none !important; } .mm-h + .gx-li { margin: 4px 0 8px; }
+@media (max-width: 374px), (max-height: 700px) { #gx .mm-r { min-height: 40px; padding: 3px 0; } .mm-r b { font-size: 18px; } :root.xp-dark #card .mm-h h1 { font-size: 21px !important; } .mm-r.to b { font-size: 17px; } .mm-r.st b { font-size: 16px; } }
+:root #it-modal .cf-btns #it-keep.sec { background: transparent !important; color: #0C2036 !important; box-shadow: inset 0 0 0 1.5px #0C2036 !important; } .gx-k { gap: 10px; } @media (max-width: 374px) { .gx-k { letter-spacing: .06em; } }
+/* retour compromis : pastille rouge, message rouge en tête de feuille (version 685) */
+.gx-eta.bad { background: #B3261E; color: #fff; } .gx-eta.bad b { font-size: 16px; } .gx-eta svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#card #gx div.gx-li.rd { display: grid; grid-template-columns: 36px 1fr; gap: 0 12px; align-items: center; margin: 4px 0 18px; padding: 12px; border-radius: 18px; background: #B3261E; box-shadow: none; } #card #gx .gx-li.rd i { background: #fff; } #card #gx .gx-li.rd svg { stroke: #B3261E; }
+#card #gx .gx-li.rd span { font: 500 14.5px/1.35 var(--font); color: #fff; } #card #gx .gx-li.rd b { margin-bottom: 1px; font: 700 18px/1.25 var(--font); color: #fff; }
+#card #gx .gx-li.rd button { grid-column: 1 / -1; display: block; width: 100%; height: 48px; margin: 12px 0 0; padding: 0; border: 0; border-radius: 24px; background: #fff; color: #B3261E !important; font: 700 16px/1 var(--font); text-decoration: none; text-align: center; cursor: pointer; } #gx .gx-li.rd button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#card #gx .gx-nx.out { background: transparent; color: #0C2036; border: 1.5px solid #0C2036; }
+@media (max-width: 374px), (max-height: 700px) { #card #gx div.gx-li.rd { margin: 0 0 12px; padding: 9px 10px; } #card #gx .gx-li.rd span { font-size: 13px; line-height: 1.3; } #card #gx .gx-li.rd b { font-size: 16px; } #card #gx .gx-li.rd button { height: 44px; margin-top: 8px; font-size: 15px; } }
+.lkd { position: absolute; inset: 0; z-index: 95; display: flex; flex-direction: column; padding: 64px 14px 28px; box-sizing: border-box; background: linear-gradient(rgba(12,32,54,.5), rgba(12,32,54,.25) 40%, rgba(12,32,54,.7)), var(--wc-photo) center / cover #0C2036; font-family: var(--font); color: #fff; } .lkd[hidden] { display: none; }
+.lkd-h { text-align: center; } .lkd-h p { margin: 0; font: 600 17px/1.3 var(--font); } .lkd-h b { display: block; margin-top: 2px; font: 600 80px/1 var(--font); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .lkd-l { display: flex; flex-direction: column; gap: 10px; margin-top: 36px; }
+.lkd-n { display: flex; gap: 12px; padding: 13px 14px; border-radius: 22px; background: rgba(247,243,234,.95); color: #0C2036; text-align: left; } .lkd-n .en-ic { color: #fff; } .lkd-n .en-ic svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .lkd-n.rd .en-ic { background: #B3261E; } .lkd-n.or .en-ic { background: #B65B26; } .lkd-n .en-t { font-size: 14px; } .lkd-n .en-t > b { font-size: 16px; } .lkd-n .en-t > span:first-child { color: #6E6A62; }
+.lkd-x { align-self: center; margin-top: auto; height: 48px; padding: 0 22px; border: 1.5px solid rgba(255,255,255,.7); border-radius: 24px; background: rgba(12,32,54,.35); color: #fff; font: 600 15px/1 var(--font); cursor: pointer; }
+/* départ : le rendez-vous en tête de la feuille (version 686) */
+.sf-rv { display: flex; align-items: center; gap: 14px; padding: 10px 0 16px; border-bottom: 1px solid #E1DBCE; text-align: left; } .sf-rv i { flex: none; width: 68px; height: 60px; border-radius: 17px; display: flex; align-items: center; justify-content: center; background: #0C2036; } .sf-rv svg { width: 42px; height: 42px; fill: none; stroke: #fff; color: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sf-rv p { margin: 0; min-width: 0; } .sf-rv small { display: block; font: 700 11.5px/1.3 var(--font); letter-spacing: .15em; text-transform: uppercase; color: #AB5423; } .sf-rv b { display: block; margin-top: 3px; font: 700 22px/1.12 var(--font); letter-spacing: -.02em; color: #0C2036; text-wrap: balance; } .sf-rv b.sm { font-size: 20px; } .sf-rv b.xs { font-size: 18px; } .sf-rv p > span { display: block; margin-top: 3px; font: 500 14.5px/1.3 var(--font); color: #5F5B53; }
+#safe-modal .sf-l li { padding: 10px 0; } #safe-modal .sf-l i { width: 38px; height: 38px; border-radius: 19px; background: #EBE5D8; } #safe-modal .sf-l svg { width: 21px; height: 21px; stroke: #0C2036; }
+@media (max-height: 699px), (max-width: 374px) { .sf-rv { gap: 12px; padding: 8px 0 13px; } .sf-rv i { width: 60px; height: 54px; } .sf-rv svg { width: 37px; height: 37px; } .sf-rv b { font-size: 19px; } .sf-rv b.sm, .sf-rv b.xs { font-size: 17px; } #safe-modal .sf-l li { padding: 8px 0; } }
 </style>
 
 <div class="phone" id="phone">
@@ -3752,10 +3779,11 @@ button.pl-od { cursor: pointer; }
   </div>
   <div class="bmodal ctr" id="safe-modal" hidden>
     <div class="bm-back" data-sfclose></div>
-    <div class="bm-card safe-card" role="dialog" aria-modal="true" aria-labelledby="safe-title" aria-describedby="safe-l">
+    <div class="bm-card safe-card" role="dialog" aria-modal="true" aria-labelledby="safe-title" aria-describedby="safe-go safe-l">
       <button type="button" class="sf-x" aria-label="Fermer" data-sfclose><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <div class="sf-h" id="safe-hero"><p id="safe-k"></p><h2 id="safe-title">Belle journée !</h2><i aria-hidden="true"></i><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2A6.5 6.5 0 0 1 18.5 9.8C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg><span id="safe-go"></span></small></div>
+      <div class="sf-h" id="safe-hero"><p id="safe-k"></p><h2 id="safe-title">Belle journée !</h2><i aria-hidden="true"></i></div>
       <div class="sf-b">
+        <div class="sf-rv"><i id="safe-ri" aria-hidden="true"></i><p><small>Rendez-vous</small><b id="safe-go"></b><span id="safe-gs"></span></p></div>
         <ul class="sf-l" id="safe-l">
           <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2.5 4L17 13H5"/></svg></i><span><b>Ne prenez jamais une piste fermée</b>Le balisage et les consignes des pisteurs priment toujours.</span></li>
           <li id="safe-ret"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></i><span><b>Ne manquez pas votre liaison retour</b><span id="safe-rt"></span></span></li>
@@ -4326,7 +4354,7 @@ function zoomAt(f, cx, cy) {
 }
 function layoutUI() {
   const card = $('card'), top = 40 + 48 + 16;
-  const cardTop = card.offsetTop;
+  const cardTop = card.offsetTop, ph = $('phone').classList, gd = gxOn() && !GX.full; ph.toggle('gt1', gd && cardTop < 220); ph.toggle('gt2', gd && cardTop < 156); ph.toggle('gt3', gd && cardTop < 270 && !!gxCur().m);
   $('side').style.top = (cardTop - $('side').offsetHeight - 16) + 'px';
   $('attr').style.top = (cardTop - 24) + 'px';
   const wt = window.WA_T || 0; return { top: top + wt, bottom: cardTop - 8 + wt };
@@ -4598,7 +4626,7 @@ function setRunLabels() {
   const peps = itinPeps(DOMAINS.find(x => x.id === DOM.id), CUR_ITIN).filter(pp => pp.step === step && g.peps.includes(pp.n));
   let base = LL;
   ROUTE[step].runs.forEach((r, k) => {
-    const b0 = base; base += r.l || 1; if (k !== g.ri && k !== g.ri - 1) return; /* seulement la piste en cours et la consigne */
+    const b0 = base; base += r.l || 1; if (g.m ? !g.R.some(x => x.ri === k) : k !== g.ri && k !== g.ri - 1) return; /* seulement la piste en cours et la consigne */
     if (seen.has(r.n)) return; seen.add(r.n); /* une seule étiquette par piste */
     const [x, y] = pathMid(r.p), pt = peps.filter(pp => pp.run === r.n).map(() => b0 + 0.5 * (r.l || 1));
     const o = { x, y, ord: b0, tmax: pt.length ? Math.min(...pt) : null, cands: RL_FR.map(f => pathAt(r.p, f)), ct: RL_FR.map(f => b0 + f * (r.l || 1)), ln: mkLn('runlabels2d'), ln3: mkLn('runlabels3d'), el: runPill(r), el3: runPill(r) }; o.ln.style.background = o.ln3.style.background = RL_COL(r.t);
@@ -4607,7 +4635,7 @@ function setRunLabels() {
   const [lx, ly] = pathMid(L.p);
   const liftPill = () => { const e = document.createElement('div'); e.className = 'rl rl-lift'; e.innerHTML = liftIcon(L.k); e.appendChild(document.createTextNode(isNav(ROUTE[step]) ? 'Navette' : g.q ? g.q.n : L.n)); return e; };
   const lo = { x: lx, y: ly, lift: true, ord: -1, tmax: LL, cands: RL_FR.map(f => pathAt(L.p, f)), ct: RL_FR.map(f => f * LL), ln: mkLn('runlabels2d'), ln3: mkLn('runlabels3d'), el: liftPill(), el3: liftPill() };
-  if (g.q) { $('runlabels2d').appendChild(lo.el); $('runlabels3d').appendChild(lo.el3); RL.push(lo); }
+  if (g.q && !(retState(step, GX.i) || {}).cue) { $('runlabels2d').appendChild(lo.el); $('runlabels3d').appendChild(lo.el3); RL.push(lo); }
   /* pépites de l’étape */
   peps.forEach(pp => {
     let t = LL; if (pp.run) { let b = LL; for (const r of ROUTE[step].runs) { if (r.n === pp.run) { t = b + 0.5 * (r.l || 1); break; } b += r.l || 1; } }
@@ -4773,7 +4801,7 @@ function gxCues(k) {
   else if (!isStart(st)) { const Q = parts(st.lift), S = st.lift.p.split('M').filter(Boolean); Q.forEach((q, j) => C.push({ q, p: q.p || (S.length === Q.length ? 'M' + S[j].trim() : st.lift.p), peps: peps(pp => pp.lift === q.n) })); }
   st.runs.forEach((r, j) => { const a = j ? st.runs[j - 1] : isStart(st) || isNav(st) ? null : { p: st.lift.p, t: 'l', n: st.lift.n };
     C.push({ r, ri: j, p: r.p, side: !a ? 's' : a.n === r.n ? 's' : /à gauche/.test(runLink(a, r)) ? 'g' : 'd', peps: peps(pp => !pp.lift && pp.run === r.n) }); });
-  return (st._gx = C);
+  return (st._gx = memAdd(st, C));
 }
 /* retour dans sa vallée (version 677) : remontée qui y ramène, et message à afficher */
 const RET_OK = 30; /* marge conseillée par le domaine avant la fermeture, en minutes */
@@ -4784,38 +4812,81 @@ function retLift(k, last) {
   for (let j = Math.max(0, k); j < ROUTE.length; j++) if (valleyAt(j) !== h && valleyAt(j + 1) === h) { const c = gxCues(j).filter(x => x.q).pop(); r = { t: c ? c.q.k : '', n: c ? c.q.n : ROUTE[j].lift.n, at: at[j], k: j }; if (!last) break; }
   return r;
 }
+/* niveaux (version 685) : '' information, warn retour juste, bad retour compromis, shut liaison fermée, end remontées fermées dans sa vallée.
+   cue : consigne qui remplace une remontée fermée ; go : retour plus court possible ; stop : s'arrêter avant de quitter sa vallée */
+let RET_FAR = ''; /* retour lointain : warn juste, cut trop tard ; affiché seulement dans la pastille */
 function retState(k, i) {
+  RET_FAR = '';
   const P = PASSES[DOM.id], h = P && P.sectorOf[itinStart(CUR_ITIN)]; if (!h) return null;
-  const C = gxCues(k), S = schedAt(k), run = gxRun(), away = valleyAt(k) !== h, quit = !away && valleyAt(k + 1) !== h && C[i] && C[i].q && !(C[i + 1] && C[i + 1].q);
-  if (!away && !quit) return run && S.level === 'home' && valleyAt(k + 1) === h ? { c: '', b: 'Vous êtes dans votre vallée', t: `Fin vers ${r5(S.finish)} à ce rythme. Vous pouvez vous arrêter ici et rentrer par les pistes.` } : null;
-  const r = retLift(k); if (!r) return null; const at = r.at + (run && Math.abs(S.delay) >= 10 ? S.delay : 0), m = LIFT_CLOSE - at, n = esc1(r.n), v = r5(m < 0 ? Math.ceil(at / 5) * 5 : at);
-  if (quit) return !run || m >= RET_OK ? { c: '', b: 'Vous quittez votre vallée', t: `Retour par ${n}, vers ${v}` } : m >= 0 ? { c: 'al', b: 'Vous quittez votre vallée', t: `Le retour par ${n}, vers ${v}, sera juste.` } : { c: 'al', b: 'Restez dans votre vallée', t: `À ce rythme, retour par ${n} vers ${v}, après sa fermeture.` };
-  /* rien tant que le retour est loin (plus de 2 h 30) : la pastille du haut indique déjà le retard */
-  if (!run || m >= RET_OK || at - S.now > 150) return null; const go = !S.follow && r.k > k;
-  return m >= 0 ? { c: 'al', b: 'Votre retour devient juste', t: `À ce rythme, ${n} vers ${v}.${go ? '' : ' Continuez sans pause.'}`, go } : { c: 'al', b: S.margin < 15 || !go ? 'Rentrez maintenant' : 'Raccourcissez votre parcours', t: `À ce rythme, ${n} vers ${v}, après sa fermeture.`, go, red: S.margin < 15 };
+  const C = gxCues(k), S = schedAt(k), run = gxRun(), li = C.map(c => !!c.q).lastIndexOf(true), away0 = valleyAt(k) !== h, leave = !away0 && valleyAt(k + 1) !== h, quit = leave && i === li;
+  const back = away0 && valleyAt(k + 1) === h && i > li, away = (away0 && !back) || (leave && i > li), late = run && S.now >= LIFT_CLOSE, up = !!C[i] && (!!C[i].q || !!C[i].pre), al = 'al';
+  if (back) return null; /* déjà sur la liaison du retour, ou au-delà */
+  if (!away && late && up) return { lv: 'end', cue: { a: 'Arrêtez-vous ici', n: sectorOfStep(DOMAINS.find(x => x.id === DOM.id), ROUTE[k]), s: 'les remontées sont fermées', ic: 'home' } };
+  if (!away && !quit) return run && S.level === 'home' && valleyAt(k + 1) === h ? { lv: '', c: '', b: 'Vous êtes dans votre vallée', t: `Fin vers ${r5(S.finish)} à ce rythme. Vous pouvez vous arrêter ici.` } : null;
+  const r = retLift(k); if (!r) return null; const n = esc1(r.n), d = DOMAINS.find(x => x.id === DOM.id);
+  if (late) return up ? { lv: 'shut', c: 'rd', b: 'Ne reprenez pas les remontées', t: `La liaison ${n} est fermée\u00a0: vous ne pourriez plus rejoindre votre vallée à ski.`, cue: { a: 'Rentrez par la route depuis', n: sectorOfStep(d, ROUTE[k]), s: 'navette ou taxi', ic: 'bus' } }
+    : { lv: 'shut', c: 'rd', b: 'Votre liaison retour est fermée', t: leave ? 'Revenez dans votre vallée par les pistes, sans reprendre de remontée.' : `Rejoignez ${esc1(ROUTE[k + 1] ? sectorOfStep(d, ROUTE[k + 1]) : CUR_ITIN.end)} par les pistes, puis rentrez par la route.` };
+  const at = r.at + (run && Math.abs(S.delay) >= 10 ? S.delay : 0), m = LIFT_CLOSE - at, v = r5(m < 0 ? Math.ceil(at / 5) * 5 : at);
+  if (quit) return !run || m >= RET_OK ? { lv: '', c: '', b: 'Vous quittez votre vallée', t: `Retour par ${n}, vers ${v}` } : m >= 0 ? { lv: 'warn', c: al, b: 'Vous quittez votre vallée', t: `Le retour par ${n}, vers ${v}, sera juste.` } : { lv: 'bad', c: 'rd', b: 'Restez dans votre vallée', t: `À ce rythme, retour par ${n} vers ${v}, après sa fermeture.`, stop: 1 };
+  /* rien tant que le retour est loin (plus de 2 h 30) : la pastille du haut suffit */
+  if (!run || m >= RET_OK) return null; if (at - S.now > 150) { RET_FAR = m < 0 ? 'cut' : 'warn'; return null; } const go = !S.follow && r.k > k;
+  return m >= 0 ? { lv: 'warn', c: al, b: 'Votre retour devient juste', t: `À ce rythme, ${n} vers ${v}.${go ? '' : ' Continuez sans pause.'}`, go } : { lv: 'bad', c: 'rd', b: S.margin < 15 || !go ? 'Rentrez maintenant' : 'Raccourcissez votre parcours', t: `À ce rythme, ${n} vers ${v}, après sa fermeture.`, go };
 }
+/* pastille du haut : neutre, orange, puis rouge ; le retard n'est jamais chiffré, l'horaire est indicatif */
+const RET_W = '<path d="M12 4 2.8 20h18.4ZM12 10v4.5M12 17.3v.1"/>';
+function retPill(k, RS) {
+  const S = schedAt(k), lv = RS ? RS.lv : '', n = ROUTE.length - 1, last = S.P.at[n] + (Math.abs(S.delay) >= 10 ? S.delay : 0), v = r5(S.finish), dot = t => `<i aria-hidden="true"></i><span>${t}</span>`, W = t => `<svg viewBox="0 0 24 24" aria-hidden="true">${RET_W}</svg><b>${t}</b>`;
+  if (lv === 'bad') return ['bad', W('Retour compromis')]; if (lv === 'shut') return ['bad', W('Liaison retour fermée')]; if (lv === 'end') return ['late', dot('<b>Remontées fermées</b>')];
+  const far = !lv && k === step ? RET_FAR : ''; if (lv === 'warn' || far === 'warn') return ['late', dot(`Arrivée <b>${v}</b> · retour juste`)];
+  if (far === 'cut' || (gxRun() && k < n && last > LIFT_CLOSE)) return ['late', dot('<b>Itinéraire à raccourcir</b>')];
+  return ['ok', dot(`Arrivée vers <b>${v}</b>`)];
+}
+/* message rouge, en tête de feuille, avec son bouton */
+const retRed = RS => `<div class="gx-li rd" role="alert"><i aria-hidden="true"><svg viewBox="0 0 24 24">${RET_W}</svg></i><span><b>${RS.b}</b>${RS.t}</span>${RS.go ? '<button type="button" class="gx-rt">Rentrer par le plus court</button>' : RS.stop ? '<button type="button" class="gx-rs">Terminer ici</button>' : ''}</div>`;
 const gxCur = () => { const C = gxCues(step); GX.i = Math.max(0, Math.min(C.length - 1, GX.i)); return C[GX.i] || { peps: [] }; };
 const gxEnd = () => step === ROUTE.length - 1 && GX.i >= gxCues(step).length - 1;
 /* morceau de tracé entre deux fractions, pour cadrer la carte et placer le skieur */
 const gxSub = (p, a, b) => { const o = []; for (let i = 0; i <= 10; i++) o.push(pathAt(p, a + (b - a) * i / 10).map(v => v.toFixed(1)).join(' ')); return 'M' + o.join('L'); };
 function gxFrame() {
   if (!gxOn()) return ROUTE[step]; const c = gxCur(), C = gxCues(step); if (c.fr) return c.fr;
-  const R = []; if (c.q) R.push({ p: gxSub(c.p, 0, 1) }); else { const a = C[GX.i - 1], b = C[GX.i + 1]; if (a) R.push({ p: gxSub(a.p, a.q ? .85 : .55, 1) }); R.push({ p: c.p }); if (b) R.push({ p: gxSub(b.p, 0, .3) }); }
+  const R = []; if (c.m) { if (!c.pt && c.L) R.push({ p: gxSub(c.L.p, c.pre ? 0 : .6, 1) }); c.R.forEach(x => R.push({ p: x.p })); } else if (c.q) R.push({ p: gxSub(c.p, 0, 1) }); else { const a = gxPrevCue(step, GX.i), b = gxNextCue(step, GX.i); if (a) R.push({ p: gxSub(a.p, a.q ? .85 : .55, 1) }); R.push({ p: c.p }); if (b) R.push({ p: gxSub(b.p, 0, .3) }); }
   return (c.fr = { lift: { k: 'Départ' }, runs: R });
 }
 function gxBox() { const B = [1e9, 1e9, -1e9, -1e9]; gxFrame().runs.forEach(r => r.p.slice(1).split(/L|M/).forEach(q => { const [x, y] = q.trim().split(/\s+/).map(Number); B[0] = Math.min(B[0], x); B[1] = Math.min(B[1], y); B[2] = Math.max(B[2], x); B[3] = Math.max(B[3], y); })); return B; }
 /* distance avant l’intersection : simulée (au plus 150 m avant la fin de la piste en cours) */
-const gxAhead = () => { const a = gxCues(step)[GX.i - 1]; return a && a.r ? Math.max(10, Math.round(Math.min(150, a.r.l * .4) / 10) * 10) : 0; };
+const gxAhead = () => { const a = gxCues(step)[GX.i - 1]; return !gxCur().m && a && a.r ? Math.max(10, Math.round(Math.min(150, a.r.l * .4) / 10) * 10) : 0; };
 function gxMe(pr, host) {
   const h = $(host); if (!h) return; let e = h.querySelector('.gx-me'); const on = gxOn() && gxRun(); if (!on) { if (e) e.remove(); return; }
   if (!e) { e = document.createElement('div'); e.className = 'gx-me'; e.setAttribute('aria-hidden', 'true'); h.appendChild(e); }
-  const c = gxCur(), a = gxCues(step)[GX.i - 1], q = c.q ? pathAt(c.p, 0) : a ? pathAt(a.p, a.r ? 1 - gxAhead() / a.r.l : 1) : pathAt(c.p, 0), [x, y] = pr(q[0], q[1]); e.style.transform = `translate(${x}px,${y}px)`;
+  const c = gxCur(), a = gxPrevCue(step, GX.i), z = a && a.r && gxAhead(), q = c.m ? (c.pt ? (a.peps.length ? pathMid(a.p) : pathAt(c.R[0].p, 0)) : c.L ? pathAt(c.L.p, c.pre ? 0 : MEM_HANDS.includes(c.L.q.k) ? 1 : .5) : pathAt(c.R[0].p, 0)) : c.q ? pathAt(c.p, 0) : a ? pathAt(a.p, a.r ? 1 - z / a.r.l : 1) : pathAt(c.p, 0), [x, y] = pr(q[0], q[1]); e.style.transform = `translate(${x}px,${y}px)`;
 }
+/* descente à retenir pendant la remontée (version 684) : toutes les pistes sur un écran ; au-delà de 5, en parties de 4 au plus avec un arrêt prévu,
+   de préférence à une pépite, sinon à une intersection. Consigne « m » : pt = numéro de la partie, R = pistes, stop = arrêt à la fin de la partie. */
+const MEM_MAX = 5, MEM_PART = 4, MEM_HANDS = ['Téléski', 'Fil neige'];
+function memCut(R) {
+  const n = R.length; if (n <= MEM_MAX) return [n]; const parts = Math.ceil(n / MEM_PART), O = [];
+  (function go(l, z) { if (z.length === parts) { if (!l) O.push(z); return; } for (let a = 2; a <= MEM_PART; a++) if (a <= l) go(l - a, z.concat(a)); })(n, []);
+  const tot = R.reduce((a, c) => a + c.r.l, 0) / parts, cost = z => { let i = 0, v = 0; z.forEach((a, j) => { const P = R.slice(i, i + a), len = P.reduce((q, c) => q + c.r.l, 0); i += a; v += Math.abs(len - tot) / tot + Math.abs(a - n / parts) * .6; if (j < z.length - 1 && P[a - 1].peps.length) v -= 5; }); return v; };
+  return O.sort((a, b) => cost(a) - cost(b))[0];
+}
+function memAdd(st, C) {
+  const R = C.filter(c => c.r); if (!R.length) return C; const z = memCut(R), L = C.filter(c => c.q).pop(), o = C.filter(c => c.q); let a = 0;
+  z.forEach((n, q) => { const P = R.slice(a, a + n), nx = R[a + n], pep = nx && P[n - 1].peps[0], m = { m: 1, pt: q, of: z.length, R: P, L, stop: nx ? { pep, n: nx.r.n } : null, peps: [] }; a += n;
+    /* téléski, fil neige : mains prises, la descente s'affiche avant de monter, puis de nouveau en haut */
+    if (!q && L && MEM_HANDS.includes(L.q.k)) o.splice(o.length - 1, 0, Object.assign({}, m, { pre: 1 }));
+    o.push(m, ...P); });
+  return o;
+}
+const memTitle = c => c.of === 1 ? 'Votre descente' : c.pt === 0 ? 'Première partie' : c.pt === c.of - 1 ? 'Dernière partie' : 'Deuxième partie';
+const gxPrevCue = (k, i) => { const C = gxCues(k); while (--i >= 0) if (!C[i].m) return C[i]; return null; }, gxNextCue = (k, i) => { const C = gxCues(k); while (++i < C.length) if (!C[i].m) return C[i]; return null; }, gxFirst = k => ROUTE[k] ? gxCues(k).find(c => !c.m) : null;
 const GX_LV = { 'Télésiège': ['Prenez le télésiège', 'du télésiège'], 'Télécabine': ['Prenez la télécabine', 'de la télécabine'], 'Téléphérique': ['Prenez le téléphérique', 'du téléphérique'], 'Téléski': ['Prenez le téléski', 'du téléski'], 'Navette': ['Prenez la navette', 'de la navette'], 'Télémix': ['Prenez le télémix', 'du télémix'], 'Tapis': ['Prenez le tapis', 'du tapis'], 'Fil neige': ['Prenez le fil neige', 'du fil neige'] };
 function gxTxt(c, k, i) {
+  if (c.m) return { a: '', n: memTitle(c), s: '', sh: memTitle(c) };
   if (c.q) { const dn = / \(descente\)$/.test(c.q.n), n = c.q.n.replace(/ \(descente\)$/, '').replace(/^Télécabine d['’]/, ''), v = GX_LV[c.q.k] || GX_LV['Télésiège']; return { a: dn ? v[0].replace(/^Prenez/, 'Descendez avec') : v[0], n, s: `${c.q.k === 'Navette' ? 'jusqu’à l’arrêt suivant' : dn ? 'jusqu’en bas' : 'jusqu’en haut'} · ${fmtMin(liftMin(c.q))}`, sh: n }; }
-  const a = gxCues(k)[i - 1]; return { a: c.side === 'g' ? 'Prenez à gauche' : c.side === 'd' ? 'Prenez à droite' : a && a.r ? 'Continuez sur' : 'Partez sur', n: c.r.n, s: `piste ${GX_COL[c.r.t] || ''} · ${fmtLen(c.r.l)}`, sh: c.r.n };
+  const a = gxPrevCue(k, i); return { a: c.side === 'g' ? 'Prenez à gauche' : c.side === 'd' ? 'Prenez à droite' : a && a.r ? 'Continuez sur' : 'Partez sur', n: c.r.n, s: `piste ${GX_COL[c.r.t] || ''} · ${fmtLen(c.r.l)}`, sh: c.r.n };
 }
+const deN = n => /^Les /.test(n) ? 'des ' + n.slice(4) : /^Le /.test(n) ? 'du ' + n.slice(3) : /^[AEIOUYÀÂÉÈÊÎÔ]/i.test(n) ? 'd’' + n : 'de ' + n;
+const MEM_STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>', gp0 = (C, m) => { const s = C.slice(0, C.indexOf(m)).filter(x => x.m).pop().stop; return s.pep ? `Arrêt : ${esc1(s.pep)}` : `Arrêt à l’entrée ${esc1(deN(s.n))}`; };
 const gxSign = (c, sm) => `<span class="gx-sg${sm ? ' sm' : ''}${c.q ? ' lf' : ''}" style="background:${c.q ? TH('#0C2036') : RL_COL(c.r.t)}">${c.q ? `<svg viewBox="0 0 24 24" aria-hidden="true">${GX_IC[c.q.k] || GX_IC['Télésiège']}</svg>` : GX_ARW[c.side]}</span>`;
 const POS_KEY = 'mono-pos-v1'; /* position gardée si l'app est rechargée pendant le guidage */
 function gxRender() {
@@ -4824,43 +4895,60 @@ function gxRender() {
   if (!on) GX.full = false; card.classList.toggle('gd', on); card.classList.toggle('gf', on && GX.full); $('phone').classList.toggle('gdm', on);
   box.hidden = !on; $('gx-snd').hidden = !on; $('gx-eta').hidden = !on || !CUR_ITIN.id; if (!on) return;
   $('handle').setAttribute('aria-label', collapsed ? 'Agrandir le guidage' : GX.full ? 'Revenir à la consigne' : 'Voir toute l’étape');
-  { const S = schedAt(step), d = Math.round(S.delay), ok = Math.abs(d) < 10, e = $('gx-eta'); e.className = 'gx-eta ' + (ok ? 'ok' : d < 0 ? 'early' : 'late'); e.innerHTML = `<i aria-hidden="true"></i><span>Arrivée <b>${hhmm(S.finish)}</b> · ${ok ? 'dans les temps' : d < 0 ? fmtMin(-d) + ' d’avance' : fmtMin(d) + ' de retard'}</span>`; }
+  gxCur(); const RS = retState(step, GX.i), RB = !!RS && RS.c === 'rd', RO = RB && !!(RS.go || RS.stop); { const e = $('gx-eta'), q = retPill(step, RS); e.className = 'gx-eta ' + q[0]; e.innerHTML = q[1]; }
   const C = gxCues(step), c = gxCur(), i = GX.i, T = gxTxt(c, step, i), PP = itinPeps(DOMAINS.find(x => x.id === DOM.id), CUR_ITIN), prev = C[i - 1];
   const chev = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`, end = gxEnd();
   if (GX.full) {
-    const left = C.slice(i).reduce((a, q) => a + (q.r ? q.r.l : 0), 0), nx = ROUTE[step + 1] && gxCues(step + 1)[0], pep = n => { const pp = PP.find(x => x.n === n && x.step === step), m = PEP_META[pp.t]; return `<button type="button" class="gx-pp" data-pp="${esc1(n)}"><span class="pi" style="background:${m.col}">${pepIcon(pp.t)}</span><span><b>${esc1(n)}</b><small>${m.label}</small></span><i aria-hidden="true">›</i></button>`; };
+    const left = C.slice(i).reduce((a, q) => a + (q.r ? q.r.l : 0), 0), nx = gxFirst(step + 1), cu = c.m ? C.indexOf(!c.pt && c.L ? c.L : c.R[0]) : i, pep = n => { const pp = PP.find(x => x.n === n && x.step === step), m = PEP_META[pp.t]; return `<button type="button" class="gx-pp" data-pp="${esc1(n)}"><span class="pi" style="background:${m.col}">${pepIcon(pp.t)}</span><span><b>${esc1(n)}</b><small>${m.label}</small></span><i aria-hidden="true">›</i></button>`; };
     box.innerHTML = `<div class="gx-fh"><button type="button" class="gx-st" data-st="-1" aria-label="Étape précédente"${step < 1 ? ' disabled' : ''}>${chev(-1)}</button><p><b>Étape ${step + 1} sur ${ROUTE.length}</b><span>${left ? `encore ${fmtLen(left)} à ski` : 'remontée seule'}</span></p><button type="button" class="gx-st" data-st="1" aria-label="Étape suivante"${step >= ROUTE.length - 1 ? ' disabled' : ''}>${chev(1)}</button></div>
-      <div class="gx-l">${C.map((q, k) => { const t = gxTxt(q, step, k); return `<button type="button" class="gx-r${k < i ? ' dn' : k === i ? ' on' : ''}" data-c="${k}"${k === i ? ' aria-current="step"' : ''} aria-label="${esc1(t.a + ' ' + t.n)}">${gxSign(q, 1)}<b>${esc1(t.n)}</b><em>${k < i ? '✓' : q.r ? fmtLen(q.r.l) : fmtMin(liftMin(q.q))}</em></button>` + q.peps.map(pep).join(''); }).join('')}${nx ? `<button type="button" class="gx-r nx" data-st="1">${gxSign(nx, 1)}<b>${esc1(gxTxt(nx, step + 1, 0).n)}</b><em>étape ${step + 2}</em></button>` : ''}</div>
+      <div class="gx-l">${C.map((q, k) => { if (q.m) return ''; const t = gxTxt(q, step, k); return `<button type="button" class="gx-r${k < cu ? ' dn' : k === cu ? ' on' : ''}" data-c="${k}"${k === cu ? ' aria-current="step"' : ''} aria-label="${esc1(t.a + ' ' + t.n)}">${gxSign(q, 1)}<b>${esc1(t.n)}</b><em>${k < cu ? '✓' : q.r ? fmtLen(q.r.l) : fmtMin(liftMin(q.q))}</em></button>` + q.peps.map(pep).join(''); }).join('')}${nx ? `<button type="button" class="gx-r nx" data-st="1">${gxSign(nx, 1)}<b>${esc1(gxTxt(nx, step + 1, 0).n)}</b><em>étape ${step + 2}</em></button>` : ''}</div>
       <div class="gx-tl"><button type="button" data-t="help">Aide</button><button type="button" data-t="3d">Carte en ${V3.on ? '2D' : '3D'}</button></div>`;
     box.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { setFull(false, () => goCue(+b.dataset.c)); }));
     box.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => goStep(step + +b.dataset.st, false, 0)));
     box.querySelector('[data-t=help]').addEventListener('click', () => setSum(true));
     box.querySelector('[data-t="3d"]').addEventListener('click', () => { setFull(false); $('btn3d').click(); });
     { const o = box.querySelector('.gx-r.on'), l = box.querySelector('.gx-l'); if (o && l.scrollHeight > l.clientHeight) l.scrollTop = o.offsetTop - l.offsetTop - 60; }
+  } else if (RS && RS.cue) {
+    const u = RS.cue; box.innerHTML = `${RB ? retRed(RS) : ''}<p class="gx-k"><b>Maintenant</b><span>Étape ${step + 1} / ${ROUTE.length}</span></p>
+      <div class="gx-m"><span class="gx-sg lf" style="background:${TH('#0C2036')}"><svg viewBox="0 0 24 24" aria-hidden="true">${u.ic === 'bus' ? GX_IC['Navette'] : '<path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v9.5h11V10"/><path d="M10.2 19.5v-5h3.6v5"/>'}</svg></span><div><span>${u.a}</span><h1 class="${u.n.length > 24 ? 'xs' : u.n.length > 12 ? 'sm' : ''}">${esc1(u.n)}</h1><p>${u.s}</p></div></div>
+      <div class="gx-b"><button type="button" class="gx-pv" aria-label="Consigne précédente"${!step && !i ? ' disabled' : ''}>${chev(-1)}</button><button type="button" class="gx-nx">Terminer l’itinéraire</button></div>`;
+    box.querySelector('.gx-pv').addEventListener('click', gxPrev); box.querySelector('.gx-nx').addEventListener('click', () => $('it-stop').click());
+  } else if (c.m) {
+    const nx = gxFirst(step + 1), ppm = n => PEP_META[PP.find(x => x.n === n && x.step === step).t], ppi = n => PP.find(x => x.n === n && x.step === step), sp = c.stop && c.stop.pep;
+    box.innerHTML = `${RB ? retRed(RS) : ''}<p class="gx-k"><b>${c.pre ? 'Avant de monter' : 'À retenir'}</b><span>Étape ${step + 1} / ${ROUTE.length}</span></p>
+      <div class="mm-h"><h1>${memTitle(c)}</h1><span>${c.R.length} piste${c.R.length > 1 ? 's' : ''} · ${fmtLen(c.R.reduce((a, x) => a + x.r.l, 0))}</span></div>
+      ${RS && RS.c && !RB ? `<div class="gx-li ${RS.c}" role="alert"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4ZM12 10v4.5M12 17.3v.1"/></svg></i><span><b>${RS.b}</b>${RS.t}${RS.go ? '<button type="button" class="gx-rt">Rentrer par le plus court</button>' : ''}</span></div>` : ''}
+      <div class="mm-l" role="list">${c.R.map(x => { const P = x.peps.filter(n => n !== sp), t = P.length ? 'button' : 'div', dir = x.side === 'g' ? 'à gauche' : x.side === 'd' ? 'à droite' : 'tout droit';
+        return `<div role="listitem"><${t}${P.length ? ` type="button" data-pp="${esc1(P[0])}"` : ''} class="mm-r">${gxSign(x, 1)}<span class="mm-t"><b>${esc1(x.r.n)}</b><span class="vh">, ${dir}, piste ${GX_COL[x.r.t] || ''}, </span>${P.length ? `<small><i style="background:${ppm(P[0]).col}">${pepIcon(ppi(P[0]).t)}</i>${esc1(P[0])}</small>` : ''}</span><em>${fmtLen(x.r.l)}</em></${t}></div>`; }).join('')}
+      <div role="listitem">${c.stop ? (sp ? `<button type="button" data-pp="${esc1(sp)}" class="mm-r st"><span class="ps" style="background:${ppm(sp).col}">${pepIcon(ppi(sp).t)}</span><b>Arrêt : ${esc1(sp)}</b></button>` : `<div class="mm-r st"><span class="ps">${MEM_STOP}</span><b>Arrêt à l’entrée ${esc1(deN(c.stop.n))}</b></div>`) : nx ? `<div class="mm-r to">${gxSign(nx, 1)}<b>${esc1(gxTxt(nx, step + 1, 0).sh)}</b><em>${nx.q ? nx.q.k.toLowerCase() : ''}</em></div>` : `<div class="mm-r to"><span class="gx-sg sm lf" style="background:${TH('#0C2036')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/></svg></span><b>${esc1(String(CUR_ITIN.end))}</b><em>arrivée</em></div>`}</div></div>
+      <div class="gx-b"><button type="button" class="gx-pv" aria-label="Consigne précédente"${run && !step && !i ? ' disabled' : ''}>${chev(-1)}</button><button type="button" class="gx-nx${RO ? ' out' : ''}">Suivant ${chev(1)}</button></div>`;
+    box.querySelector('.gx-pv').addEventListener('click', gxPrev); box.querySelector('.gx-nx').addEventListener('click', gxNext);
   } else {
-    const nc = C[i + 1] || (ROUTE[step + 1] && gxCues(step + 1)[0]), nk = C[i + 1] ? step : step + 1, nt = nc && gxTxt(nc, nk, C[i + 1] ? i + 1 : 0), when = !run ? 'Aperçu' : c.q || !prev ? 'Maintenant' : prev.q ? (/descente/.test(prev.q.n) ? 'En bas ' : 'En haut ') + (GX_LV[prev.q.k] || GX_LV['Télésiège'])[1] : `Dans ${gxAhead()} m`;
-    const RS = retState(step, i);
-    box.innerHTML = `<p class="gx-k"><b>${when}</b><span>Étape ${step + 1} / ${ROUTE.length}</span></p>
+    const hm = C[i + 1] && C[i + 1].m ? C[i + 1] : null, stp = hm && hm.pt ? hm : null, nc = gxNextCue(step, i) || gxFirst(step + 1), nk = gxNextCue(step, i) ? step : step + 1, nt = nc && gxTxt(nc, nk, gxCues(nk).indexOf(nc)), gp = gxPrevCue(step, i), when = !run ? 'Aperçu' : c.q || !gp || (prev.m && gp.r) ? 'Maintenant' : gp.q ? (/descente/.test(gp.q.n) ? 'En bas ' : 'En haut ') + (GX_LV[gp.q.k] || GX_LV['Télésiège'])[1] : `Dans ${gxAhead()} m`;
+    box.innerHTML = `${RB ? retRed(RS) : ''}<p class="gx-k"><b>${when}</b><span>Étape ${step + 1} / ${ROUTE.length}</span></p>
       <div class="gx-m">${gxSign(c)}<div><span>${T.a}</span><h1 class="${T.n.length > 24 ? 'xs' : T.n.length > 12 ? 'sm' : ''}">${esc1(T.n)}</h1><p>${T.s}</p></div></div>
       ${c.peps.map(n => { const pp = PP.find(x => x.n === n && x.step === step), m = PEP_META[pp.t]; return `<button type="button" class="gx-pp" data-pp="${esc1(n)}"><span class="pi" style="background:${m.col}">${pepIcon(pp.t)}</span><span><b>${esc1(n)}</b><small>${m.label} · ${c.q ? 'à l’arrivée' : 'sur cette piste'}</small></span><i aria-hidden="true">›</i></button>`; }).join('')}
-      ${RS ? `<div class="gx-li ${RS.c}"${RS.c ? ' role="alert"' : ''}><i aria-hidden="true"><svg viewBox="0 0 24 24">${RS.c ? '<path d="M12 4 2.8 20h18.4ZM12 10v4.5M12 17.3v.1"/>' : '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'}</svg></i><span><b>${RS.b}</b>${RS.t}${RS.go ? '<button type="button" class="gx-rt">Rentrer par le plus court</button>' : ''}</span></div>` : ''}
-      <div class="gx-n"><small>${nc ? 'Ensuite' : 'Arrivée'}</small>${nc ? `${gxSign(nc, 1)}<b>${esc1(nt.sh)}</b><em>${nc.r ? fmtLen(nc.r.l) : fmtMin(liftMin(nc.q))}</em>` : `<b>${esc1(String(CUR_ITIN.end))}</b>`}</div>
-      <div class="gx-b"><button type="button" class="gx-pv" aria-label="Consigne précédente"${run && !step && !i ? ' disabled' : ''}>${chev(-1)}</button><button type="button" class="gx-nx"${end && !run ? ' disabled' : ''}>${end && run ? 'Je suis arrivé' : 'Suivant ' + chev(1)}</button></div>`;
-    { const g = box.querySelector('.gx-rt'); if (g) g.addEventListener('click', () => retWay(schedAt(step))); } if (RS && RS.red && GX.vib !== step && navigator.vibrate) { GX.vib = step; try { navigator.vibrate([200, 100, 200]); } catch (e) {} }
+      ${RS && !RB ? `<div class="gx-li ${RS.c}"${RS.c ? ' role="alert"' : ''}><i aria-hidden="true"><svg viewBox="0 0 24 24">${RS.c ? '<path d="M12 4 2.8 20h18.4ZM12 10v4.5M12 17.3v.1"/>' : '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'}</svg></i><span><b>${RS.b}</b>${RS.t}${RS.go ? '<button type="button" class="gx-rt">Rentrer par le plus court</button>' : ''}</span></div>` : ''}
+      <div class="gx-n"><small>${nc ? 'Ensuite' : 'Arrivée'}</small>${stp ? `<span class="ps">${MEM_STOP}</span><b class="w">${gp0(C, stp)}</b>` : nc ? `${gxSign(nc, 1)}<b>${esc1(nt.sh)}</b><em>${nc.r ? fmtLen(nc.r.l) : fmtMin(liftMin(nc.q))}</em>` : `<b>${esc1(String(CUR_ITIN.end))}</b>`}</div>
+      <div class="gx-b"><button type="button" class="gx-pv" aria-label="Consigne précédente"${run && !step && !i ? ' disabled' : ''}>${chev(-1)}</button><button type="button" class="gx-nx${RO ? ' out' : ''}"${end && !run ? ' disabled' : ''}>${end && run ? 'Je suis arrivé' : 'Suivant ' + chev(1)}</button></div>`;
     box.querySelector('.gx-pv').addEventListener('click', gxPrev); box.querySelector('.gx-nx').addEventListener('click', gxNext);
   }
   box.querySelectorAll('[data-pp]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openPep(PP.find(x => x.n === b.dataset.pp && x.step === step)); }));
+  { const g = box.querySelector('.gx-rt'), z = box.querySelector('.gx-rs'), lv = RS ? RS.lv : ''; if (g) g.addEventListener('click', () => retWay(schedAt(step))); if (z) z.addEventListener('click', () => $('it-stop').click());
+    if (lv !== GX.lv && /warn|bad|shut/.test(lv) && navigator.vibrate) try { navigator.vibrate(lv === 'warn' ? 200 : [200, 100, 200]); } catch (e) {} GX.lv = lv; }
 }
 function goCue(k) {
   GX.i = k; gxCur(); setRunLabels(); gxRender(); gpsCheck(); gxSay();
   requestAnimationFrame(() => { layoutUI(); fitAnim(padBox(gxBox(), 60), 520, true); if (V3.on) stepFly(); });
 }
-function gxNext() { if (GX.i < gxCues(step).length - 1) return goCue(GX.i + 1); if (step < ROUTE.length - 1) { goStep(step + 1, false, 0); return gxSay(); } if (gxRun()) stopItinRec(true); }
+function gxNext() { if ((retState(step, GX.i) || {}).cue) return $('it-stop').click(); if (GX.i < gxCues(step).length - 1) return goCue(GX.i + 1); if (step < ROUTE.length - 1) { goStep(step + 1, false, 0); return gxSay(); } if (gxRun()) stopItinRec(true); }
 function gxPrev() { if (GX.i > 0) return goCue(GX.i - 1); if (step > 0) { goStep(step - 1, false, 99); return gxSay(); } if (!gxRun()) goStep(-1); }
 function setFull(f, then) { if (f === GX.full) return then && then(); animCard(() => { GX.full = f; gxRender(); }); if (then) then(); else if (!f) setTimeout(() => { layoutUI(); if (V3.on) stepFly(); else fitAnim(padBox(gxBox(), 60)); }, 360); }
 /* guidage vocal : lit la consigne affichée avec la voix du téléphone */
 function gxSay() {
   if (!GX.voice || !gxOn() || !('speechSynthesis' in window)) return;
+  { const R = retState(step, GX.i); if (R && R.cue) try { const u = new SpeechSynthesisUtterance(`${R.cue.a} ${R.cue.n}, ${R.cue.s}.${R.b ? ` ${R.b}.` : ''}`); u.lang = 'fr-FR'; speechSynthesis.cancel(); speechSynthesis.speak(u); return; } catch (e) { return; } }
+  if (gxCur().m) try { const c = gxCur(), nx = gxFirst(step + 1), u = new SpeechSynthesisUtterance(`${(r => r && r.c === 'rd' ? `${r.b}. ${r.t.replace(/&#39;/g, '’')} ` : '')(retState(step, GX.i))}${memTitle(c)}. ${c.R.map(x => `${x.side === 'g' ? 'À gauche, ' : x.side === 'd' ? 'À droite, ' : ''}${x.r.n}, ${fmtLen(x.r.l).replace(/ m$/, ' mètres').replace(/km$/, 'kilomètres')}`).join('. ')}. ${c.stop ? 'Puis arrêt' + (c.stop.pep ? ', ' + c.stop.pep : ' à l’entrée ' + deN(c.stop.n)) : nx && nx.q ? 'Puis ' + nx.q.k.toLowerCase() + ' ' + gxTxt(nx, step + 1, 0).n : 'Puis arrivée'}.`); u.lang = 'fr-FR'; speechSynthesis.cancel(); speechSynthesis.speak(u); return; } catch (e) { return; }
   try { const c = gxCur(), T = gxTxt(c, step, GX.i), d = gxRun() ? gxAhead() : 0, u = new SpeechSynthesisUtterance(`${c.r && d ? `Dans ${d} mètres, ` : ''}${T.a} ${c.r && c.side !== 's' ? 'sur ' : ''}${T.n}.${(r => r ? ` ${r.b}. ${r.t.replace(/&#39;/g, '’').replace(/\.$/, '')}.` : '')(retState(step, GX.i))}`); u.lang = 'fr-FR'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
 $('gx-snd').addEventListener('click', () => { GX.voice = !GX.voice; $('gx-snd').setAttribute('aria-pressed', String(GX.voice)); accTip(GX.voice ? 'Guidage vocal activé' : 'Guidage vocal coupé'); if (GX.voice) gxSay(); else try { speechSynthesis.cancel(); } catch (e) {} });
@@ -6718,6 +6806,14 @@ function openCatalog(items) {
   body.innerHTML = `<p class="shop-dl">Commandez avant <b>21 h</b> : livraison à votre hébergement demain avant 8 h 30.</p><div class="cat-grid">${Object.keys(PROD).map(id => { const q = prodSel(id), inC = SEJ.miss.includes(id); return `<button type="button" class="bv-c${inC ? ' on' : ''}" data-prod="${id}">${prodImg(id, q.ai)}<b>${N[id] || esc0(q.m)}</b><span><em>dès ${Math.min(...PROD[id].a.map(a => a.p))} €</em>${inC ? '<i>✓ Panier</i>' : '<i>Voir ›</i>'}</span></button>`; }).join('')}</div>`;
   body.querySelectorAll('[data-prod]').forEach(b => b.addEventListener('click', () => { sh.hidden = true; openProd(b.dataset.prod, (items || []).find(x => x.id === b.dataset.prod)); }));
   sh.hidden = false;
+}
+/* alerte de retour (simulée) : ce que verrait le skieur, téléphone verrouillé dans la poche */
+function lockDemo() {
+  let n = $('lock-demo'); if (!n) { n = document.createElement('div'); n.id = 'lock-demo'; n.className = 'lkd'; n.setAttribute('role', 'dialog'); n.setAttribute('aria-modal', 'true'); n.setAttribute('aria-label', 'Exemple d’alerte sur l’écran verrouillé'); $('phone').appendChild(n); }
+  const card = (c, w, b, t) => `<div class="lkd-n ${c}"><span class="en-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4ZM12 10v4.5M12 17.3v.1"/></svg></span><span class="en-t"><span><b>Mono</b><small>${w}</small></span><b>${b}</b><span>${t}</span></span></div>`;
+  n.innerHTML = `<div class="lkd-h"><p>${new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, x => x.toUpperCase())}</p><b>15:41</b></div><div class="lkd-l">${card('rd', 'maintenant', 'Rentrez maintenant', 'À ce rythme, Dou des Lanches vers 16\u00a0h\u00a035, après sa fermeture.')}${card('or', 'il y a 1 h 45', 'Votre retour devient juste', 'À ce rythme, Dou des Lanches vers 16\u00a0h\u00a005.')}</div><button type="button" class="lkd-x">Fermer l’exemple</button>`;
+  const from = document.activeElement, end = () => { n.hidden = true; removeEventListener('keydown', esc, true); if (from && from.isConnected) from.focus({ preventScroll: true }); }, esc = e => { if (e.key === 'Escape') { e.stopImmediatePropagation(); end(); } };
+  n.hidden = false; n.querySelector('.lkd-x').addEventListener('click', end); addEventListener('keydown', esc, true); n.querySelector('.lkd-x').focus({ preventScroll: true });
 }
 /* notification du soir (simulée) : la journée prévue demain, avec l’alerte météo s’il y en a une */
 function eveningNotif() {
@@ -8673,6 +8769,7 @@ function buildAccount() {
       ${tog('Vision : séjour planifié par Mono', 'Feuille de route, pas au lancement : questionnaire et planification de tout le séjour', 'vision')}
       ${tog('Mono Shop', 'Masquée pour le lancement : accessoires à commander dans Mon séjour', 'shop')}
       ${row('Notification du soir', 'Simuler le rappel de 19 h pour demain', '', 'eve')}
+      ${row('Alerte de retour', 'Voir un exemple sur l’écran verrouillé', '', 'lock')}
       ${row('Rythme simulé', PACE_OPTS.find(o => o.id === ACC_PREFS.pace).name + ' · pour tester les alertes d’horaire', 'Modifier', 'pace')}
       ${row('Réinitialiser des badges', demoReset().length ? `${demoReset().length} badges à redébloquer à la prochaine sortie` : 'Pour revoir l’animation de déblocage', '', 'demo-reset')}
     </div></div>
@@ -8688,6 +8785,7 @@ function buildAccount() {
     if (b.dataset.id === 'pace') return openChoice('Rythme simulé', 'Simulez votre avance ou votre retard pendant un itinéraire pour voir les alertes de l’onglet Naviguer.', PACE_OPTS, 'pace', o => { savePrefs(); if (mode === 'route') renderSched(); accToast(`Rythme simulé : ${o.name.toLowerCase()}.`); });
     if (b.dataset.id === 'wx') return openWx();
     if (b.dataset.id === 'eve') return eveningNotif();
+    if (b.dataset.id === 'lock') return lockDemo();
     if (b.dataset.id === 'lang') return openChoice('Langue', 'Choisissez la langue de l’application.', LANG_OPTS, 'lang', o => accToast(`Langue : ${o.name}.`));
     if (ED_DEFS[b.dataset.id]) return openEdit(b.dataset.id);
     if (b.dataset.id === 'plan' && PLAN_ST.cur === 'free' && !(PLAN_ST.owned || []).length) return openPaywall(xdom(), null, () => refreshAccount());
@@ -8815,7 +8913,8 @@ function itinReturn(d, it) {
 function openDepart(d, it) {
   DEP = { d, it, from: document.activeElement }; const ph = photoOf(d, it), sm = $('phone').clientHeight < 700, W = Math.min(400, $('phone').clientWidth - 32), H = sm ? 200 : 262, im = W * 1.5, F = (PW_FRAME[ph] || [.45])[0], h = $('safe-hero'), r = itinReturn(d, it), s0 = it.steps[0], q0 = !isStart(s0) && (parts(s0.lift)[0] || s0.lift);
   $('safe-ret').hidden = !r; if (r) $('safe-rt').textContent = `Vérifiez l’horaire de fermeture ${liftWith(LIFT_DE, r.t, r.n, 'de ')}.`;
-  $('safe-go').textContent = 'Rendez-vous ' + (q0 ? liftWith(LIFT_AU, q0.k, q0.n, 'à ') : ('à ' + itinStart(it)).replace(/^à Les /, 'aux ').replace(/^à Le /, 'au '));
+  { const st = itinStart(it), n = q0 ? (q0.n.startsWith(q0.k + ' ') ? q0.n : q0.k + ' ' + q0.n) : st, g = $('safe-go'); g.textContent = n; g.className = n.length > 26 ? 'xs' : n.length > 21 ? 'sm' : ''; $('safe-gs').textContent = q0 ? st : 'au départ des pistes';
+    $('safe-ri').innerHTML = `<svg viewBox="0 0 24 24">${q0 ? LIFT_IC[q0.k] || LIFT_IC['Télésiège'] : '<path d="M12 21s-6.5-6.2-6.5-11.2A6.5 6.5 0 0 1 18.5 9.8C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/>'}</svg>`; }
   $('safe-k').textContent = it.name; h.style.height = H + 'px'; h.style.backgroundImage = ph ? `var(--ph-${ph})` : 'var(--wc-photo)'; h.style.backgroundSize = `${W}px auto`; h.style.backgroundPosition = `0 ${Math.round(Math.max(H - im, Math.min(0, (sm ? 20 : 34) - F * im)))}px`;
   $('safe-modal').hidden = false; $('safe-ok').focus({ preventScroll: true });
 }
@@ -8913,7 +9012,8 @@ function fillHowto() {
         <div class="hx"><span class="hx-l run">${sign('d', COL('r'))}Dahu <small>820 m</small></span><span class="hx-t">À l’intersection, prenez <b>à droite</b> sur <b>Dahu</b> et skiez <b>820 m</b> sur cette piste</span></div>
         <div class="hx"><span class="hx-l">${ic('Télécabine')}Rhodos</span><span class="hx-t">Rejoignez <b>le bas</b> de la télécabine <b>Rhodos</b></span></div>
       </div>
-      <p class="howto-note">Vous ne descendez <strong>pas chaque piste en entier</strong> : vous changez de piste aux intersections, dans la direction de la flèche. Sa couleur est celle de la piste.</p>`;
+      <p class="howto-note">Vous ne descendez <strong>pas chaque piste en entier</strong> : vous changez de piste aux intersections, dans la direction de la flèche. Sa couleur est celle de la piste.</p>
+      <p class="howto-note">Pendant la remontée, Mono affiche <strong>toute la descente à retenir</strong>. Si elle compte plus de ${MEM_MAX} pistes, un arrêt est prévu en chemin pour regarder la suite.</p>`;
   });
 }
 fillHowto();
@@ -9029,7 +9129,8 @@ document.querySelectorAll('#busy-modal [data-bsclose]').forEach(e => e.addEventL
 addEventListener('keydown', e => { if (e.key === 'Escape') $('busy-modal').hidden = true; });
 $('it-stop').addEventListener('click', () => {
   $('it-txt').textContent = `Vous êtes à l’étape ${Math.max(1, step + 1)} sur ${ROUTE.length}. Votre sortie sera enregistrée, mais l’itinéraire ne comptera pas dans vos défis.`;
-  $('it-modal').hidden = false; $('it-keep').focus({ preventScroll: true });
+  { const R = gxOn() ? retState(step, GX.i) : null, y = !!R && !!(R.stop || R.cue), a = $('it-yes'), b = $('it-keep'); $('it-title').textContent = y ? 'Terminer l’itinéraire ?' : 'Interrompre l’itinéraire ?'; a.textContent = y ? 'Terminer l’itinéraire' : 'Interrompre l’itinéraire'; b.textContent = y ? (R.cue ? 'Revenir au guidage' : 'Continuer quand même') : 'Continuer l’itinéraire'; a.classList.toggle('out', !y); b.classList.toggle('sec', y); a.style.order = y ? -1 : '';
+    $('it-modal').hidden = false; (y ? a : b).focus({ preventScroll: true }); }
 });
 $('it-yes').addEventListener('click', () => { $('it-modal').hidden = true; stopItinRec(false); });
 document.querySelectorAll('#it-modal [data-itclose]').forEach(e => e.addEventListener('click', closeItModal));
@@ -9340,7 +9441,7 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     if (window.visualViewport) visualViewport.addEventListener('resize', tick);
     /* ligne de diagnostic en bas de Mon compte */
     setInterval(function(){ var e = document.querySelector('.acc-ver'); if (!e || !e.offsetParent) return; var d = e.querySelector('i') || e.appendChild(document.createElement('i')), v = window.visualViewport, ph = document.getElementById('phone').getBoundingClientRect();
-      var x = 'Web app v13 · barre ' + (document.querySelector('.wa-tint') ? hex(document.querySelector('.wa-tint').style.backgroundColor) : 'non') + ' · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
+      var x = 'Web app v14 · barre ' + (document.querySelector('.wa-tint') ? hex(document.querySelector('.wa-tint').style.backgroundColor) : 'non') + ' · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
       d.style.cssText = 'display:block;font-style:normal;font-size:11px;margin-top:6px'; if (d.textContent !== x) d.textContent = x; }, 700);
   }
   /* couleur moyenne du haut d'une photo (ciel), calculée une fois par photo */
