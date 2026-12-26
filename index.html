@@ -3365,7 +3365,7 @@ button.pl-od { cursor: pointer; }
 .rv-tg { display: flex; flex-wrap: wrap; gap: 8px; } .rv-tg button { height: 44px; padding: 0 14px; border-radius: 22px; border: 1.5px solid rgba(12,32,54,.28); background: none; font: 600 14px/1 var(--font); color: #0C2036; cursor: pointer; }
 #rv-body textarea { display: block; width: 100%; box-sizing: border-box; height: 50px; margin: 14px 0 0; padding: 14px 16px; border: 1px solid #E1DBCE; border-radius: 16px; background: #fff; font: 400 16px/1.3 var(--font); color: #0C2036; resize: none; } .rv-send { width: 100%; height: 54px; margin-top: 14px; border: 0; border-radius: 27px; background: #B65B26; color: #fff; font: 600 17px/1 var(--font); cursor: pointer; }
 /* action toujours visible sur un petit écran */
-#safe-modal .cf-btns, .rv-send { position: sticky; bottom: -22px; z-index: 1; } #safe-modal .cf-btns { margin: 0 -18px -22px !important; padding: 12px 18px 22px; background: linear-gradient(to bottom, rgba(247,243,234,0), #F7F3EA 14px); } .rv-send { bottom: 0; box-shadow: 0 0 0 12px #F7F3EA, 0 24px 0 12px #F7F3EA; }
+.rv-send { position: sticky; bottom: -22px; z-index: 1; } .rv-send { bottom: 0; box-shadow: 0 0 0 12px #F7F3EA, 0 24px 0 12px #F7F3EA; }
 /* avant de partir, itinéraire en cours, interruption */
 :root.xp-dark.pcreme :is(#busy-modal, #it-modal) .bm-card .bm-txt { margin: 6px 0 8px 2px; font-size: 16px; line-height: 1.45; color: #4A4740; } :root.xp-dark.pcreme :is(#busy-modal, #it-modal, #safe-modal) .cf-btns { display: flex; flex-direction: column; gap: 10px; } :root.xp-dark.pcreme :is(#busy-modal, #it-modal, #safe-modal) .cf-btns button { width: 100%; height: 54px !important; border-radius: 27px !important; font-size: 17px; background: #B65B26 !important; color: #fff !important; box-shadow: none !important; } :root.xp-dark.pcreme :is(#busy-modal, #it-modal) .cf-btns button.out { background: transparent !important; color: #B3261E !important; border: 1.5px solid #B3261E !important; }
 :root #safe-modal .safe-list { list-style: none; margin: 6px 0 4px; padding: 0; } :root #safe-modal .safe-list li { margin: 0; padding: 11px 2px; border-top: 1px solid #E1DBCE; font: 400 15px/1.4 var(--font); color: #4A4740; } :root #safe-modal .safe-list li:first-child { border-top: 0; } :root #safe-modal .safe-list li::before { display: none; } #safe-modal .safe-list b { display: block; font: 600 16px/1.35 var(--font); color: #0C2036; }
@@ -3378,7 +3378,56 @@ button.pl-od { cursor: pointer; }
 .rn-go { width: 100%; height: 54px; margin-top: 14px; border: 0; border-radius: 27px; background: #B65B26; color: #fff; font: 600 17px/1 var(--font); cursor: pointer; } .lv-warn + .lv-warn { margin-top: 10px; }
 /* finitions (version 675) : voile sans flou derrière « Votre avis » (bande visible aux coins), « Avant de partir » tient en entier sur la plupart des téléphones */
 :root.xp-dark #rv-modal > .bm-back { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(12,32,54,.72) !important; }
-:root.xp-dark #safe-modal:not(.free-modal):not(#bmodal) > .bm-card { max-height: calc(100% - 28px); } :root #safe-modal .safe-list li { padding: 9px 2px; }
+/* fenêtre centrée (version 676) : message à lire avant une décision ; les panneaux du bas restent pour choisir, filtrer ou consulter */
+:root.xp-dark.pcreme .bmodal.ctr:not(.free-modal):not(#bmodal) { align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+:root.xp-dark.pcreme .bmodal.ctr:not(.free-modal):not(#bmodal) > .bm-back { background: rgba(12,32,54,.62); }
+:root.xp-dark.pcreme .bmodal.ctr:not(.free-modal):not(#bmodal) > .bm-card { width: 100%; max-width: 400px; max-height: 100%; border-radius: 28px; padding: 26px 20px 20px; box-shadow: 0 18px 50px rgba(6,18,30,.38); animation: ctrIn .22s ease-out; }
+:root.xp-dark.pcreme .bmodal.ctr:not(.free-modal):not(#bmodal) > .bm-card::before { display: none; }
+:root.xp-dark.pcreme .bmodal.ctr:not(.free-modal):not(#bmodal) > .bm-card .bm-x { top: 16px; right: 14px; width: 44px; height: 44px; border-radius: 22px; }
+@keyframes ctrIn { from { opacity: 0; transform: scale(.96); } } @media (prefers-reduced-motion: reduce) { .bmodal.ctr > .bm-card { animation: none !important; } }
+:root.xp-dark.pcreme #safe-modal.ctr:not(.free-modal):not(#bmodal) > .bm-card { display: flex; flex-direction: column; gap: 0; padding: 0; overflow-y: auto; scrollbar-width: none; }
+.sf-h { position: relative; flex: none; display: flex; flex-direction: column; justify-content: flex-end; box-sizing: border-box; height: 236px; padding: 0 20px 42px; background-color: #0C2036; background-repeat: no-repeat; color: #fff; } .sf-h::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(12,32,54,.1) 0%, rgba(12,32,54,0) 28%, rgba(12,32,54,.62) 64%, rgba(12,32,54,.92) 100%); } .sf-h > * { position: relative; }
+.sf-h p { margin: 0 0 6px; font: 700 11.5px/1.3 var(--font); letter-spacing: .17em; text-transform: uppercase; } :root.xp-dark.pcreme #safe-modal.ctr:not(.free-modal):not(#bmodal) > .bm-card .sf-h h2 { margin: 0 0 11px; padding: 0; font: 500 32px/1.08 'Newsreader', Georgia, serif; letter-spacing: -.01em; color: #fff; } .sf-h > i { display: block; width: 32px; height: 3px; border-radius: 2px; background: #C2642C; }
+.sf-x { position: absolute; right: 12px; top: 12px; z-index: 3; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: rgba(12,32,54,.55); color: #fff; cursor: pointer; } .sf-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.sf-b { position: relative; z-index: 1; flex: none; margin-top: -26px; padding: 10px 18px 12px; border-radius: 24px 24px 0 0; background: #F7F3EA; } .sf-l { margin: 0 0 10px; padding: 0; list-style: none; text-align: left; }
+.sf-l li { display: flex; align-items: center; gap: 12px; padding: 12px 0; font: 400 14px/1.4 var(--font); color: #5F5B53; } .sf-l li + li { border-top: 1px solid #E1DBCE; } .sf-l i { flex: none; width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: #0C2036; } .sf-l svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .sf-l b { display: block; font: 600 15.5px/1.3 var(--font); letter-spacing: -.02em; color: #0C2036; }
+.sf-go { display: block; width: 100%; height: 54px; border: 0; border-radius: 27px; background: #B65B26; color: #fff; font: 600 17px/1 var(--font); cursor: pointer; }
+.sf-p { margin: 2px -8px 0; text-align: center; white-space: nowrap; font: 400 13px/1.4 var(--font); letter-spacing: -.01em; color: #5F5B53; } .sf-p button { padding: 13px 0; border: 0; background: none; font: 600 13px/1.4 var(--font); letter-spacing: -.01em; color: #AB5423; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.sf-card button:focus-visible, .sf-x:focus-visible, .sf-go:focus-visible, .sf-p button:focus-visible, .hp-rl:focus-visible { outline: 2px solid #0C2036; outline-offset: 2px; }
+@media (max-height: 699px), (max-width: 374px) { .sf-h { padding-bottom: 36px; } :root.xp-dark.pcreme #safe-modal.ctr:not(.free-modal):not(#bmodal) > .bm-card .sf-h h2 { font-size: 28px; } .sf-l li { padding: 9px 0; font-size: 13.5px; } .sf-l i { width: 40px; height: 40px; } .sf-l b { font-size: 14.2px; } .sf-go { height: 52px; } .sf-p, .sf-p button { font-size: 12px; } }
+#rules-sheet { z-index: 52; } :root.xp-dark #rules-sheet .sheet-panel { max-height: 94%; } .rl-l { margin: 0; padding: 4px 20px 24px !important; list-style: none; } .rl-l li { padding: 13px 0; border-top: 1px solid #E1DBCE; font: 400 15px/1.45 var(--font); color: #4A4740; } .rl-l li:first-child { border-top: 0; } .rl-l b { display: block; font: 600 16px/1.35 var(--font); color: #0C2036; }
+.gx-li { display: flex; align-items: center; gap: 12px; margin: 12px 0 0; padding: 8px 14px 8px 8px; border-radius: 16px; background: #FBEFE6; box-shadow: inset 0 0 0 1px rgba(182,91,38,.4); text-align: left; font: 500 13px/1.3 var(--font); color: #5F5B53; } .gx-li i { flex: none; width: 36px; height: 36px; border-radius: 18px; display: flex; align-items: center; justify-content: center; background: #B65B26; } .gx-li svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .gx-li b { display: block; font: 600 15px/1.3 var(--font); letter-spacing: -.01em; color: #0C2036; } #card.gd.compact .gx-li { display: none; } #gx p.gx-li { margin: 14px 0 0; font: 500 13px/1.35 var(--font); color: #5F5B53; } #gx .gx-li span, #gx .gx-li i { font-style: normal; } #gx .gx-li span { font-size: 13px; color: #5F5B53; }
+/* aide aux couleurs de la charte */
+:root.xp-dark.pcreme #sum { background: #F7F3EA; border-color: #E6E1D6; color: #0C2036; } :root.xp-dark.pcreme #sum h2 { font: 500 24px/1.2 'Newsreader', Georgia, serif; } :root.xp-dark.pcreme #sum .howto { background: #EFEADF; } :root.xp-dark.pcreme #sum .sum-x { width: 44px; height: 44px; border-radius: 22px; background: transparent; border-color: rgba(12,32,54,.2); } #sum .sum-head { min-height: 44px; }
+.hp-sos { display: flex; gap: 12px; padding: 13px 14px; border-radius: 16px; background: #0C2036; color: rgba(255,255,255,.88); text-align: left; } .hp-sos i { flex: none; width: 24px; } .hp-sos svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; } .hp-sos p { margin: 0; font: 400 14px/1.45 var(--font); } .hp-sos b { display: block; margin-bottom: 2px; font: 600 16px/1.3 var(--font); color: #fff; } .hp-sos strong { font-weight: 700; color: #fff; }
+.hp-rl { flex: none; display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 14px; border: 1px solid #E1DBCE; border-radius: 16px; background: #fff; font: 600 15px/1.3 var(--font); color: #AB5423; cursor: pointer; }
+/* retour dans sa vallée (version 677) : information neutre, cuivre seulement quand il faut agir */
+#gx div.gx-li { margin: 14px 0 0; background: #EFEADF; box-shadow: inset 0 0 0 1px #DDD5C4; font: 500 13px/1.35 var(--font); color: #5F5B53; } #gx div.gx-li i { background: #0C2036; } #gx div.gx-li.al { background: #FBEFE6; box-shadow: inset 0 0 0 1px rgba(182,91,38,.45); } #gx div.gx-li.al i { background: #B65B26; }
+.gx-rt { display: block; margin: -4px 0 -10px; padding: 12px 12px 12px 0; border: 0; background: none; font: 600 14px/1.4 var(--font); color: #A24E20; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .gx-rt:focus-visible { outline: 2px solid #0C2036; }
+#card #gx .gx-rt { color: #A24E20 !important; } .gx-li span { text-wrap: pretty; }
+.sf-l li[hidden] { display: none; }
+:root.xp-dark.gcreme #card .ret-alert.info { background: #FBEFE6; color: #5F5B53; border: 0; box-shadow: inset 0 0 0 1px rgba(182,91,38,.45); border-radius: 16px; } :root.xp-dark.gcreme #card .ret-alert.info b { color: #0C2036; } :root.xp-dark.gcreme #card .ret-alert.info svg { stroke: #B65B26; color: #B65B26; }
+/* départ direct et liste des étapes (version 679) */
+.sf-h small { display: flex; align-items: center; gap: 7px; margin-top: 11px; font: 500 14.5px/1.3 var(--font); color: #fff; } .sf-h small svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-height: 699px), (max-width: 374px) { .sf-h small { margin-top: 9px; font-size: 13.5px; } }
+.it2-tight { display: block; margin-top: 3px; font: 600 13px/1.35 var(--font); color: #A24E20; }
+.st-pp:focus-visible { outline: 2px solid #0C2036; outline-offset: 2px; }
+#steps-sheet { z-index: 51; } :root.xp-dark #steps-sheet .sheet-panel { max-height: 94%; height: 94%; } .st-l0 { padding: 0 20px 30px !important; text-align: left; } .st-l0 h3 { margin: 22px 0 4px; font: 700 11.5px/1.3 var(--font); letter-spacing: .17em; text-transform: uppercase; color: #6E6A62; } .st-l0 h3:first-child { margin-top: 4px; }
+.st-s { display: flex; gap: 12px; padding: 13px 0; border-top: 1px solid #E1DBCE; } h3 + .st-s { border-top: 0; } .st-s > div { flex: 1; min-width: 0; } .st-h { flex: none; align-self: flex-start; width: 58px; padding-top: 4px; font: 500 13.5px/1.4 var(--font); color: #6E6A62; font-variant-numeric: tabular-nums; }
+.st-l { display: flex; align-items: center; gap: 9px; margin: 0; font: 600 16px/1.3 var(--font); color: #0C2036; } .st-l + .st-l { margin-top: 7px; } .st-l i { flex: none; width: 28px; height: 28px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: #0C2036; } .st-l svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.st-rs { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 9px 0 0; } .st-r { display: inline-flex; align-items: center; gap: 6px; font: 400 14.5px/1.35 var(--font); color: #4A4740; } .st-r i { flex: none; width: 18px; height: 18px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font: 700 11px/1 var(--font); font-style: normal; color: #fff; }
+.st-pp { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 48px; margin-top: 10px; padding: 6px 12px 6px 7px; border: 0; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px #E6E1D6; text-align: left; cursor: pointer; } .st-pp i { flex: none; width: 32px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; } .st-pp svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .st-pp span { font: 600 14.5px/1.3 var(--font); color: #0C2036; } .st-pp small { display: block; font: 400 12.5px/1.3 var(--font); color: #6E6A62; }
+.st-lu, .st-end { display: flex; align-items: center; gap: 12px; margin: 0; padding: 12px 0; border-top: 1px solid #E1DBCE; font: 500 15px/1.3 var(--font); color: #0C2036; } .st-lu b, .st-end b { flex: none; width: 58px; font: 500 13.5px/1.4 var(--font); color: #6E6A62; } .st-lu span, .st-end span { margin-left: -3px; font: 600 16px/1.3 var(--font); } .st-lu i, .st-end i { flex: none; width: 28px; height: 28px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: #E6E1D6; } .st-lu svg, .st-end svg { width: 17px; height: 17px; fill: none; stroke: #0C2036; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } h3 + .st-lu { border-top: 0; }
+/* le fil de la journée (version 680) */
+.it2-day .sec-t { margin-bottom: 8px !important; } .dt-r { position: relative; display: flex; align-items: center; width: 100%; min-height: 54px; margin: 0; padding: 0; border: 0; background: none; text-align: left; } button.dt-r { cursor: pointer; } .dt-r time { flex: none; width: 60px; font: 500 14px/1.3 var(--font); color: #6E6A62; font-variant-numeric: tabular-nums; }
+.dt-d { position: relative; flex: none; align-self: stretch; width: 22px; margin-right: 14px; } .dt-d::before { content: ''; position: absolute; left: 9.5px; top: -1px; bottom: -1px; width: 3px; background: #C2642C; } .dt > .dt-r:first-child .dt-d::before { top: 50%; } .dt > .dt-r:last-child .dt-d::before { bottom: 50%; }
+.dt-d i { position: absolute; left: 3px; top: 50%; width: 16px; height: 16px; margin-top: -8px; box-sizing: border-box; border-radius: 8px; background: #F7F3EA; border: 3px solid #C2642C; } .dt-lu .dt-d::before { background: repeating-linear-gradient(#C2642C 0 3px, transparent 3px 8px); } .dt-lu .dt-d i { left: -2px; width: 26px; height: 26px; margin-top: -13px; border-radius: 13px; border: 0; background: #C2642C; display: flex; align-items: center; justify-content: center; } .dt-d svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.dt-r b { min-width: 0; font: 500 20px/1.15 'Newsreader', Georgia, serif; color: #0C2036; } .dt-lu b { font: 500 15px/1.3 var(--font); color: #6E6A62; } .dt-r small { margin-left: auto; padding-left: 8px; white-space: nowrap; font: 400 13px/1.3 var(--font); color: #6E6A62; }
+.dt-all { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 52px; margin: 12px 0 4px; border: 1.5px solid #0C2036; border-radius: 26px; background: none; font: 600 16px/1 var(--font); color: #0C2036; cursor: pointer; } .dt-all svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } button.dt-r:active b { color: #AB5423; } button.dt-r:focus-visible, .dt-all:focus-visible { outline: 2px solid #0C2036; outline-offset: 2px; border-radius: 12px; } .dt-all:focus-visible { border-radius: 26px; }
+.dt-full { padding: 6px 0 0 !important; } @media (max-width: 374px) { .dt-r time { width: 54px; font-size: 13px; } .dt-d { margin-right: 11px; } .dt-r:not(.dt-lu) b { font-size: 18.5px; } }
+/* remontées : même picto partout (version 681) */
+.gx-sg.lf svg, .st-l i { color: #fff; } .gx-sg.sm.lf svg { width: 23px !important; height: 23px !important; } .st-l svg { width: 21px; height: 21px; } .gx-sg.lf:not(.sm) svg { width: 60px; height: 60px; stroke-width: 1.6; }
+@media (max-width: 374px) { .gx-sg.lf:not(.sm) svg { width: 50px; height: 50px; } }
 </style>
 
 <div class="phone" id="phone">
@@ -3436,6 +3485,8 @@ button.pl-od { cursor: pointer; }
   <div class="toast" id="toast" role="status" hidden></div>
   <section class="sum" id="sum" role="dialog" aria-labelledby="sum-title" hidden>
     <div class="row sum-head"><h2 id="sum-title">Aide</h2><button type="button" class="sum-x" id="sum-close" aria-label="Fermer l’aide">×</button></div>
+    <div class="hp-sos"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.500h3l1.500 4-2 1.500a12 12 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2 2A15.500 15.500 0 0 1 4 5.500a2 2 0 0 1 2-2Z"/></svg></i><p><b>En cas d’accident</b>Appelez le service des pistes (numéro sur le plan et le forfait) ou le <strong>112</strong>. Donnez le nom de la piste et le numéro de la balise.</p></div>
+    <button type="button" class="hp-rl" id="sum-rules">Consignes de sécurité<span aria-hidden="true">›</span></button>
     <div class="howto" data-howto></div>
     <div class="howto lgd">
       <p class="howto-h">Difficulté des pistes</p>
@@ -3601,7 +3652,7 @@ button.pl-od { cursor: pointer; }
         <div class="lvl-list" id="opt-list" role="radiogroup" aria-labelledby="opt-title"></div>
       </div>
     </div>
-    <div class="bmodal" id="cf-modal" hidden>
+    <div class="bmodal ctr" id="cf-modal" hidden>
       <div class="bm-back" data-kclose></div>
       <div class="bm-card lvl-card" role="dialog" aria-modal="true" aria-labelledby="cf-title">
         <button type="button" class="sum-x bm-x" aria-label="Fermer" data-kclose>×</button>
@@ -3690,7 +3741,7 @@ button.pl-od { cursor: pointer; }
       <div class="cf-btns"><button type="button" class="ok-go" id="howto-ok">J’ai compris, c’est parti</button></div>
     </div>
   </div>
-  <div class="bmodal" id="busy-modal" hidden>
+  <div class="bmodal ctr" id="busy-modal" hidden>
     <div class="bm-back" data-bsclose></div>
     <div class="bm-card lvl-card" role="dialog" aria-modal="true" aria-labelledby="busy-title">
       <button type="button" class="sum-x bm-x" aria-label="Fermer" data-bsclose>×</button>
@@ -3699,24 +3750,37 @@ button.pl-od { cursor: pointer; }
       <div class="cf-btns"><button type="button" id="busy-back">Reprendre l’itinéraire en cours</button><button type="button" class="out" id="busy-ok">Lancer le nouvel itinéraire</button></div>
     </div>
   </div>
-  <div class="bmodal" id="safe-modal" hidden>
+  <div class="bmodal ctr" id="safe-modal" hidden>
     <div class="bm-back" data-sfclose></div>
-    <div class="bm-card lvl-card safe-card" role="dialog" aria-modal="true" aria-labelledby="safe-title">
-      <button type="button" class="sum-x bm-x" aria-label="Fermer" data-sfclose>×</button>
-      <h2 id="safe-title">Avant de partir</h2>
-      <i class="rv-u" aria-hidden="true"></i>
-      <ul class="safe-list">
-        <li><b>Pistes ouvertes</b>Ne vous engagez jamais sur une piste fermée et respectez le balisage.</li>
-        <li><b>Météo et avalanches</b>Consultez le bulletin du jour avant de partir.</li>
-        <li><b>Retour</b>Avant une liaison, vérifiez qu’elle est ouverte et son heure de fermeture.</li>
-        <li><b>Vitesse</b>Adaptez-la à votre niveau, à la visibilité et à la neige.</li>
-        <li><b>Sur place</b>Le tracé est indicatif : les consignes des pisteurs et la signalisation priment toujours.</li>
-        <li><b>Accident</b>Alertez les secours des pistes ou composez le 112.</li>
-      </ul>
-      <div class="cf-btns"><button type="button" class="ok-go" id="safe-ok">J’ai compris, c’est parti</button></div>
+    <div class="bm-card safe-card" role="dialog" aria-modal="true" aria-labelledby="safe-title" aria-describedby="safe-l">
+      <button type="button" class="sf-x" aria-label="Fermer" data-sfclose><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="sf-h" id="safe-hero"><p id="safe-k"></p><h2 id="safe-title">Belle journée !</h2><i aria-hidden="true"></i><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2A6.5 6.5 0 0 1 18.5 9.8C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg><span id="safe-go"></span></small></div>
+      <div class="sf-b">
+        <ul class="sf-l" id="safe-l">
+          <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2.5 4L17 13H5"/></svg></i><span><b>Ne prenez jamais une piste fermée</b>Le balisage et les consignes des pisteurs priment toujours.</span></li>
+          <li id="safe-ret"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></i><span><b>Ne manquez pas votre liaison retour</b><span id="safe-rt"></span></span></li>
+          <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/></svg></i><span><b>Arrêtez-vous toujours en sécurité</b>En bord de piste, bien visible.</span></li>
+        </ul>
+        <button type="button" class="sf-go" id="safe-ok">C’est parti</button>
+        <p class="sf-p">En partant, vous acceptez les <button type="button" id="safe-rules">consignes de sécurité</button></p>
+      </div>
     </div>
   </div>
-  <div class="bmodal" id="it-modal" hidden>
+  <div class="sheet" id="rules-sheet" hidden>
+    <div class="sheet-back" data-rlclose></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="rules-t"><span class="sheet-grip" aria-hidden="true"></span>
+      <div class="sheet-h"><h2 id="rules-t">Consignes de sécurité</h2><button type="button" class="sum-x" aria-label="Fermer" data-rlclose>×</button></div>
+      <ul class="sheet-list rl-l">
+        <li><b>Balisage et pisteurs</b>Leurs consignes passent toujours avant le tracé de Mono. Ne prenez jamais une piste fermée.</li>
+        <li><b>Liaison du retour</b>Repérez la remontée qui vous ramène dans votre vallée et son heure de fermeture. Soyez-y au moins 30 minutes avant.</li>
+        <li><b>Arrêts</b>Arrêtez-vous en bord de piste, visible des skieurs qui arrivent d’en haut, en particulier pour lire l’écran.</li>
+        <li><b>Vitesse</b>Adaptez-la à votre niveau, à la visibilité et à la neige.</li>
+        <li><b>Météo et avalanches</b>Consultez le bulletin du jour avant de partir.</li>
+        <li><b>Accident</b>Appelez le service des pistes, dont le numéro figure sur le plan et sur le forfait, ou le 112. Donnez le nom de la piste et le numéro de la balise la plus proche.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bmodal ctr" id="it-modal" hidden>
     <div class="bm-back" data-itclose></div>
     <div class="bm-card lvl-card" role="dialog" aria-modal="true" aria-labelledby="it-title">
       <button type="button" class="sum-x bm-x" aria-label="Fermer" data-itclose>×</button>
@@ -4388,6 +4452,17 @@ const isNav = st => st.lift.k === 'Navette';
 const isStart = st => st.lift.k === 'Départ';
 const parts = L => L.parts || [L];
 const nLifts = arr => arr.reduce((a, st) => a + parts(st.lift).filter(q => !q.ref).length, 0);
+/* un seul dessin par type de remontée (version 681) : guidage, liste des étapes, étiquettes de la carte, aide, fiches */
+const LIFT_IC = {
+  'Télésiège': '<path d="M2.5 4.3 21.5 1.3"/><path d="M15 2.5V4c0 1.600-1 2.300-2.600 2.300H7.800c-2 0-3.100 1.200-3.100 3.100v9.200h8.500"/><circle cx="10.2" cy="9.7" r="1.9" fill="currentColor" stroke="none"/><path d="M9 13.2v2.300h6.100l1.400 5"/><path d="M11.3 13.4h3.200"/><path d="m12.3 21.9 8.700-1.500"/>',
+  'Télécabine': '<path d="M3 6.5 21 3M12 4.8V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13.5h12"/>',
+  'Téléphérique': '<path d="M3 3.5h18M9 3.5 12 8l3-4.5M5 8h14a1.5 1.5 0 0 1 1.5 1.5v8A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5v-8A1.5 1.5 0 0 1 5 8zM3.5 14.5h17M9.3 8v6.5M14.7 8v6.5"/>',
+  'Téléski': '<path d="M2.5 4.3 21.5 1.3"/><path d="M17 2.1 11.6 15.3"/><circle cx="8.8" cy="8.7" r="1.9" fill="currentColor" stroke="none"/><path d="M8.3 12.2 10 16.5l-1.2 4"/><path d="M8.6 12.4l4.3-.2"/><path d="M4.3 21.9 14.5 20.3"/>',
+  'Tapis': '<rect x="2" y="16.3" width="20" height="4.8" rx="2.4" transform="rotate(-9 12 18.7)"/><circle cx="11.2" cy="4.6" r="1.9" fill="currentColor" stroke="none"/><path d="M10.6 8.1l.6 4.3-.7 3.9"/><path d="M10.8 8.5l3.9 2.3"/><path d="M5 19.85h.01M19 17.6h.01"/>',
+  'Fil neige': '<path d="M2.5 14.2 7 13.5M13.2 12.5l8.3-1.3"/><circle cx="9" cy="5.6" r="1.9" fill="currentColor" stroke="none"/><path d="M8.7 9.2 10 14.5l-1.2 4.8"/><path d="M9 9.5l4.2 3"/><path d="M4.3 21.3 14.5 19.7"/>',
+  'Navette': '<path d="M5 5.5h14a1 1 0 0 1 1 1V17H4V6.500a1 1 0 0 1 1-1zM4 12h16M7.500 17v2M16.500 17v2"/>'
+};
+LIFT_IC['Télémix'] = LIFT_IC['Télécabine'];
 const ICONS = {
   chair: '<path d="M2 6 22 2"/><path d="M12 4v4H8v8.5h8.5V13"/>',
   gondola: '<path d="M3 6.5 21 3M12 4.8V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13.5h12"/>',
@@ -4397,9 +4472,6 @@ const ICONS = {
   ski: '<circle cx="13.8" cy="4.4" r="1.9"/><path d="M10.8 7.9 6.2 10.9l4.8 2.7-1.7 3.7"/><path d="m10.8 7.9 3.3 2.8 4-1.2 3.6 7.2"/><path d="M2.4 14.7 15 19.3c1.2.4 2.2 0 2.7-1.1"/>'
 };
 const ICONS_ILL = {
-  chair: '<path d="M2 6.2 22 1.8" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M11.2 4.6c1.6.6 1.9 2.3.8 3.9" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5.5 18.5v-5.2a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v5.2" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="7.6" y="14.2" width="8.8" height="3" rx="1" fill="#FF8A00"/><path d="M4.5 18.8h15" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
-  gondola: '<path d="M2 6.2 22 1.8" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 4.2v3.4M9.5 7.6h5" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M6.4 14h11.2v2.2a3.4 3.4 0 0 1-3.4 3.4H9.8a3.4 3.4 0 0 1-3.4-3.4Z" fill="#FF8A00"/><rect x="6.4" y="7.6" width="11.2" height="12" rx="3.6" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M10.6 7.8c-1 3.8-1 7.8 0 11.6M13.6 7.8c.9 3.8.9 7.8 0 11.6" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
-  drag: '<path d="M2 6.2 22 1.8" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 4.2v12" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="7" y="16.2" width="10" height="2.6" rx="1.3" fill="#FF8A00" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
   cable: '<path d="M2 6.2 22 1.8" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 4.2 9.3 8.4M12 4.2l2.7 4.2" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="5" y="8.4" width="14" height="11" rx="2.6" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="5.9" y="15.2" width="12.2" height="3.5" rx="1.2" fill="#FF8A00"/><path d="M5 11.2h14M9.4 11.2v4M14.6 11.2v4" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
   bus: '<rect x="3.2" y="5" width="17.6" height="12.4" rx="3" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M3.2 10h17.6M8.6 5.2V10M14.4 5.2V10" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 12.4h16v3.4H4z" fill="#FF8A00"/><circle cx="7.8" cy="17.8" r="2" fill="#fff" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.2" cy="17.8" r="2" fill="#fff" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
   flag: '<path d="M6 21V3.8" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M6 4h11l-2.5 4L17 12H6Z" fill="#FF8A00" stroke="#0E2A47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -4407,7 +4479,7 @@ const ICONS_ILL = {
 };
 const ICON_ILL_OF = { 'Téléphérique': 'cable' };
 /* les deux jeux de pictos cohabitent : l’apparence (Simple / Illustrée) choisit lequel s’affiche */
-const icPair = k => `<g class="ic-s">${ICONS[ICON_OF[k] || 'chair']}</g><g class="ic-i">${ICONS_ILL[ICON_ILL_OF[k] || ICON_OF[k] || 'chair']}</g>`;
+const icPair = k => (LIFT_IC[k] || !ICON_OF[k]) ? `<g class="lf-g" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${LIFT_IC[k] || LIFT_IC['Télésiège']}</g>` : `<g class="ic-s">${ICONS[ICON_OF[k] || 'chair']}</g><g class="ic-i">${ICONS_ILL[ICON_ILL_OF[k] || ICON_OF[k] || 'chair']}</g>`;
 const ICON_OF = { 'Télésiège': 'chair', 'Télécabine': 'gondola', 'Téléphérique': 'gondola', 'Télémix': 'gondola', 'Téléski': 'drag', 'Fil neige': 'drag', 'Tapis': 'drag', 'Navette': 'bus', 'Départ': 'flag', 'Arrivée': 'flag', 'Descente à ski': 'ski' };
 const liftIcon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${k}"><title>${k}</title>${icPair(k)}</svg>`;
 const joinNames = n => n.length > 1 ? n.slice(0, -1).join(', ') + ' puis ' + n[n.length - 1] : (n[0] || 'Navette de liaison');
@@ -4639,21 +4711,15 @@ function renderSched() {
     el.innerHTML = `<span class="rs-clk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.5l3 2"/></svg>${hhmm(S.now)}</span><span class="rs-plan">prévu ${hhmm(S.plan)}</span><b class="rs-pill">${lbl}</b>`;
     el.setAttribute('aria-label', `Il est ${hhmm(S.now)}, passage prévu à ${hhmm(S.plan)} : ${lbl}`);
   }
-  const lv = step < 0 ? (S.P.end > LIFT_CLOSE ? 'info' : 'ok') : S.level;
+  const lv = step < 0 && S.P.end > LIFT_CLOSE ? 'info' : 'ok'; /* pendant le guidage : retState (version 677) */
   al.hidden = lv === 'ok'; al.className = 'ret-alert ' + (lv === 'home' ? 'info' : lv);
   if (lv === 'ok') { al.innerHTML = ''; return; }
   const ic = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19Z"/><path d="M12 10v4.5M12 17.2v.3"/></svg>';
-  const txt = step < 0 ? `<b>Journée serrée</b>Fin prévue ${hhmm(S.P.end)}, après la fermeture des liaisons (${hhmm(LIFT_CLOSE)}). Mono vous alertera s’il faut écourter.`
-    : lv === 'home' ? `<b>Vous êtes dans votre vallée</b>À ce rythme, la suite du parcours vous ferait finir vers ${hhmm(S.finish)}, après la fermeture (${hhmm(LIFT_CLOSE)}). Vous pouvez vous arrêter ici et rentrer à ${esc0(S.home)} par les pistes.`
-    : lv === 'info' ? `<b>Vous ne finirez pas avant la fermeture</b>À ce rythme, fin vers ${hhmm(S.finish)}. Prévoyez de quitter le parcours avant <b>${hhmm(S.deadline)}</b> pour rentrer à ${esc0(S.home)}.`
-    : lv === 'warn' ? (S.follow ? `<b>Ne traînez pas</b>La fin du parcours vous ramène à ${esc0(S.home)} : passez la dernière liaison avant <b>${hhmm(LIFT_CLOSE)}</b>, sans longue pause.` : `<b>Pensez au retour</b>Quittez le parcours avant <b>${hhmm(S.deadline)}</b> pour rentrer à ${esc0(S.home)} (≈ ${fmtMin(S.ret)} de trajet) avant la fermeture des liaisons.`)
-    : S.follow ? `<b>Retour impératif</b>Rejoignez sans attendre la dernière liaison vers ${esc0(S.home)} en suivant la fin du parcours : fermeture à ${hhmm(LIFT_CLOSE)}.` : `<b>Retour impératif</b>Quittez le parcours maintenant pour rentrer à ${esc0(S.home)} avant la fermeture des liaisons (${hhmm(LIFT_CLOSE)}).`;
-  al.innerHTML = `${ic}<span class="ra-t">${txt}</span>${step >= 0 && !S.follow && (lv === 'warn' || lv === 'red') ? '<button type="button" class="ra-go">Itinéraire de retour</button>' : ''}`;
-  const b = al.querySelector('.ra-go'); if (b) b.addEventListener('click', () => {
-    openConfirm('Itinéraire de retour', `Retour vers ${S.home} : environ ${fmtMin(S.ret)}. Dans l’application, le guidage bascule sur le trajet le plus court vers votre station, en tenant compte des remontées encore ouvertes. (Maquette : le calcul du trajet n’est pas encore disponible.)`, 'Compris', '', '', null);
-    $('cf-no').hidden = true; const restore = () => { $('cf-no').hidden = false; }; $('cf-ok').addEventListener('click', restore, { once: true }); document.querySelectorAll('#cf-modal [data-kclose]').forEach(e => e.addEventListener('click', restore, { once: true }));
-  });
-  if (lv === 'red' && navigator.vibrate) { try { navigator.vibrate([200, 100, 200]); } catch (e) {} }
+  al.innerHTML = `${ic}<span class="ra-t"><b>Journée serrée</b>Fin prévue à ${hhmm(S.P.end)}. Mono vous alertera s’il faut écourter.</span>`;
+}
+function retWay(S) {
+  openConfirm('Itinéraire de retour', `Retour vers ${S.home} : environ ${fmtMin(S.ret)}. Dans l’application, le guidage bascule sur le trajet le plus court vers votre station, en tenant compte des remontées encore ouvertes. (Maquette : le calcul du trajet n’est pas encore disponible.)`, 'Compris', '', '', null);
+  $('cf-no').hidden = true; const restore = () => { $('cf-no').hidden = false; }; $('cf-ok').addEventListener('click', restore, { once: true }); document.querySelectorAll('#cf-modal [data-kclose]').forEach(e => e.addEventListener('click', restore, { once: true }));
 }
 function goStep(i, keep, c) {
   { const p = step; step = Math.max(-1, Math.min(ROUTE.length - 1, i)); GX.i = c != null ? c : p === step ? GX.i : 0; } saveSoon(); setRunLabels(); if (typeof gpsCheck === 'function') gpsCheck();
@@ -4697,7 +4763,7 @@ function goStep(i, keep, c) {
    Chaque étape est découpée en consignes : une par remontée, puis une par piste. Dans la vraie app, le GPS fait avancer les consignes. */
 var GX = { i: 0, full: false, voice: false };
 const GX_ARW = { d: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7a4 4 0 0 1 4-4h10M14 4l5 5-5 5"/></svg>', g: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 20v-7a4 4 0 0 0-4-4H5M10 4 5 9l5 5"/></svg>', s: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>' };
-const GX_IC = { 'Télésiège': '<path d="M3 6.5 21 3.5M12 5v5M6.5 10v6.5h11V10M5 19.5h14M9 16.5V13h6v3.5"/>', 'Télécabine': '<path d="M3 5.5 21 2.5M12 4v4M7 8h10a2 2 0 0 1 2 2v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-7a2 2 0 0 1 2-2zM5 14.5h14M12 8v6.5"/>', 'Téléphérique': '<path d="M3 3.5h18M9 3.5 12 8l3-4.5M5 8h14a1.5 1.5 0 0 1 1.5 1.5v8A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5v-8A1.5 1.5 0 0 1 5 8zM3.5 14.5h17M9.3 8v6.5M14.7 8v6.5"/>', 'Téléski': '<path d="M3 5.5 21 2.5M12 4v13.5M6.5 17.5h11"/>', 'Navette': '<path d="M5 5.5h14a1 1 0 0 1 1 1V17H4V6.500a1 1 0 0 1 1-1zM4 12h16M7.500 17v2M16.500 17v2"/>' };
+const GX_IC = LIFT_IC;
 const GX_COL = { v: 'verte', b: 'bleue', r: 'rouge', n: 'noire', h: 'hors-piste' };
 const gxOn = () => mode === 'route' && step >= 0 && !!ROUTE.length, gxRun = () => typeof ITREC !== 'undefined' && !!ITREC.t0;
 function gxCues(k) {
@@ -4708,6 +4774,25 @@ function gxCues(k) {
   st.runs.forEach((r, j) => { const a = j ? st.runs[j - 1] : isStart(st) || isNav(st) ? null : { p: st.lift.p, t: 'l', n: st.lift.n };
     C.push({ r, ri: j, p: r.p, side: !a ? 's' : a.n === r.n ? 's' : /à gauche/.test(runLink(a, r)) ? 'g' : 'd', peps: peps(pp => !pp.lift && pp.run === r.n) }); });
   return (st._gx = C);
+}
+/* retour dans sa vallée (version 677) : remontée qui y ramène, et message à afficher */
+const RET_OK = 30; /* marge conseillée par le domaine avant la fermeture, en minutes */
+const r5 = m => hhmm(Math.round(m / 5) * 5).replace(/ /g, '\u00a0');
+function valleyAt(k) { const d = DOMAINS.find(x => x.id === DOM.id), P = PASSES[DOM.id]; if (!P) return null; return k < ROUTE.length ? stepSector(d, ROUTE[k]) : P.sectorOf[CUR_ITIN.end] || P.sectorOf[itinStart(CUR_ITIN)]; }
+function retLift(k, last) {
+  const P = PASSES[DOM.id], h = P && P.sectorOf[itinStart(CUR_ITIN)]; if (!h) return null; let r = null; const at = itinPlan(CUR_ITIN).at;
+  for (let j = Math.max(0, k); j < ROUTE.length; j++) if (valleyAt(j) !== h && valleyAt(j + 1) === h) { const c = gxCues(j).filter(x => x.q).pop(); r = { t: c ? c.q.k : '', n: c ? c.q.n : ROUTE[j].lift.n, at: at[j], k: j }; if (!last) break; }
+  return r;
+}
+function retState(k, i) {
+  const P = PASSES[DOM.id], h = P && P.sectorOf[itinStart(CUR_ITIN)]; if (!h) return null;
+  const C = gxCues(k), S = schedAt(k), run = gxRun(), away = valleyAt(k) !== h, quit = !away && valleyAt(k + 1) !== h && C[i] && C[i].q && !(C[i + 1] && C[i + 1].q);
+  if (!away && !quit) return run && S.level === 'home' && valleyAt(k + 1) === h ? { c: '', b: 'Vous êtes dans votre vallée', t: `Fin vers ${r5(S.finish)} à ce rythme. Vous pouvez vous arrêter ici et rentrer par les pistes.` } : null;
+  const r = retLift(k); if (!r) return null; const at = r.at + (run && Math.abs(S.delay) >= 10 ? S.delay : 0), m = LIFT_CLOSE - at, n = esc1(r.n), v = r5(m < 0 ? Math.ceil(at / 5) * 5 : at);
+  if (quit) return !run || m >= RET_OK ? { c: '', b: 'Vous quittez votre vallée', t: `Retour par ${n}, vers ${v}` } : m >= 0 ? { c: 'al', b: 'Vous quittez votre vallée', t: `Le retour par ${n}, vers ${v}, sera juste.` } : { c: 'al', b: 'Restez dans votre vallée', t: `À ce rythme, retour par ${n} vers ${v}, après sa fermeture.` };
+  /* rien tant que le retour est loin (plus de 2 h 30) : la pastille du haut indique déjà le retard */
+  if (!run || m >= RET_OK || at - S.now > 150) return null; const go = !S.follow && r.k > k;
+  return m >= 0 ? { c: 'al', b: 'Votre retour devient juste', t: `À ce rythme, ${n} vers ${v}.${go ? '' : ' Continuez sans pause.'}`, go } : { c: 'al', b: S.margin < 15 || !go ? 'Rentrez maintenant' : 'Raccourcissez votre parcours', t: `À ce rythme, ${n} vers ${v}, après sa fermeture.`, go, red: S.margin < 15 };
 }
 const gxCur = () => { const C = gxCues(step); GX.i = Math.max(0, Math.min(C.length - 1, GX.i)); return C[GX.i] || { peps: [] }; };
 const gxEnd = () => step === ROUTE.length - 1 && GX.i >= gxCues(step).length - 1;
@@ -4726,13 +4811,15 @@ function gxMe(pr, host) {
   if (!e) { e = document.createElement('div'); e.className = 'gx-me'; e.setAttribute('aria-hidden', 'true'); h.appendChild(e); }
   const c = gxCur(), a = gxCues(step)[GX.i - 1], q = c.q ? pathAt(c.p, 0) : a ? pathAt(a.p, a.r ? 1 - gxAhead() / a.r.l : 1) : pathAt(c.p, 0), [x, y] = pr(q[0], q[1]); e.style.transform = `translate(${x}px,${y}px)`;
 }
-const GX_LV = { 'Télésiège': ['Prenez le télésiège', 'du télésiège'], 'Télécabine': ['Prenez la télécabine', 'de la télécabine'], 'Téléphérique': ['Prenez le téléphérique', 'du téléphérique'], 'Téléski': ['Prenez le téléski', 'du téléski'], 'Navette': ['Prenez la navette', 'de la navette'] };
+const GX_LV = { 'Télésiège': ['Prenez le télésiège', 'du télésiège'], 'Télécabine': ['Prenez la télécabine', 'de la télécabine'], 'Téléphérique': ['Prenez le téléphérique', 'du téléphérique'], 'Téléski': ['Prenez le téléski', 'du téléski'], 'Navette': ['Prenez la navette', 'de la navette'], 'Télémix': ['Prenez le télémix', 'du télémix'], 'Tapis': ['Prenez le tapis', 'du tapis'], 'Fil neige': ['Prenez le fil neige', 'du fil neige'] };
 function gxTxt(c, k, i) {
   if (c.q) { const dn = / \(descente\)$/.test(c.q.n), n = c.q.n.replace(/ \(descente\)$/, '').replace(/^Télécabine d['’]/, ''), v = GX_LV[c.q.k] || GX_LV['Télésiège']; return { a: dn ? v[0].replace(/^Prenez/, 'Descendez avec') : v[0], n, s: `${c.q.k === 'Navette' ? 'jusqu’à l’arrêt suivant' : dn ? 'jusqu’en bas' : 'jusqu’en haut'} · ${fmtMin(liftMin(c.q))}`, sh: n }; }
   const a = gxCues(k)[i - 1]; return { a: c.side === 'g' ? 'Prenez à gauche' : c.side === 'd' ? 'Prenez à droite' : a && a.r ? 'Continuez sur' : 'Partez sur', n: c.r.n, s: `piste ${GX_COL[c.r.t] || ''} · ${fmtLen(c.r.l)}`, sh: c.r.n };
 }
 const gxSign = (c, sm) => `<span class="gx-sg${sm ? ' sm' : ''}${c.q ? ' lf' : ''}" style="background:${c.q ? TH('#0C2036') : RL_COL(c.r.t)}">${c.q ? `<svg viewBox="0 0 24 24" aria-hidden="true">${GX_IC[c.q.k] || GX_IC['Télésiège']}</svg>` : GX_ARW[c.side]}</span>`;
+const POS_KEY = 'mono-pos-v1'; /* position gardée si l'app est rechargée pendant le guidage */
 function gxRender() {
+  if (gxRun() && step >= 0) try { sessionStorage.setItem(POS_KEY, JSON.stringify([CUR_ITIN.id, step, GX.i])); } catch (e) {}
   const on = gxOn(), run = gxRun(), box = $('gx'), card = $('card'); if (!box) return;
   if (!on) GX.full = false; card.classList.toggle('gd', on); card.classList.toggle('gf', on && GX.full); $('phone').classList.toggle('gdm', on);
   box.hidden = !on; $('gx-snd').hidden = !on; $('gx-eta').hidden = !on || !CUR_ITIN.id; if (!on) return;
@@ -4752,11 +4839,14 @@ function gxRender() {
     { const o = box.querySelector('.gx-r.on'), l = box.querySelector('.gx-l'); if (o && l.scrollHeight > l.clientHeight) l.scrollTop = o.offsetTop - l.offsetTop - 60; }
   } else {
     const nc = C[i + 1] || (ROUTE[step + 1] && gxCues(step + 1)[0]), nk = C[i + 1] ? step : step + 1, nt = nc && gxTxt(nc, nk, C[i + 1] ? i + 1 : 0), when = !run ? 'Aperçu' : c.q || !prev ? 'Maintenant' : prev.q ? (/descente/.test(prev.q.n) ? 'En bas ' : 'En haut ') + (GX_LV[prev.q.k] || GX_LV['Télésiège'])[1] : `Dans ${gxAhead()} m`;
+    const RS = retState(step, i);
     box.innerHTML = `<p class="gx-k"><b>${when}</b><span>Étape ${step + 1} / ${ROUTE.length}</span></p>
       <div class="gx-m">${gxSign(c)}<div><span>${T.a}</span><h1 class="${T.n.length > 24 ? 'xs' : T.n.length > 12 ? 'sm' : ''}">${esc1(T.n)}</h1><p>${T.s}</p></div></div>
       ${c.peps.map(n => { const pp = PP.find(x => x.n === n && x.step === step), m = PEP_META[pp.t]; return `<button type="button" class="gx-pp" data-pp="${esc1(n)}"><span class="pi" style="background:${m.col}">${pepIcon(pp.t)}</span><span><b>${esc1(n)}</b><small>${m.label} · ${c.q ? 'à l’arrivée' : 'sur cette piste'}</small></span><i aria-hidden="true">›</i></button>`; }).join('')}
+      ${RS ? `<div class="gx-li ${RS.c}"${RS.c ? ' role="alert"' : ''}><i aria-hidden="true"><svg viewBox="0 0 24 24">${RS.c ? '<path d="M12 4 2.8 20h18.4ZM12 10v4.5M12 17.3v.1"/>' : '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'}</svg></i><span><b>${RS.b}</b>${RS.t}${RS.go ? '<button type="button" class="gx-rt">Rentrer par le plus court</button>' : ''}</span></div>` : ''}
       <div class="gx-n"><small>${nc ? 'Ensuite' : 'Arrivée'}</small>${nc ? `${gxSign(nc, 1)}<b>${esc1(nt.sh)}</b><em>${nc.r ? fmtLen(nc.r.l) : fmtMin(liftMin(nc.q))}</em>` : `<b>${esc1(String(CUR_ITIN.end))}</b>`}</div>
       <div class="gx-b"><button type="button" class="gx-pv" aria-label="Consigne précédente"${run && !step && !i ? ' disabled' : ''}>${chev(-1)}</button><button type="button" class="gx-nx"${end && !run ? ' disabled' : ''}>${end && run ? 'Je suis arrivé' : 'Suivant ' + chev(1)}</button></div>`;
+    { const g = box.querySelector('.gx-rt'); if (g) g.addEventListener('click', () => retWay(schedAt(step))); } if (RS && RS.red && GX.vib !== step && navigator.vibrate) { GX.vib = step; try { navigator.vibrate([200, 100, 200]); } catch (e) {} }
     box.querySelector('.gx-pv').addEventListener('click', gxPrev); box.querySelector('.gx-nx').addEventListener('click', gxNext);
   }
   box.querySelectorAll('[data-pp]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openPep(PP.find(x => x.n === b.dataset.pp && x.step === step)); }));
@@ -4771,7 +4861,7 @@ function setFull(f, then) { if (f === GX.full) return then && then(); animCard((
 /* guidage vocal : lit la consigne affichée avec la voix du téléphone */
 function gxSay() {
   if (!GX.voice || !gxOn() || !('speechSynthesis' in window)) return;
-  try { const c = gxCur(), T = gxTxt(c, step, GX.i), d = gxRun() ? gxAhead() : 0, u = new SpeechSynthesisUtterance(`${c.r && d ? `Dans ${d} mètres, ` : ''}${T.a} ${c.r && c.side !== 's' ? 'sur ' : ''}${T.n}.`); u.lang = 'fr-FR'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  try { const c = gxCur(), T = gxTxt(c, step, GX.i), d = gxRun() ? gxAhead() : 0, u = new SpeechSynthesisUtterance(`${c.r && d ? `Dans ${d} mètres, ` : ''}${T.a} ${c.r && c.side !== 's' ? 'sur ' : ''}${T.n}.${(r => r ? ` ${r.b}. ${r.t.replace(/&#39;/g, '’').replace(/\.$/, '')}.` : '')(retState(step, GX.i))}`); u.lang = 'fr-FR'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
 $('gx-snd').addEventListener('click', () => { GX.voice = !GX.voice; $('gx-snd').setAttribute('aria-pressed', String(GX.voice)); accTip(GX.voice ? 'Guidage vocal activé' : 'Guidage vocal coupé'); if (GX.voice) gxSay(); else try { speechSynthesis.cancel(); } catch (e) {} });
 let collapsed = false;
@@ -6247,7 +6337,7 @@ function renderJournal(d, P) {
       else if (p) { cls = p.by === 'mono' ? 'mono' : 'me'; bg = photo(d, p.it); open = `data-it="${p.it.id}"`; name = p.it.name; line = itinKeyBlock(d, p.it);
         icons = IB(`data-day="${x.iso}" aria-haspopup="dialog"`, 'Modifier la journée', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg>') + (isT && running ? '' : IB(`data-unplan="${x.iso}"`, `Retirer l’itinéraire prévu ${isT ? 'aujourd’hui' : isTom ? 'demain' : lbl.toLowerCase()}`, '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'));
         if (x.k >= 0) { const PL = itinPlan(p.it); extra = `<span class="dv-tm">Départ conseillé ${hm(PL.start)} · fin vers ${hm(Math.round(PL.end / 5) * 5)}</span>`; }
-        cta = isT ? `<button type="button" class="dv-cta" data-start="${p.it.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>C’est parti</button>` : ''; }
+        cta = isT ? `<button type="button" class="dv-cta" data-start="${p.it.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>Démarrer</button>` : ''; }
       else { cls = 'todo';
         return `<article class="dcard dv todo" data-iso="${x.iso}" role="listitem" aria-label="${lbl} ${sub}, pas encore d’itinéraire"><span class="dv-tday">${lbl}</span><div class="dv-empty"><span class="dv-plus" aria-hidden="true">+</span><b>Pas encore d’itinéraire</b></div><div class="dv-acts"><button type="button" class="dc-b alt" data-pick="${x.iso}">Choisir dans Explorer</button><button type="button" class="dc-b" data-mono="${x.iso}">La Reco de Mono</button></div></article>`; } }
     else { cls = 'none'; return `<article class="dcard dv todo none" data-iso="${x.iso}" role="listitem" aria-label="${lbl} ${sub}, pas de sortie"><span class="dv-tday">${lbl}</span><div class="dv-empty"><b>Pas de sortie</b></div></article>`; }
@@ -6309,7 +6399,7 @@ function renderJournal(d, P) {
     thumb(j.dd, [X, Y, X + bw, Y + bh], j.it.steps, 640, 556, 'dc2-' + j.dd.id + '/' + j.it.id, url => { el.style.backgroundImage = `url(${url})`; }); });
   td.querySelectorAll('[data-mono]').forEach(b => b.addEventListener('click', () => openReco(d, b.dataset.mono)));
   td.querySelectorAll('[data-start]').forEach(b => { const it0 = d.itins.find(i => i.id === b.dataset.start); if (it0 && !hasAccess(d, it0)) b.innerHTML = LOCK_IC + 'Débloquer'; });
-  td.querySelectorAll('[data-start]').forEach(b => b.addEventListener('click', () => { const it = d.itins.find(i => i.id === b.dataset.start); if (!it) return; if (!hasAccess(d, it)) return openPaywall(d, it, () => flashDay(DC_ISO)); if (typeof ITREC !== 'undefined' && ITREC.t0 && !(d.id === DOM.id && it.id === CUR_ITIN.id)) return askBusy(d, it); openView(d.id, it.id); }));
+  td.querySelectorAll('[data-start]').forEach(b => b.addEventListener('click', () => { const it = d.itins.find(i => i.id === b.dataset.start); if (!it) return; if (!hasAccess(d, it)) return openPaywall(d, it, () => flashDay(DC_ISO)); startItin(d, it); }));
   td.querySelectorAll('[data-unplan]').forEach(b => b.addEventListener('click', () => { const iso = b.dataset.unplan, prev = dayEntry(d, iso); setDay(d, iso, null); SEJ.none = SEJ.none || {}; SEJ.none[iso] = true; saveSej(); buildSejour(); flashDay(iso);
      }));
   td.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => startPlan(b.dataset.pick)));
@@ -6598,7 +6688,7 @@ function buildSejour() {
     cart.querySelector('button').addEventListener('click', () => openShop(sel)); }
 }
 /* version sombre : les menus montent du bas et se ferment en glissant vers le bas */
-(() => { let st = null; const SEL = '.sheet-panel, .bmodal:not(.free-modal):not(#bmodal) > .bm-card';
+(() => { let st = null; const SEL = '.sheet-panel, .bmodal:not(.free-modal):not(#bmodal):not(.ctr) > .bm-card';
   document.addEventListener('pointerdown', e => { const pn = e.target.closest(SEL); if (!pn || pn.closest('#xf-sheet')) return;
     const r = pn.getBoundingClientRect(), top = !!pn.closest('.bmodal.kb-top'); if ((top ? r.bottom - e.clientY : e.clientY - r.top) > 70 || e.target.closest('button, input, a, select')) return; st = { pn, y: e.clientY, id: e.pointerId, dy: 0, s: top ? -1 : 1 }; pn.style.transition = 'none'; }, true);
   document.addEventListener('pointermove', e => { if (!st || e.pointerId !== st.id) return; st.dy = Math.max(0, (e.clientY - st.y) * st.s); st.pn.style.transform = `translateY(${st.dy * st.s}px)`; }, true);
@@ -7224,7 +7314,7 @@ function showItin(d, it, from) {
       ${SI('<path d="M3.5 7l7.5 7.5 3-3 6.5 6.5"/><path d="M14.5 18h6v-6"/>', fmtM(REL.drop), 'Dénivelé −')}
     </div>
     <section class="it2-sec"><h2 class="sec-t">L’essentiel</h2><div class="it2-rows">
-      ${ER('<circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.5l3 2"/>', 'Horaires', `Départ ${hhmm(PLN.start)} · fin vers ${hhmm(PLN.end)}`)}
+      ${ER('<circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.5l3 2"/>', 'Horaires', `Départ ${hhmm(PLN.start)} · fin vers ${hhmm(PLN.end)}${(r => r && LIFT_CLOSE - r.at < 45 ? `<small class="it2-tight">Journée serrée : liaison retour vers ${r5(r.at)}</small>` : '')(itinReturn(d, it))}`)}
       ${ER('<path d="M12 21s-6.5-6.2-6.5-11.2A6.5 6.5 0 0 1 18.5 9.8C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/>', 'Départ / arrivée', esc(itinStart(it)))}
       ${ER('<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M8 6v12"/>', 'Forfait', esc(pass.n))}
       ${ER('<path d="M2.5 19.5 9 8l4 6.5 2.5-3.5 6 8.5Z"/>', 'Altitude', `${fmtM(REL.lo)} – ${fmtM(REL.hi)}`)}
@@ -7243,9 +7333,9 @@ function showItin(d, it, from) {
   el.innerHTML = head + `
     <div class="it2-tail">` + `
     <h2 class="sec-t it2-st">La carte du parcours</h2><div class="itin-map" role="button" tabindex="0"><canvas aria-hidden="true"></canvas><span class="map-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></svg></span></div>
-    
+    ${dayHTML(d, it, !hasAccess(d, it))}
     ${descHTML ? `<section class="it2-desc"><h2 class="sec-t">L’itinéraire en détail</h2>${descHTML}</section>` : ''}
-    </div><div class="cta-wrap"><div class="cta-row">${!PLAN_FOR ? `<button type="button" class="cta-pl" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Planifier</button>` : ''}<button type="button" class="cta">C’est parti</button></div></div>`;
+    </div><div class="cta-wrap"><div class="cta-row">${!PLAN_FOR ? `<button type="button" class="cta-pl" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Planifier</button>` : ''}<button type="button" class="cta">Démarrer</button></div></div>`;
   const acts = $('tb-acts'); acts.innerHTML = ''; acts.append(shareBtn(d, it), heartBtn(d, it));
   $('tb-back').onclick = from ? from.back : showDomains; $('tb-back').setAttribute('aria-label', 'Retour ' + (from ? from.label : 'à l’accueil')); $('xp-topbar').hidden = false;
   if (PLAN_FOR && PLAN_FOR.reco) { const c = el.querySelector('.cta'), k = dayDiff(isoDay(Date.now()), PLAN_FOR.iso); c.textContent = `Valider pour ${k === 0 ? 'aujourd’hui' : k === 1 ? 'demain' : 'le ' + PLAN_FOR.lbl.replace(/\.$/, '')}`; c.classList.add('cta-plan');
@@ -7274,9 +7364,10 @@ function showItin(d, it, from) {
   el.querySelector('.cta').addEventListener('click', () => {
     if (PLAN_FOR) return doPlan(d, it);
     if (!hasAccess(d, it)) return openPaywall(d, it, () => showItin(d, it, from));
-    if (typeof ITREC !== 'undefined' && ITREC.t0 && !(d.id === DOM.id && it.id === CUR_ITIN.id)) return askBusy(d, it);
-    openView(d.id, it.id);
+    startItin(d, it);
   });
+  el.querySelectorAll('.it2-day [data-k]').forEach(b => { if (b.tagName === 'BUTTON') b.addEventListener('click', () => hasAccess(d, it) ? openSteps(d, it, b, +b.dataset.k) : openPaywall(d, it, () => showItin(d, it, from))); });
+  { const DP = itinPeps(d, it); el.querySelectorAll('.it2-day .st-pp').forEach(b => b.addEventListener('click', () => openPep(DP.find(x => x.n === b.dataset.pp)))); }
   $('xp-home').hidden = true; $('xp-domains').hidden = true; $('xp-detail').hidden = true; el.hidden = false; $('page-xp').querySelector('.xp').scrollTop = 0;
   $('tb-back').focus({ preventScroll: true });
   { const h = el.querySelector('.it2-hero h1'), fit = () => { if (!h || !h.isConnected) return; let f = 30; h.style.fontSize = ''; while (h.scrollWidth > h.clientWidth + 1 && f > 18) { f -= 1; h.style.fontSize = f + 'px'; } }; fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); }
@@ -8604,7 +8695,7 @@ function buildAccount() {
     if (b.dataset.id === 'plan') { buildPlan(); el.scrollTop = 0; return $('pl-kb').focus({ preventScroll: true }); }
     if (b.dataset.id === 'country') return openCountries();
     if (b.dataset.id === 'level') return openLevels();
-    if (b.dataset.id === 'logout') return openConfirm('', '', 'Se déconnecter', 'danger', 'Annuler', logout);
+    if (b.dataset.id === 'logout') return openConfirm('Se déconnecter ?', '', 'Se déconnecter', 'danger', 'Annuler', logout);
     if (b.dataset.id === 'theme') return openChoice('Couleur principale', '', [{ id: 'forest', name: 'Vert forêt', desc: 'Couleur par défaut de la maquette (#1A3D31)' }, { id: 'navy', name: 'Bleu nuit', desc: 'Variante à comparer (#0C2036)' }], 't', o => { applyTheme(o.id); refreshAccount(); accToast(`Couleur principale : ${o.name}.`); }, { t: THEME });
     if (b.dataset.id === 'sim-guest') return openChoice('Compte simulé', '', [{ id: 'guest', name: 'Mode invité', desc: 'Mono utilisé sans compte' }, { id: 'acc', name: 'Compte créé', desc: 'Apple, Google ou e-mail' }], 'g', o => { setGuest(o.id === 'guest'); refreshAccount(); }, { g: isGuest() ? 'guest' : 'acc' });
     accToast('Cet écran reste à construire dans la maquette.');
@@ -8710,8 +8801,105 @@ function itButtons() {
   const ok = ROUTE.length && CUR_ITIN.id;
   $('it-go').hidden = !ok || !!ITREC.t0; $('it-free').hidden = $('it-go').hidden; $('it-stop').hidden = !ok || !ITREC.t0; gxRender(); requestAnimationFrame(layoutUI);
 }
-$('it-go').addEventListener('click', () => { $('safe-modal').hidden = false; $('safe-ok').focus({ preventScroll: true }); });
-const closeSafe = () => { if (!$('safe-modal').hidden) { $('safe-modal').hidden = true; $('it-go').focus({ preventScroll: true }); } };
+/* page de départ (version 676) : fenêtre centrée, photo de l'itinéraire et trois messages de sécurité */
+let DEP = null; const GO_KEY = 'mono-go-v1';
+/* dernière liaison vers la vallée de départ, calculée sur l'itinéraire (sans l'ouvrir) */
+const LIFT_DE = { 'Télésiège': 'du télésiège ', 'Télécabine': 'de la télécabine ', 'Téléphérique': 'du téléphérique ', 'Funitel': 'du funitel ', 'Télémix': 'du télémix ', 'Téléski': 'du téléski ', 'Tapis': 'du tapis ', 'Fil neige': 'du fil neige ' }, LIFT_AU = { 'Télésiège': 'au télésiège ', 'Télécabine': 'à la télécabine ', 'Téléphérique': 'au téléphérique ', 'Funitel': 'au funitel ', 'Téléski': 'au téléski ', 'Navette': 'à la navette ', 'Télémix': 'au télémix ', 'Tapis': 'au tapis ', 'Fil neige': 'au fil neige ' };
+const liftWith = (T, k, n, o) => (T[k] || o) + (n.startsWith(k + ' ') ? n.slice(k.length + 1) : n); /* « Télécabine d'Orelle » : pas de répétition */
+function itinValleys(d, it) { const P = PASSES[d.id], h = P && P.sectorOf[itinStart(it)]; if (!h) return null; const v = it.steps.map(st => stepSector(d, st)); v.push(P.sectorOf[it.end] || h); return { h, v }; }
+function itinReturn(d, it) {
+  const V = itinValleys(d, it); if (!V) return null;
+  for (let k = it.steps.length - 1; k >= 0; k--) if (V.v[k] !== V.h && V.v[k + 1] === V.h) { const q = parts(it.steps[k].lift).pop() || it.steps[k].lift; return { n: q.n, t: q.k, k, at: itinPlan(it).at[k] }; }
+  return null;
+}
+function openDepart(d, it) {
+  DEP = { d, it, from: document.activeElement }; const ph = photoOf(d, it), sm = $('phone').clientHeight < 700, W = Math.min(400, $('phone').clientWidth - 32), H = sm ? 200 : 262, im = W * 1.5, F = (PW_FRAME[ph] || [.45])[0], h = $('safe-hero'), r = itinReturn(d, it), s0 = it.steps[0], q0 = !isStart(s0) && (parts(s0.lift)[0] || s0.lift);
+  $('safe-ret').hidden = !r; if (r) $('safe-rt').textContent = `Vérifiez l’horaire de fermeture ${liftWith(LIFT_DE, r.t, r.n, 'de ')}.`;
+  $('safe-go').textContent = 'Rendez-vous ' + (q0 ? liftWith(LIFT_AU, q0.k, q0.n, 'à ') : ('à ' + itinStart(it)).replace(/^à Les /, 'aux ').replace(/^à Le /, 'au '));
+  $('safe-k').textContent = it.name; h.style.height = H + 'px'; h.style.backgroundImage = ph ? `var(--ph-${ph})` : 'var(--wc-photo)'; h.style.backgroundSize = `${W}px auto`; h.style.backgroundPosition = `0 ${Math.round(Math.max(H - im, Math.min(0, (sm ? 20 : 34) - F * im)))}px`;
+  $('safe-modal').hidden = false; $('safe-ok').focus({ preventScroll: true });
+}
+/* démarrer (version 679) : plus d'écran de présentation ; fenêtre de départ, puis guidage */
+function startItin(d, it) {
+  if (ITREC.t0) { if (d.id === DOM.id && it.id === CUR_ITIN.id) return resumeItin(); return askBusy(d, it); }
+  openDepart(d, it);
+}
+function resumeItin() { NAV_READY = true; setTab('naviguer'); setMode('route'); goStep(Math.max(0, step), false, GX.i); }
+function goItin() {
+  const { d, it } = DEP; $('safe-modal').hidden = true; if (ITREC.t0) discardItinRec();
+  if (d.id !== DOM.id || it.id !== CUR_ITIN.id) { try { sessionStorage.setItem(GO_KEY, d.id + '/' + it.id); } catch (e) {} return openView(d.id, it.id); }
+  try { history.replaceState(null, '', location.pathname + location.search + '#' + d.id + '/' + it.id); } catch (e) {}
+  NAV_READY = true; setTab('naviguer'); clearSel(); if (collapsed) { collapsed = false; syncHandle(); } setMode('route'); launchItin();
+}
+/* le fil de la journée (version 680) : chaque remontée appartient à un secteur de station ; une remontée absente de la table prend la station la plus proche */
+const SECTORS = { '3v': {
+  'Méribel-Mottaret': ['Combes', 'Roc de Tougne', 'Plattières', 'Mont Vallon', 'Plan des Mains', 'Bouquetin', 'Pas du Lac 1 et 2', 'Côte Brune'],
+  'Méribel': ['Tougnète 1', 'Tougnète 2', 'Rhodos', 'Rhodos 1 et 2', 'Golf', 'Altiport', 'Loze', 'Legends', 'Cherferie', 'Olympic', 'Saulire Express 1', 'Saulire Express 2', 'Saulire Express 1 et 2'],
+  'Brides-les-Bains': ['Olympe 1', 'Olympe 2 et 3', 'Olympe 1 (descente)', 'Olympe 3 (descente)'],
+  'Courchevel 1850': ['Grangettes', 'Verdons', 'Vizelle', 'Saulire', 'Marmottes', 'Loze B', 'Plantrey', 'Pralong', 'Suisses', 'Chenus', 'Aiguille du Fruit'],
+  'Courchevel Moriond': ['Ariondaz', 'Chanrossa', 'Roc Mugnier', 'Chapelets', 'Pyramides 1', 'Roc Merlet', 'Signal'],
+  'La Tania et Le Praz': ['La Tania', 'Bouc Blanc', 'Dou des Lanches', 'Praz', 'Forêt'],
+  'Les Menuires': ['Reberty', 'Bruyères', 'Bruyères 1', 'Bruyères 1 et 2', 'Roc 1', 'Roc 2', 'Becca', 'Pointe de la Masse', 'Tortollet'],
+  'Val Thorens': ["Plan de l'Eau", 'Plan de l’Eau', 'Deux Lacs', 'Grand Fond', 'Pionniers', '3 Vallées', 'Caron', 'Cime Caron', 'Boismint', 'Cairn', 'Plein Sud', 'Moutière', 'Portette', 'Thorens', 'Moraine', 'Péclet'],
+  'Orelle': ['Orelle-Caron', "Télécabine d'Orelle", "Télécabine d'Orelle (descente)", 'Rosaël', 'Peyron', 'Bouchet'],
+  'Saint-Martin': ['Saint Martin 1', 'Saint Martin Express'] } }, SEC_ALIAS = { 'Méribel Centre': 'Méribel', 'Méribel Village': 'Méribel', 'Saint-Martin-de-Belleville': 'Saint-Martin', 'La Tania': 'La Tania et Le Praz', 'Le Praz': 'La Tania et Le Praz', 'Courchevel Village': 'Courchevel 1850' };
+function sectorOfStep(d, st) {
+  const n = isStart(st) ? st.lift.n : (parts(st.lift)[0] || st.lift).n, T = SECTORS[d.id] || {}, f = Object.keys(T).find(k => T[k].includes(n)); if (f) return f;
+  const a = st.lift.a, v = d.labels.filter(l => l.k === 'v').reduce((m, l) => { const q = Math.hypot(l.x - a[0], l.y - a[1]); return q < m[0] ? [q, l.n] : m; }, [1e9, ''])[1]; return SEC_ALIAS[v] || v;
+}
+/* secteurs traversés, dans l'ordre : passages d'une étape regroupés, huit lignes en général, coupés par le déjeuner */
+const _dayC = {};
+function dayThread(d, it) {
+  const key = d.id + '/' + it.id; if (_dayC[key]) return _dayC[key];
+  const P = itinPlan(it), V = itinValleys(d, it), G = [[], []];
+  it.steps.forEach((st, k) => { const g = G[P.lunch > 0 && k >= P.lunch ? 1 : 0], n = sectorOfStep(d, st), v = V ? V.v[k] : '', l = g[g.length - 1]; if (l && l.name === n) l.n++; else g.push({ name: n, v, k, n: 1 }); });
+  const glue = g => { for (let i = 1; i < g.length; i++) if (g[i].name === g[i - 1].name) { g[i - 1].n += g[i].n; g.splice(i--, 1); } };
+  /* aller-retour d'une étape dans la même vallée : absorbé, sauf Orelle et Brides, temps forts du parcours */
+  G.forEach(g => { for (let i = 1; i < g.length - 1; i++) if (g[i].n === 1 && g[i - 1].name === g[i + 1].name && g[i].v === g[i - 1].v && !/^(Orelle|Brides)/.test(g[i].name)) { g[i - 1].n++; g.splice(i, 1); glue(g); i = 0; } });
+  /* trop de lignes : on réunit deux secteurs voisins de la même vallée, jamais de deux vallées, avec un nom qui reste juste */
+  const join = (a, b) => { const S = [...new Set([].concat(a.set || [a.name], b.set || [b.name]))]; a.set = S; a.n += b.n; a.name = S.length === 1 ? S[0] : a.v === 'courchevel' ? 'Courchevel' : a.v === 'meribel' ? (S.includes('Brides-les-Bains') ? 'Méribel et Brides' : 'Méribel') : S.length > 2 ? 'Vallée des Belleville' : S.join(' et '); };
+  while (G[0].length + G[1].length > 8) {
+    let b = null; G.forEach(g => g.forEach((x, i) => { const q = g[i + 1]; if (!q || q.v !== x.v) return; const S = new Set([].concat(x.set || [x.name], q.set || [q.name])), c = x.n + q.n + (S.size > 2 && x.v === 'belleville' ? 50 : 0); if (!b || c < b.c) b = { c, g, i }; }));
+    if (!b) break; join(b.g[b.i], b.g[b.i + 1]); b.g.splice(b.i + 1, 1); glue(b.g);
+  }
+  return (_dayC[key] = { P, groups: G[0].concat(G[1]) });
+}
+function dayHTML(d, it, lk) {
+  const T = dayThread(d, it), N = it.steps.length, row = (t, n, k) => `<button type="button" class="dt-r" data-k="${k}"><time>${r5(t)}</time><span class="dt-d" aria-hidden="true"><i></i></span><b>${esc1(n.name)}</b><small>${n.n} étape${n.n > 1 ? 's' : ''}</small></button>`;
+  if (N <= 8 && !lk) return `<section class="it2-sec it2-day"><h2 class="sec-t">Le fil de la journée</h2><div class="st-l0 dt-full">${stepRows(d, it)}</div></section>`; /* itinéraire très court : toutes les étapes, sans résumé */
+  return `<section class="it2-sec it2-day"><h2 class="sec-t">Le fil de la journée</h2><div class="dt">${T.groups.map(g => (T.P.lunch > 0 && g.k === T.P.lunch ? `<p class="dt-r dt-lu"><time>${r5(T.P.at[g.k] - 45)}</time><span class="dt-d" aria-hidden="true"><i><svg viewBox="0 0 24 24">${PEP_META.resto.ic}</svg></i></span><b>Pause déjeuner</b></p>` : '') + row(T.P.at[g.k], g, g.k)).join('')}</div>
+    <button type="button" class="dt-all" data-k="0">${lk ? LOCK_IC : ''}Voir les ${N} étapes</button></section>`;
+}
+/* les étapes de l'itinéraire, en liste (version 679) : heure, remontée, pistes, pépites, déjeuner, changement de vallée */
+let ST_FROM = null;
+function stepRows(d, it) {
+  const P = itinPlan(it), DT = dayThread(d, it).groups, PP = itinPeps(d, it), LT = { v: 'V', b: 'B', r: 'R', n: 'N', h: 'H' }; let cur = '';
+  const pep = pp => `<button type="button" class="st-pp" data-pp="${esc1(pp.n)}"><i style="background:${PEP_META[pp.t].col}" aria-hidden="true">${pepIcon(pp.t)}</i><span>${esc1(pp.n)}<small>${PEP_META[pp.t].label}</small></span></button>`;
+  return it.steps.map((st, k) => {
+    let o = ''; const g = DT.find(x => x.k === k), hd = g && (g.name !== cur || k === P.lunch) ? (cur = g.name, `<h3>${esc1(g.name)}</h3>`) : '';
+    if (P.lunch === k) o += `<p class="st-lu"><b>${r5(P.at[k] - 45)}</b><i aria-hidden="true"><svg viewBox="0 0 24 24">${PEP_META.resto.ic}</svg></i><span>Pause déjeuner</span></p>`;
+    const Q = isStart(st) ? [] : parts(st.lift), run = r => `<span class="st-r"><i style="background:${RL_COL(r.t)}" aria-label="piste ${GX_COL[r.t] || ''}">${LT[r.t] || ''}</i>${esc1(r.n)}</span>`;
+    return o + hd + `<div class="st-s" data-k="${k}"><b class="st-h">${r5(P.at[k])}</b><div>${Q.map(q => `<p class="st-l"><i aria-hidden="true"><svg viewBox="0 0 24 24">${GX_IC[q.k] || GX_IC['Télésiège']}</svg></i>${esc1(q.n)}</p>`).join('')}${st.runs.length ? `<p class="st-rs">${st.runs.map(run).join('')}</p>` : ''}${PP.filter(x => x.step === k).map(pep).join('')}</div></div>`;
+  }).join('');
+}
+function openSteps(d, it, from, k) {
+  ST_FROM = from; let sh = $('steps-sheet');
+  if (!sh) { sh = document.createElement('div'); sh.className = 'sheet'; sh.id = 'steps-sheet'; sh.hidden = true; $('phone').appendChild(sh); }
+  const P = itinPlan(it), PP = itinPeps(d, it), rows = stepRows(d, it);
+  sh.innerHTML = `<div class="sheet-back" data-stx></div><div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="steps-t"><span class="sheet-grip" aria-hidden="true"></span><div class="sheet-h"><h2 id="steps-t">Les ${it.steps.length} étapes</h2><button type="button" class="sum-x" aria-label="Fermer" data-stx>×</button></div><div class="sheet-list st-l0">${rows}<p class="st-end"><b>${r5(P.end)}</b><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2.5 4L17 13H5"/></svg></i><span>Arrivée · ${esc1(it.end || itinStart(it))}</span></p></div></div>`;
+  sh.querySelectorAll('[data-stx]').forEach(e => e.addEventListener('click', closeSteps)); sh.querySelectorAll('.st-pp').forEach(b => b.addEventListener('click', () => openPep(PP.find(x => x.n === b.dataset.pp))));
+  sh.hidden = false; sh.querySelector('.sum-x').focus({ preventScroll: true });
+  { const l = sh.querySelector('.st-l0'), r = k && l.querySelector(`.st-s[data-k="${k}"]`), p = r && r.previousElementSibling, t = p && p.tagName === 'H3' ? p : r; l.scrollTop = t ? t.getBoundingClientRect().top - l.getBoundingClientRect().top - 6 : 0; }
+}
+function closeSteps() { const sh = $('steps-sheet'); if (!sh || sh.hidden) return; sh.hidden = true; if (ST_FROM && ST_FROM.isConnected) ST_FROM.focus({ preventScroll: true }); }
+let RL_FROM = null;
+function openRules(from) { RL_FROM = from; $('rules-sheet').hidden = false; $('rules-sheet').querySelector('.rl-l').scrollTop = 0; $('rules-sheet').querySelector('.sum-x').focus({ preventScroll: true }); }
+function closeRules() { if ($('rules-sheet').hidden) return; $('rules-sheet').hidden = true; if (RL_FROM) RL_FROM.focus({ preventScroll: true }); }
+$('safe-rules').addEventListener('click', e => openRules(e.currentTarget)); $('sum-rules').addEventListener('click', e => openRules(e.currentTarget));
+document.querySelectorAll('#rules-sheet [data-rlclose]').forEach(e => e.addEventListener('click', closeRules));
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('rules-sheet').hidden) { e.stopImmediatePropagation(); closeRules(); } else if (e.key === 'Escape') { closeSafe(); closeItModal(); if (!($('pep-sheet') && !$('pep-sheet').hidden)) closeSteps(); } }, true);
+$('it-go').addEventListener('click', () => openDepart(DOMAINS.find(x => x.id === DOM.id), CUR_ITIN));
+const closeSafe = () => { if (!$('safe-modal').hidden) { $('safe-modal').hidden = true; if (DEP && DEP.from && DEP.from.isConnected) DEP.from.focus({ preventScroll: true }); } };
 /* explication de lecture d’une étape (résumé « ? » et premier démarrage) */
 const HOWTO_KEY = 'mono-howto-v1';
 function fillHowto() {
@@ -8732,7 +8920,7 @@ fillHowto();
 function seenHowto() { try { return localStorage.getItem(HOWTO_KEY) === '1'; } catch (e) { return false; } }
 function launchItin() { startItinRec(); GX.full = false; goStep(0, false, 0); { const b = $('gx').querySelector('.gx-nx'); if (b) b.focus({ preventScroll: true }); } }
 $('howto-ok').addEventListener('click', () => { try { localStorage.setItem(HOWTO_KEY, '1'); } catch (e) {} $('howto-modal').hidden = true; launchItin(); });
-$('safe-ok').addEventListener('click', () => { $('safe-modal').hidden = true; launchItin(); }); /* version 671 : plus de fenêtre « Comment lire une étape » au départ, elle reste dans l’aide */
+$('safe-ok').addEventListener('click', goItin); /* version 671 : plus de fenêtre « Comment lire une étape » au départ, elle reste dans l’aide */
 document.querySelectorAll('#safe-modal [data-sfclose]').forEach(e => e.addEventListener('click', closeSafe));
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSafe(); });
 /* simulation du GPS : arrivée détectée quand on atteint la dernière étape */
@@ -8835,7 +9023,7 @@ function askBusy(d, it) {
 }
 let BUSY_NEXT = null;
 function discardItinRec() { clearTimeout(ITREC.arr); clearInterval(ITREC.timer); ITREC.timer = null; ITREC.t0 = 0; try { sessionStorage.removeItem(IT_KEY); } catch (e) {} $('it-time').textContent = ''; $('it-gps').hidden = true; itButtons(); }
-$('busy-ok').addEventListener('click', () => { $('busy-modal').hidden = true; const n = BUSY_NEXT; discardItinRec(); if (n) openView(n[0], n[1]); });
+$('busy-ok').addEventListener('click', () => { $('busy-modal').hidden = true; const n = BUSY_NEXT; if (!n) return; const d = DOMAINS.find(x => x.id === n[0]); openDepart(d, d.itins.find(x => x.id === n[1])); });
 $('busy-back').addEventListener('click', () => { $('busy-modal').hidden = true; setTab('naviguer'); });
 document.querySelectorAll('#busy-modal [data-bsclose]').forEach(e => e.addEventListener('click', () => { $('busy-modal').hidden = true; }));
 addEventListener('keydown', e => { if (e.key === 'Escape') $('busy-modal').hidden = true; });
@@ -8858,13 +9046,13 @@ function renderNavHome() {
   if (run) { const k = typeof step !== 'undefined' ? step : 0, n = typeof ROUTE !== 'undefined' ? ROUTE.length : 0;
     main = `<div class="nv3-main" data-nv-main><span class="nv3-ic" aria-hidden="true">${RIC}</span><span class="nv3-tx"><small class="nv3-k">En cours</small><h2>${esc0(CUR_ITIN.name)}</h2><p>Étape ${Math.max(1, k + 1)} sur ${n}</p></span></div><button type="button" class="nv3-go" data-nv-go><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>Reprendre le guidage</button>`; }
   else if (it) { const PL = itinPlan(it);
-    main = `<div class="nv3-main" data-nv-main role="button" tabindex="0" aria-label="Voir la fiche ${esc0(it.name)}"><span class="nv3-ic" aria-hidden="true">${RIC}</span><span class="nv3-tx"><small class="nv3-k">Aujourd’hui</small><h2>${esc0(it.name)}</h2><p><span style="white-space:nowrap">Départ conseillé ${hm(PL.start)}</span> · <span style="white-space:nowrap">fin vers ${hm(Math.round(PL.end / 5) * 5)}</span></p></span><em aria-hidden="true">›</em></div><button type="button" class="nv3-go" data-nv-go>${lk ? `Débloquer dès ${itinPrice(it).l.replace(/ /g, '\u00a0')}` : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>C’est parti'}</button>`; }
+    main = `<div class="nv3-main" data-nv-main role="button" tabindex="0" aria-label="Voir la fiche ${esc0(it.name)}"><span class="nv3-ic" aria-hidden="true">${RIC}</span><span class="nv3-tx"><small class="nv3-k">Aujourd’hui</small><h2>${esc0(it.name)}</h2><p><span style="white-space:nowrap">Départ conseillé ${hm(PL.start)}</span> · <span style="white-space:nowrap">fin vers ${hm(Math.round(PL.end / 5) * 5)}</span></p></span><em aria-hidden="true">›</em></div><button type="button" class="nv3-go" data-nv-go>${lk ? `Débloquer dès ${itinPrice(it).l.replace(/ /g, '\u00a0')}` : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>Démarrer'}</button>`; }
   else main = `<div class="nv3-main" data-nv-main role="button" tabindex="0"><span class="nv3-ic" aria-hidden="true">${RIC}</span><span class="nv3-tx"><h2>Suivre un itinéraire</h2><p>Laissez-vous guider étape par étape et découvrez les secrets du domaine.</p></span><em aria-hidden="true">›</em></div>`;
   box.innerHTML = `<section class="nv2 nv3"><div class="nv2-hero"><span class="a2-k">Naviguer</span><h1>Prêt à skier ?</h1><i class="nv2-bar" aria-hidden="true"></i></div>
     <div class="nv3-sheet"><div class="nv3-card">${main}</div>
     <button type="button" class="nv3-free" data-nv-free><span class="nv3-ic" aria-hidden="true">${MIC}</span><span class="nv3-tx"><h2>Sortie libre</h2><p>Skiez où vous voulez, vos statistiques sont enregistrées.</p></span><em aria-hidden="true">›</em></button></div></section>`;
   const start = () => { if (run) { NAV_READY = true; setTab('naviguer'); setMode('route'); goStep(step); return; } if (!it) return setTab('explorer'); if (lk) return openPaywall(d, it, renderNavHome);
-    if (typeof ITREC !== 'undefined' && ITREC.t0 && !(d.id === DOM.id && it.id === CUR_ITIN.id)) return askBusy(d, it); openView(d.id, it.id); };
+    startItin(d, it); };
   const mainAct = () => { if (run) return start(); if (!it) return setTab('explorer'); openFromTab('naviguer', d, it, 'à Naviguer', () => setTab('naviguer')); };
   const mm = box.querySelector('[data-nv-main]'); mm.addEventListener('click', mainAct); mm.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mainAct(); } });
   const g = box.querySelector('[data-nv-go]'); if (g) g.addEventListener('click', start);
@@ -9103,8 +9291,9 @@ function snapScreen() {
 })();
 function logout() { try { localStorage.removeItem(SESSION_KEY); } catch (e) {} setGuest(false); showWelcome(); }
 if (!loggedIn()) showWelcome();
-if (CUR_ITIN.id && START_VIEW === CUR_ITIN.id) { let r = null; try { r = JSON.parse(sessionStorage.getItem(IT_KEY) || 'null'); } catch (e) {} if (r && r.k === DOM.id + '/' + CUR_ITIN.id) startItinRec(r.t0); }
+if (CUR_ITIN.id && START_VIEW === CUR_ITIN.id) { let r = null; try { r = JSON.parse(sessionStorage.getItem(IT_KEY) || 'null'); } catch (e) {} if (r && r.k === DOM.id + '/' + CUR_ITIN.id) { startItinRec(r.t0); let q = null; try { q = JSON.parse(sessionStorage.getItem(POS_KEY) || 'null'); } catch (e) {} setMode('route'); q && q[0] === CUR_ITIN.id ? goStep(Math.min(q[1], ROUTE.length - 1), false, q[2]) : goStep(0, false, 0); } }
 itButtons();
+if (CUR_ITIN.id && START_VIEW === CUR_ITIN.id && !ITREC.t0) { let g = ''; try { g = sessionStorage.getItem(GO_KEY); sessionStorage.removeItem(GO_KEY); } catch (e) {} if (g === DOM.id + '/' + CUR_ITIN.id) { launchItin(); document.activeElement && document.activeElement.blur(); /* pas de contour de focus au démarrage */ } else { try { history.replaceState(null, '', location.pathname + location.search + '#' + DOM.id); } catch (e) {} NAV_READY = false; setTab('favoris'); } }
 if (START_VIEW === 'libre') { let why = ''; try { why = sessionStorage.getItem('mono-libre-why') || ''; } catch (e) {} enterFree(why); }
 /* ouverture sur Naviguer (écran de choix), sauf quand on arrive depuis un choix d'itinéraire ou de domaine */
 if (!START_VIEW) setTab('favoris');
@@ -9151,7 +9340,7 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     if (window.visualViewport) visualViewport.addEventListener('resize', tick);
     /* ligne de diagnostic en bas de Mon compte */
     setInterval(function(){ var e = document.querySelector('.acc-ver'); if (!e || !e.offsetParent) return; var d = e.querySelector('i') || e.appendChild(document.createElement('i')), v = window.visualViewport, ph = document.getElementById('phone').getBoundingClientRect();
-      var x = 'Web app v12 · barre ' + (document.querySelector('.wa-tint') ? hex(document.querySelector('.wa-tint').style.backgroundColor) : 'non') + ' · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
+      var x = 'Web app v13 · barre ' + (document.querySelector('.wa-tint') ? hex(document.querySelector('.wa-tint').style.backgroundColor) : 'non') + ' · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
       d.style.cssText = 'display:block;font-style:normal;font-size:11px;margin-top:6px'; if (d.textContent !== x) d.textContent = x; }, 700);
   }
   /* couleur moyenne du haut d'une photo (ciel), calculée une fois par photo */
