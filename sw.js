@@ -1,5 +1,5 @@
 /* Mono web app : fonctionne hors connexion après la première ouverture */
-const CACHE = 'mono-8dab86c8c3';
+const CACHE = 'mono-a543819ed1';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('mono-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
