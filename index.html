@@ -3455,6 +3455,44 @@ button.pl-od { cursor: pointer; }
 .sf-rv p { margin: 0; min-width: 0; } .sf-rv small { display: block; font: 700 11.5px/1.3 var(--font); letter-spacing: .15em; text-transform: uppercase; color: #AB5423; } .sf-rv b { display: block; margin-top: 3px; font: 700 22px/1.12 var(--font); letter-spacing: -.02em; color: #0C2036; text-wrap: balance; } .sf-rv b.sm { font-size: 20px; } .sf-rv b.xs { font-size: 18px; } .sf-rv p > span { display: block; margin-top: 3px; font: 500 14.5px/1.3 var(--font); color: #5F5B53; }
 #safe-modal .sf-l li { padding: 10px 0; } #safe-modal .sf-l i { width: 38px; height: 38px; border-radius: 19px; background: #EBE5D8; } #safe-modal .sf-l svg { width: 21px; height: 21px; stroke: #0C2036; }
 @media (max-height: 699px), (max-width: 374px) { .sf-rv { gap: 12px; padding: 8px 0 13px; } .sf-rv i { width: 60px; height: 54px; } .sf-rv svg { width: 37px; height: 37px; } .sf-rv b { font-size: 19px; } .sf-rv b.sm, .sf-rv b.xs { font-size: 17px; } #safe-modal .sf-l li { padding: 8px 0; } }
+/* guidage : position avec le sens de la marche (version 687) */
+.rl-run.off { font-size: 12.5px; padding: 4px 9px; opacity: .82; } .gx-me svg { display: none; } .gx-me.dir { width: 38px; height: 38px; margin: -19px 0 0 -19px; border-width: 3px; box-shadow: 0 0 0 7px rgba(31,111,235,.2), 0 3px 10px rgba(0,0,0,.35); } .gx-me.dir svg { display: block; width: 32px; height: 32px; fill: #fff; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; }
+/* guidage : consigne en haut, dans la couleur de la piste (version 688) */
+#phone.gdm .nav-top, #phone.gdm #compass, #phone.gdm:not(.gmv) #recenter { display: none !important; } #phone:has(#card.gf) #gx-top { display: none; } :root.xp-dark.gcreme #phone #card.gd.gf { max-height: calc(100% - 40px); }
+.gx-t1 { display: flex; align-items: center; gap: 16px; min-height: 112px; padding: 13px 18px 14px 16px; box-sizing: border-box; } .gx-top { position: absolute; z-index: 6; left: 12px; right: 12px; top: 12px; overflow: hidden; border-radius: 26px; color: #fff; box-shadow: 0 8px 24px rgba(12,32,54,.24); font-family: var(--font); text-align: left; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: transform .18s ease-out; } .gx-top[hidden] { display: none; }
+.gx-t1 > svg { flex: none; width: 62px; height: 62px; fill: none; stroke: #fff; color: #fff; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; } .gx-t1 > svg.lf { stroke-width: 1.6; } .gx-t1 > div { flex: 1; min-width: 0; } .gx-t1 span { display: block; font: 600 18px/1.2 var(--font); text-wrap: balance; }
+:root.xp-dark .gx-top h1 { margin: 1px 0 2px; font: 700 32px/1.1 var(--font) !important; letter-spacing: -.015em; color: #fff; text-align: left; text-wrap: balance; overflow-wrap: anywhere; } :root.xp-dark .gx-top h1.sm { font-size: 26px !important; } :root.xp-dark .gx-top h1.xs { font-size: 21px !important; line-height: 1.14 !important; } .gx-top p { margin: 0; font: 500 15px/1.25 var(--font); color: #fff; }
+.gx-top .gx-pv { position: absolute; right: 12px; bottom: 8px; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; background: #F7F3EA; color: #0C2036; font: 600 14px/1 var(--font); } .gx-top .gx-pv:focus-visible { width: auto; height: 36px; padding: 0 14px; clip-path: none; border-radius: 18px; }
+.gx-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; } #gx > .gx-n:first-child, #gx > .gx-bar:first-child { margin-top: 0; padding-top: 0; border-top: 0; } #gx .gx-bar button { flex: none; width: 54px; height: 54px; padding: 0; border-radius: 27px; border: 1.5px solid #0C2036; background: transparent; color: #0C2036; display: flex; align-items: center; justify-content: center; } .gx-bar > i { flex: none; width: 54px; } .gx-bar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; } #gx .gx-bar .gx-nx { flex: none; }
+#gx .gx-bar p { min-width: 0; text-align: center; } .gx-bar small { display: block; margin-top: 2px; font: 500 14px/1.25 var(--font); color: #6E6A62; }
+#phone .gx-eta { order: 0; display: inline-block; max-width: none; margin: 0; height: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; font: 600 18px/1.25 var(--font); color: #0C2036; } .gx-eta.ok i { display: none; } .gx-eta i { display: inline-block; margin-right: 7px; vertical-align: 1px; } .gx-eta.late { font-size: 15px !important; } #phone .gx-eta.bad { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px 6px 10px; border-radius: 17px; background: #B3261E; color: #fff; font-size: 15px; } .gx-eta.bad b { font-size: 15px; } .gx-eta.bad svg { width: 18px; height: 18px; }
+#gx .gx-pb { display: block; min-height: 44px; margin: 4px auto -14px; padding: 0 18px; border: 0; background: none; font: 600 15.5px/1.2 var(--font); color: #AB5423; } #gx .gx-lg { display: block; width: 100%; height: 58px; margin-top: 14px; border: 0; border-radius: 29px; background: #B65B26; color: #fff; font: 600 18px/1.1 var(--font); } #gx > .gx-lg:first-child { margin-top: 0; }
+#card.gd.compact :is(.gx-pb, .gx-lg, .mm-h, .rj-t, .rj-m, .rj-l) { display: none; } #card.gd.compact .gx-bar { margin-top: 0; } #card.gd.compact.gd:has(.rj-t) .gx-lg { display: block; margin-top: 0; }
+#card #gx .gx-li.bk { margin: 0 0 14px; background: #0C2036; box-shadow: none; } #card #gx .gx-li.bk i { background: rgba(255,255,255,.16); } #card #gx .gx-li.bk span { color: rgba(255,255,255,.9); } #card #gx .gx-li.bk b { color: #fff; } #card #gx .mm-h { margin-top: 0; }
+#gx > .gx-pp:first-child { margin-top: 0 !important; } #gx > div.gx-li:first-child { margin-top: 0 !important; }
+/* piste en cours, sous la flèche */
+.gx-me .gx-cur { position: absolute; left: 50%; top: 42px; display: flex; align-items: center; gap: 7px; padding: 6px 12px 6px 10px; border-radius: 14px; background: #FDFBF6; color: #0C2036; font: 600 14px/1.1 var(--font); white-space: nowrap; box-shadow: 0 2px 8px rgba(12,32,54,.22); } .gx-cur i { width: 10px; height: 10px; border-radius: 5px; }
+/* rejoindre l'itinéraire */
+#phone.rj #g-route, #phone.rj :is(#markers, #markers3d) > :not(.gx-me) { visibility: hidden !important; } #phone.rj .rl-go { background: #0C2036; color: #fff; font-size: 16px; font-weight: 700; padding: 8px 14px 8px 10px; border-radius: 19px; } #phone.rj .rl-go svg { width: 21px; height: 21px; fill: none; stroke: #fff; color: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } #phone.rj .handle { visibility: hidden; }
+#card #gx .rj-t { margin: 0; font: 500 16px/1.45 var(--font); color: #4A4740; text-wrap: pretty; } .rj-m { display: flex; align-items: center; justify-content: center; height: 52px; margin-top: 10px; border-radius: 26px; border: 1.5px solid #0C2036; font: 600 16px/1 var(--font); color: #0C2036; text-decoration: none; } .rj-l { display: flex; justify-content: space-around; gap: 8px; margin: 6px 0 -12px; } #gx .rj-l button { min-height: 44px; padding: 0 4px; border: 0; background: none; font: 600 15px/1.2 var(--font); color: #AB5423; } .rj-m:focus-visible { outline: 2px solid #0C2036; outline-offset: 2px; }
+.gx-n b.ar { white-space: normal; text-wrap: balance; }
+/* un problème ? */
+#pb-sheet { z-index: 52; } :root.xp-dark #pb-sheet .sheet-panel { max-height: 92%; } .pb-b > * { flex: none; } .pb-b { margin: 0; padding: 0 20px 26px !important; overflow-y: auto; text-align: left; } .pb-r { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 80px; padding: 10px 0; border: 0; border-top: 1px solid #E1DBCE; background: none; text-align: left; cursor: pointer; font-family: var(--font); } .pb-r:first-child { border-top: 0; }
+.pb-r i { flex: none; width: 52px; height: 52px; border-radius: 26px; display: flex; align-items: center; justify-content: center; background: #0C2036; } .pb-r.sos i { background: #B3261E; } .pb-r svg { width: 28px; height: 28px; fill: none; stroke: #fff; color: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .pb-r span { min-width: 0; font: 400 14.5px/1.35 var(--font); color: #5F5B53; } .pb-r b { display: block; font: 600 17.5px/1.25 var(--font); color: #0C2036; } .pb-r em { margin-left: auto; font: 400 24px/1 var(--font); font-style: normal; color: #AB5423; } .pb-r:focus-visible { outline: 2px solid #0C2036; outline-offset: -2px; border-radius: 12px; }
+.pb-r.sm { min-height: 62px; padding: 6px 0; } .pb-r.sm i { width: 42px; height: 36px; border-radius: 11px; } .pb-r.sm svg { width: 25px; height: 25px; } .pb-p { margin: 0 0 6px; font: 400 15.5px/1.45 var(--font); color: #4A4740; }
+.pb-o { margin: 0; padding: 0; list-style: none; counter-reset: pb; } .pb-o li { position: relative; padding: 9px 0 9px 42px; font: 400 15px/1.4 var(--font); color: #4A4740; counter-increment: pb; } .pb-o li::before { content: counter(pb); position: absolute; left: 0; top: 10px; width: 28px; height: 28px; border-radius: 14px; background: #0C2036; color: #fff; font: 700 14px/28px var(--font); text-align: center; } .pb-o b { display: block; font: 600 16.5px/1.3 var(--font); color: #0C2036; }
+.pb-w { margin-top: 10px; padding: 14px 16px 8px; border-radius: 18px; background: #EFEADF; } .pb-w h3 { margin: 0 0 4px; font: 700 11.5px/1.3 var(--font); letter-spacing: .15em; text-transform: uppercase; color: #6E6A62; } .pb-w p { display: flex; gap: 12px; margin: 0; padding: 8px 0; border-top: 1px solid #DDD5C4; } .pb-w h3 + p { border-top: 0; } .pb-w p span { flex: none; width: 66px; font: 500 14px/1.4 var(--font); color: #5F5B53; } .pb-w p b { font: 600 15.5px/1.35 var(--font); color: #0C2036; } .pb-w small { display: block; font: 500 14px/1.35 var(--font); color: #5F5B53; }
+.pb-112 { width: 100%; height: 56px; margin-top: 16px; border: 0; border-radius: 28px; background: #B3261E; color: #fff; font: 700 18px/1 var(--font); cursor: pointer; } .pb-bk { display: block; min-height: 44px; margin: 4px auto -10px; padding: 0 20px; border: 0; background: none; font: 600 15px/1 var(--font); color: #AB5423; cursor: pointer; }
+.it-lv { display: block; min-height: 44px; margin: 6px auto -8px; padding: 0 10px; border: 0; background: none; font: 600 14.5px/1.3 var(--font); color: #AB5423; cursor: pointer; }
+@media (max-width: 374px), (max-height: 700px) { .gx-t1 { min-height: 100px; gap: 14px; padding: 10px 14px 11px; } .gx-t1 > svg { width: 54px; height: 54px; } .gx-t1 span { font-size: 17px; } :root.xp-dark .gx-top h1 { font-size: 28px !important; } :root.xp-dark .gx-top h1.sm { font-size: 23px !important; } :root.xp-dark .gx-top h1.xs { font-size: 19px !important; } .gx-bar { margin-top: 10px; } #gx .gx-bar button { width: 50px; height: 50px; } .gx-bar > i { width: 50px; } #gx .gx-pb { margin: 0 auto -14px; } #phone .gx-eta { font-size: 17px; } .gx-eta.late { font-size: 13.5px !important; } #gx .gx-lg { height: 54px; } .rj-m { height: 48px; } #card #gx .rj-t { font-size: 15px; } .pb-r { min-height: 72px; } .pb-r b { font-size: 16px; } .pb-r.sm b { font-size: 17px; } :root.xp-dark #pb-sheet .sheet-panel { max-height: 97%; } .pb-o li { padding: 5px 0 5px 40px; font-size: 14.5px; } .pb-o li::before { top: 6px; } .pb-w { margin-top: 6px; padding: 11px 14px 4px; } .pb-w p { padding: 6px 0; } .pb-112 { height: 52px; margin-top: 12px; } .pb-b { padding-bottom: 18px !important; } }
+/* consigne suivante, attachée au bandeau (version 689) */
+.gx-top .gx-n { margin: 0; padding: 8px 18px 9px; min-height: 46px; box-sizing: border-box; border: 0; background: #FDFBF6; color: #0C2036; } .gx-top .gx-n b.ar { line-height: 1.25; }
+.gx-top .ps { flex: none; background: #F3E3D6; color: #AB5423; display: flex; align-items: center; justify-content: center; } .gx-top .ps svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; } @media (max-width: 374px), (max-height: 700px) { .gx-top .gx-n { min-height: 42px; padding: 6px 14px 7px; } }
+/* alerte de retour (version 690) */
+@media (max-height: 700px) { #gx .gx-li.rd ~ .rj-t { display: none; } #gx .gx-li.rd ~ .gx-lg { margin-top: 0; } }
+.gx-top .gx-n b { white-space: normal; line-height: 1.2; text-wrap: balance; } @media (max-width: 374px) { .gx-top .gx-n { gap: 9px; font-size: 15px; } .gx-top .gx-n small { font-size: 13px; } .gx-top .gx-n em { font-size: 14px; } }
+#phone .gx-eta.rdt { color: #B3261E; } .gx-eta.no { display: none !important; } .gx-eta.no + small { margin: 0; font-size: 16px; font-weight: 600; color: #0C2036; }
+#card.gd.compact #gx .gx-li.rd { display: grid !important; margin-bottom: 12px !important; } #card.gd.compact #gx .gx-li.rd button { display: none !important; }
 </style>
 
 <div class="phone" id="phone">
@@ -3490,12 +3528,12 @@ button.pl-od { cursor: pointer; }
   <div class="top nav-top">
     <div class="brand"><b>mono</b><i></i><span id="brand-name">Les Saisies · Espace Diamant</span></div>
     <button type="button" class="fab map-back" id="map-back" hidden aria-label="Retour à la fiche de l’itinéraire" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <span class="gx-eta" id="gx-eta" hidden></span>
     <button type="button" class="fab" id="btn-relief" aria-label="Afficher ou masquer le relief" aria-pressed="true" title="Relief">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 L21 8 L12 13 L3 8 Z"></path><path d="M3 13 L12 18 L21 13"></path></svg>
     </button>
   </div>
 
+  <div class="gx-top" id="gx-top" aria-live="polite" hidden></div>
   <div class="side" id="side">
     <button type="button" class="compass" id="compass" hidden aria-label="Boussole. Toucher pour revenir au meilleur angle de vue" title="Revenir au meilleur angle"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cn" d="M12 3l3.2 9H8.8z"/><path class="cs" d="M12 21l-3.2-9h6.4z"/></svg><span>N</span></button>
     <button type="button" class="fab" id="gx-snd" hidden aria-pressed="false" aria-label="Guidage vocal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button>
@@ -3808,6 +3846,13 @@ button.pl-od { cursor: pointer; }
       </ul>
     </div>
   </div>
+  <div class="sheet" id="pb-sheet" hidden>
+    <div class="sheet-back" data-pbclose></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="pb-t"><span class="sheet-grip" aria-hidden="true"></span>
+      <div class="sheet-h"><h2 id="pb-t">Un problème ?</h2><button type="button" class="sum-x" aria-label="Fermer" data-pbclose>×</button></div>
+      <div class="sheet-list pb-b" id="pb-b"></div>
+    </div>
+  </div>
   <div class="bmodal ctr" id="it-modal" hidden>
     <div class="bm-back" data-itclose></div>
     <div class="bm-card lvl-card" role="dialog" aria-modal="true" aria-labelledby="it-title">
@@ -3815,6 +3860,7 @@ button.pl-od { cursor: pointer; }
       <h2 id="it-title">Interrompre l’itinéraire ?</h2>
       <p class="bm-txt" id="it-txt"></p>
       <div class="cf-btns"><button type="button" data-itclose id="it-keep">Continuer l’itinéraire</button><button type="button" class="out" id="it-yes">Interrompre l’itinéraire</button></div>
+      <button type="button" class="it-lv" id="it-leave">Voir le reste de l’app sans arrêter</button>
     </div>
   </div>
   <div class="bmodal" id="sortie-modal" hidden>
@@ -4224,12 +4270,13 @@ let OSM = null;
     reqMap(); if (typeof V3 !== 'undefined' && V3.on && V3.gl) drawTex();
   } catch (e) { console.warn('OSM', e); }
 })();
-function paintOSM(ctx, f) {
+function paintOSM(ctx, f, lite) {
   if (!OSM) return;
   ctx.setLineDash([]);
   ctx.fillStyle = 'rgba(141,181,150,0.26)'; ctx.fill(OSM.f);
   ctx.fillStyle = '#A6CFEE'; ctx.fill(OSM.w);
   const ln = (p, c, w) => { ctx.strokeStyle = c; ctx.lineWidth = w * f; ctx.stroke(p); };
+  if (lite) { ctx.globalAlpha = 1; return; }
   ln(OSM.r, '#8EBFE6', 1.2); ctx.globalAlpha = 0.8; ln(OSM.m, '#B6A995', 0.9); ctx.globalAlpha = 1; ln(OSM.M, '#A8977E', 3.2); ln(OSM.M, '#FFF8EE', 1.8);
 }
 const POI_COL = { r: '#C2410C', c: '#B45309', b: '#9D174D', h: '#0E2A47' };
@@ -4353,8 +4400,8 @@ function zoomAt(f, cx, cy) {
   tx = cx - (cx - tx) * f; ty = cy - (cy - ty) * f; s = ns; clampPan(); apply();
 }
 function layoutUI() {
-  const card = $('card'), top = 40 + 48 + 16;
-  const cardTop = card.offsetTop, ph = $('phone').classList, gd = gxOn() && !GX.full; ph.toggle('gt1', gd && cardTop < 220); ph.toggle('gt2', gd && cardTop < 156); ph.toggle('gt3', gd && cardTop < 270 && !!gxCur().m);
+  const card = $('card'), gon = gxOn(), bd = $('gx-top'), top = !gon ? 40 + 48 + 16 : bd.hidden ? 20 : bd.offsetTop + bd.offsetHeight + 14;
+  const cardTop = card.offsetTop, ph = $('phone').classList, gd = gon && !GX.full, av = cardTop - top; ph.toggle('gt1', gd && av < 140); ph.toggle('gt2', gd && av < 76); ph.toggle('gt3', gd && av < 170 && !!gxCur().m && !GX.rj); $('toast').style.top = gon ? top + 'px' : '';
   $('side').style.top = (cardTop - $('side').offsetHeight - 16) + 'px';
   $('attr').style.top = (cardTop - 24) + 'px';
   const wt = window.WA_T || 0; return { top: top + wt, bottom: cardTop - 8 + wt };
@@ -4405,7 +4452,7 @@ map.addEventListener('pointermove', e => {
   }
   if (pts.size === 1 && last) {
     const dx = e.clientX - last.x, dy = e.clientY - last.y; moved += Math.abs(dx) + Math.abs(dy);
-    if (moved > 6) map.classList.add('dragging');
+    if (moved > 6) { map.classList.add('dragging'); gxMoved(true); }
     tx += dx; ty += dy; clampPan(); apply(); last = { x: e.clientX, y: e.clientY };
   }
 });
@@ -4425,7 +4472,7 @@ $('zout').addEventListener('click', () => V3.on ? V3.zoom(1 / 1.5) : centerZoom(
 $('recenter').addEventListener('click', () => {
   if (lpFired) { lpFired = false; return; } clearSel();
   /* sur une étape : recadrage sur l’étape en cours (angle conseillé en 3D) */
-  if (mode === 'route' && step >= 0 && ROUTE.length) { if (V3.on) { V3.det.key = ''; stepFly(); } else fitAnim(padBox(gxBox(), 60)); return; }
+  if (mode === 'route' && step >= 0 && ROUTE.length) { gxMoved(false); if (V3.on) { V3.det.key = ''; stepFly(); } else fitAnim(padBox(gxBox(), 60)); return; }
   goDefault();
 });
 $('btn-relief').addEventListener('click', e => {
@@ -4551,16 +4598,16 @@ function pathAt(d, f) {
   for (let i = 1; i < best.length; i++) { const seg = Math.hypot(best[i][0] - best[i - 1][0], best[i][1] - best[i - 1][1]); if (acc + seg >= goal && seg > 0) { const t = (goal - acc) / seg; return [best[i - 1][0] + (best[i][0] - best[i - 1][0]) * t, best[i - 1][1] + (best[i][1] - best[i - 1][1]) * t]; } acc += seg; }
   return best[best.length - 1];
 }
-const RL_FR = [0.5, 0.3, 0.7, 0.15, 0.85];
+const RL_FR = [0.5, 0.3, 0.7, 0.15, 0.85], HD_FR = [260, 340, 180, 420, 520];
 /* place les étiquettes de l’étape sans jamais les masquer : plusieurs positions le long du tracé (au-dessus puis en dessous),
    sinon étiquette décalée et reliée à sa piste par un trait */
 function placeRLs(key, proj, used) {
   const host = key === 'el3' ? $('runlabels3d') : $('runlabels2d'), hr = host.getBoundingClientRect(), cd = $('card'), cr = cd && cd.offsetParent ? cd.getBoundingClientRect() : null;
-  const top = 58 + (window.WA_T || 0), bot = Math.min(hr.height, cr && cr.height ? cr.top - hr.top - 6 : hr.height) , W = hr.width;
+  const top = gxOn() ? layoutUI().top - 6 : 58 + (window.WA_T || 0), bot = Math.min(hr.height, cr && cr.height ? cr.top - hr.top - 6 : hr.height) , W = hr.width;
   const sd = $('side'); if (sd && sd.offsetParent) [...sd.children].forEach(c => { if (!c.offsetParent) return; const q = c.getBoundingClientRect(); if (q.height) used.push([q.left - hr.left - 4, q.top - hr.top - 4, q.right - hr.left + 4, q.bottom - hr.top + 4]); });
   const hit = r => used.some(u => r[0] < u[2] && r[2] > u[0] && r[1] < u[3] && r[3] > u[1]), inV = r => r[0] >= 4 && r[2] <= W - 4 && r[1] >= top && r[3] <= bot;
   /* dans l’ordre de passage : chaque étiquette se place après la précédente le long du trajet (et avant la pépite de sa piste) */
-  { const m = host.id === 'runlabels3d' ? $('markers3d') : $('markers'), e = m && m.querySelector('.gx-me'), q = e && e.getBoundingClientRect(); if (q && q.width) used.push([q.left - hr.left - 8, q.top - hr.top - 8, q.right - hr.left + 8, q.bottom - hr.top + 8]); } /* ne pas recouvrir la position */
+  { const m = host.id === 'runlabels3d' ? $('markers3d') : $('markers'), e = m && m.querySelector('.gx-me'), q = e && e.getBoundingClientRect(); if (q && q.width) used.push([q.left - hr.left - 8, q.top - hr.top - 8, q.right - hr.left + 8, q.bottom - hr.top + 8]); const l = e && e.querySelector('.gx-cur'), z = l && l.getBoundingClientRect(); if (z && z.width) used.push([z.left - hr.left - 4, z.top - hr.top - 4, z.right - hr.left + 4, z.bottom - hr.top + 4]); } /* ne pas recouvrir la position */
   let lastT = -Infinity;
   RL.slice().sort((a, b) => (a.ord ?? 0) - (b.ord ?? 0)).forEach(o => {
     const el = o[key], ln = o[key === 'el3' ? 'ln3' : 'ln']; if (!el) return;
@@ -4583,6 +4630,20 @@ function placeRLs(key, proj, used) {
   return used;
 }
 const JCT_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
+/* intersection (version 687). arr : sens d'arrivée du skieur ; out : départ de la piste à prendre ; cont : suite de la piste quittée, si elle continue en descendant
+   dans un sens plausible. Gauche / droite se lisent par rapport à cette suite, sinon par rapport au sens d'arrivée ; presque dans l'axe : tout droit.
+   La carte du guidage est orientée avec les mêmes directions : elle ne peut pas contredire la flèche. */
+function turnAt(a, b) {
+  const pts = d => d.slice(1).split(/L|M/).map(p => p.trim().split(/\s+/).map(Number)), nrm = q => { const l = Math.hypot(q[0], q[1]) || 1; return [q[0] / l, q[1] / l]; }, deg = (u, v) => Math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1]) * 180 / Math.PI;
+  const walk = (P, n) => { let acc = 0, k = 1; while (k < P.length) { const d = Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]); if (acc + d >= n) { const t = (n - acc) / d; return [P[k - 1][0] + (P[k][0] - P[k - 1][0]) * t, P[k - 1][1] + (P[k][1] - P[k - 1][1]) * t]; } acc += d; k++; } return acc > n * .45 ? P[P.length - 1] : null; };
+  const A = pts(a.p), B = pts(b.p), e = A[A.length - 1], R = A.slice().reverse(), a0 = walk(R, 9) || R[R.length - 1], b1 = walk(B, 11) || B[B.length - 1];
+  const arr = nrm([e[0] - a0[0], e[1] - a0[1]]), out = nrm([b1[0] - B[0][0], b1[1] - B[0][1]]); let cont = null, fork = null;
+  if (a.t !== 'l') { let bd = 5; DATA.items.forEach(it => { if (it.t !== a.t || it.n !== a.n) return; const P = pts(it.p);
+    P.forEach((q, i) => { const dd = Math.hypot(q[0] - e[0], q[1] - e[1]); if (dd >= bd) return; [P.slice(i), P.slice(0, i + 1).reverse()].forEach(F => { const c = walk(F, 11); if (!c) return; const u = nrm([c[0] - q[0], c[1] - q[1]]);
+      if (Math.abs(deg(arr, u)) > 60 || Math.abs(deg(u, out)) < 8 || elevAt(c[0], c[1]) > elevAt(q[0], q[1]) + 4) return; bd = dd; cont = u; fork = F; }); }); }); }
+  const ref = cont || arr, ang = deg(ref, out), side = Math.abs(ang) < 20 ? 's' : ang > 0 ? 'd' : 'g';
+  return { arr, out, cont, fork, ref, ang, side };
+}
 /* sens à prendre à l’enchaînement de deux pistes : gauche, droite ou tout droit (repère du skieur qui descend) */
 function runLink(a, b) {
   const pts = d => d.slice(1).split(/L|M/).map(p => p.trim().split(/\s+/).map(Number));
@@ -4621,16 +4682,18 @@ function setRunLabels() {
   $('runlabels2d').innerHTML = ''; $('runlabels3d').innerHTML = ''; RL = [];
   if (mode !== 'route' || step < 0) return;
   const mkLn = host => { const d = document.createElement('div'); d.className = 'rl-ln'; d.style.display = 'none'; $(host).appendChild(d); return d; };
+  if (GX.rj) { const T = rjGoal(), mk = () => { const e = document.createElement('div'); e.className = 'rl rl-lift rl-go'; e.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${T.ic}</svg>`; e.appendChild(document.createTextNode(T.n)); return e; }, o = { x: T.at[0], y: T.at[1], lift: true, ord: 0, tmax: null, cands: [T.at], ct: [0], ln: mkLn('runlabels2d'), ln3: mkLn('runlabels3d'), el: mk(), el3: mk() }; o.ln.style.background = o.ln3.style.background = TH('#0C2036');
+    $('runlabels2d').appendChild(o.el); $('runlabels3d').appendChild(o.el3); RL.push(o); placeMarkers(); if (V3.on) req3d(); return; }
   const g = gxCur(), seen = new Set(), L = ROUTE[step].lift, LL = isStart(ROUTE[step]) ? 0 : (L.l || 1);
   /* position de chaque étiquette le long du trajet de l’étape (en mètres), pour les afficher dans l’ordre de passage */
   const peps = itinPeps(DOMAINS.find(x => x.id === DOM.id), CUR_ITIN).filter(pp => pp.step === step && g.peps.includes(pp.n));
   let base = LL;
   ROUTE[step].runs.forEach((r, k) => {
-    const b0 = base; base += r.l || 1; if (g.m ? !g.R.some(x => x.ri === k) : k !== g.ri && k !== g.ri - 1) return; /* seulement la piste en cours et la consigne */
+    const b0 = base; base += r.l || 1; const hd = g.r && gxHead(); if (g.m ? !g.R.some(x => x.ri === k) : k !== g.ri && (k !== g.ri - 1 || (hd && !hd.fork))) return; const fk = hd && k === g.ri - 1 ? hd.fork.p.slice(Math.floor(hd.fork.p.length * .4)).map(q => [q[0] + 1024, q[2] + 1024]) : null; /* seulement la piste en cours et la consigne */
     if (seen.has(r.n)) return; seen.add(r.n); /* une seule étiquette par piste */
     const [x, y] = pathMid(r.p), pt = peps.filter(pp => pp.run === r.n).map(() => b0 + 0.5 * (r.l || 1));
-    const o = { x, y, ord: b0, tmax: pt.length ? Math.min(...pt) : null, cands: RL_FR.map(f => pathAt(r.p, f)), ct: RL_FR.map(f => b0 + f * (r.l || 1)), ln: mkLn('runlabels2d'), ln3: mkLn('runlabels3d'), el: runPill(r), el3: runPill(r) }; o.ln.style.background = o.ln3.style.background = RL_COL(r.t);
-    $('runlabels2d').appendChild(o.el); $('runlabels3d').appendChild(o.el3); RL.push(o);
+    const o = { x, y, ord: b0, tmax: pt.length ? Math.min(...pt) : null, cands: fk ? fk.slice(0, 8) : hd ? HD_FR.map(m => pathAt(r.p, Math.min(.9, m / (r.l || 1)))) : RL_FR.map(f => pathAt(r.p, f)), ct: fk ? null : hd ? HD_FR.map(m => b0 + m) : RL_FR.map(f => b0 + f * (r.l || 1)), ln: mkLn('runlabels2d'), ln3: mkLn('runlabels3d'), el: runPill(r), el3: runPill(r) }; o.ln.style.background = o.ln3.style.background = RL_COL(r.t);
+    if (fk) { o.ord = 1e6; [o.el, o.el3].forEach(e => e.classList.add('off')); } $('runlabels2d').appendChild(o.el); $('runlabels3d').appendChild(o.el3); RL.push(o);
   });
   const [lx, ly] = pathMid(L.p);
   const liftPill = () => { const e = document.createElement('div'); e.className = 'rl rl-lift'; e.innerHTML = liftIcon(L.k); e.appendChild(document.createTextNode(isNav(ROUTE[step]) ? 'Navette' : g.q ? g.q.n : L.n)); return e; };
@@ -4717,7 +4780,7 @@ function stepSector(d, st) {
 }
 function schedAt(k) {
   const P = itinPlan(CUR_ITIN), n = ROUTE.length, prog = n > 1 ? Math.max(0, k) / (n - 1) : 0, pace = (typeof ACC_PREFS !== 'undefined' && ACC_PREFS.pace) || 'ontime';
-  const delay = pace === 'early' ? -(8 + 10 * prog) : pace === 'late' ? 10 + 30 * prog : pace === 'verylate' ? 20 + 85 * prog : 2;
+  const delay = (pace === 'early' ? -(8 + 10 * prog) : pace === 'late' ? 10 + 30 * prog : pace === 'verylate' ? 20 + 85 * prog : 2) - (typeof GX !== 'undefined' && GX && GX.cut && k >= GX.cut.k ? GX.cut.m : 0);
   const plan = k < 0 ? P.start : P.at[k], now = plan + delay, finish = P.end + delay;
   const home = ROUTE[0].lift.a, here = k < 0 ? home : ROUTE[k].lift.a, km = Math.hypot(here[0] - home[0], here[1] - home[1]) * DOM.mpp / 1000;
   const left = P.end - plan, direct = 10 + km * 6.5, follow = left <= direct, ret = Math.min(left, direct), deadline = LIFT_CLOSE - ret, margin = deadline - now;
@@ -4745,11 +4808,10 @@ function renderSched() {
   const ic = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19Z"/><path d="M12 10v4.5M12 17.2v.3"/></svg>';
   al.innerHTML = `${ic}<span class="ra-t"><b>Journée serrée</b>Fin prévue à ${hhmm(S.P.end)}. Mono vous alertera s’il faut écourter.</span>`;
 }
-function retWay(S) {
-  openConfirm('Itinéraire de retour', `Retour vers ${S.home} : environ ${fmtMin(S.ret)}. Dans l’application, le guidage bascule sur le trajet le plus court vers votre station, en tenant compte des remontées encore ouvertes. (Maquette : le calcul du trajet n’est pas encore disponible.)`, 'Compris', '', '', null);
-  $('cf-no').hidden = true; const restore = () => { $('cf-no').hidden = false; }; $('cf-ok').addEventListener('click', restore, { once: true }); document.querySelectorAll('#cf-modal [data-kclose]').forEach(e => e.addEventListener('click', restore, { once: true }));
-}
+/* rejoindre directement la remontée du retour (version 690) : même écran que pour une piste fermée */
+function retGo(RS) { rjOpen({ why: 'back', x: 'Votre liaison retour', me: gxPos(), k: RS.rk, i: gxCues(RS.rk).map(c => !!c.q).lastIndexOf(true) }); }
 function goStep(i, keep, c) {
+  rjOff(); gxMoved(false);
   { const p = step; step = Math.max(-1, Math.min(ROUTE.length - 1, i)); GX.i = c != null ? c : p === step ? GX.i : 0; } saveSoon(); setRunLabels(); if (typeof gpsCheck === 'function') gpsCheck();
   const ov = step < 0, st = ROUTE[step], next = ROUTE[step + 1]; $('card').classList.toggle('is-ov', ov);
   const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
@@ -4800,7 +4862,7 @@ function gxCues(k) {
   if (isNav(st)) C.push({ q: { n: 'Navette', k: 'Navette', l: st.lift.l }, p: st.lift.p, peps: [] });
   else if (!isStart(st)) { const Q = parts(st.lift), S = st.lift.p.split('M').filter(Boolean); Q.forEach((q, j) => C.push({ q, p: q.p || (S.length === Q.length ? 'M' + S[j].trim() : st.lift.p), peps: peps(pp => pp.lift === q.n) })); }
   st.runs.forEach((r, j) => { const a = j ? st.runs[j - 1] : isStart(st) || isNav(st) ? null : { p: st.lift.p, t: 'l', n: st.lift.n };
-    C.push({ r, ri: j, p: r.p, side: !a ? 's' : a.n === r.n ? 's' : /à gauche/.test(runLink(a, r)) ? 'g' : 'd', peps: peps(pp => !pp.lift && pp.run === r.n) }); });
+    C.push({ r, ri: j, p: r.p, side: !a ? 's' : a.n === r.n ? 's' : turnAt(a, r).side, peps: peps(pp => !pp.lift && pp.run === r.n) }); });
   return (st._gx = memAdd(st, C));
 }
 /* retour dans sa vallée (version 677) : remontée qui y ramène, et message à afficher */
@@ -4827,28 +4889,28 @@ function retState(k, i) {
   if (late) return up ? { lv: 'shut', c: 'rd', b: 'Ne reprenez pas les remontées', t: `La liaison ${n} est fermée\u00a0: vous ne pourriez plus rejoindre votre vallée à ski.`, cue: { a: 'Rentrez par la route depuis', n: sectorOfStep(d, ROUTE[k]), s: 'navette ou taxi', ic: 'bus' } }
     : { lv: 'shut', c: 'rd', b: 'Votre liaison retour est fermée', t: leave ? 'Revenez dans votre vallée par les pistes, sans reprendre de remontée.' : `Rejoignez ${esc1(ROUTE[k + 1] ? sectorOfStep(d, ROUTE[k + 1]) : CUR_ITIN.end)} par les pistes, puis rentrez par la route.` };
   const at = r.at + (run && Math.abs(S.delay) >= 10 ? S.delay : 0), m = LIFT_CLOSE - at, v = r5(m < 0 ? Math.ceil(at / 5) * 5 : at);
-  if (quit) return !run || m >= RET_OK ? { lv: '', c: '', b: 'Vous quittez votre vallée', t: `Retour par ${n}, vers ${v}` } : m >= 0 ? { lv: 'warn', c: al, b: 'Vous quittez votre vallée', t: `Le retour par ${n}, vers ${v}, sera juste.` } : { lv: 'bad', c: 'rd', b: 'Restez dans votre vallée', t: `À ce rythme, retour par ${n} vers ${v}, après sa fermeture.`, stop: 1 };
+  if (quit) return !run || m >= RET_OK ? { lv: '', c: '', b: 'Vous quittez votre vallée', t: `Retour par ${n}, vers ${v}` } : m >= 0 ? { lv: 'warn', c: al, b: 'Vous quittez votre vallée', t: `Le retour par ${n}, vers ${v}, sera juste.` } : { lv: 'bad', c: 'rd', b: 'Votre retour est compromis', t: `À ce rythme, retour par ${n} vers ${v}, après sa fermeture.`, stop: 1, at: sectorOfStep(d, ROUTE[k]) };
   /* rien tant que le retour est loin (plus de 2 h 30) : la pastille du haut suffit */
-  if (!run || m >= RET_OK) return null; if (at - S.now > 150) { RET_FAR = m < 0 ? 'cut' : 'warn'; return null; } const go = !S.follow && r.k > k;
-  return m >= 0 ? { lv: 'warn', c: al, b: 'Votre retour devient juste', t: `À ce rythme, ${n} vers ${v}.${go ? '' : ' Continuez sans pause.'}`, go } : { lv: 'bad', c: 'rd', b: S.margin < 15 || !go ? 'Rentrez maintenant' : 'Raccourcissez votre parcours', t: `À ce rythme, ${n} vers ${v}, après sa fermeture.`, go };
+  if (!run || m >= RET_OK) return null; if (at - S.now > 150) { RET_FAR = m < 0 ? 'cut' : 'warn'; return null; } const go = !S.follow && r.k > k + 1;
+  return m >= 0 ? { lv: 'warn', c: al, b: 'Votre retour devient juste', t: `À ce rythme, ${n} vers ${v}.${go ? '' : ' Continuez sans pause.'}`, go, rk: r.k, rn: r.n } : { lv: 'bad', c: 'rd', b: S.margin < 15 || !go ? 'Rentrez maintenant' : 'Raccourcissez votre parcours', t: `À ce rythme, ${n} vers ${v}, après sa fermeture.${go ? '' : ' Continuez sans pause.'}`, go, rk: r.k, rn: r.n };
 }
 /* pastille du haut : neutre, orange, puis rouge ; le retard n'est jamais chiffré, l'horaire est indicatif */
 const RET_W = '<path d="M12 4 2.8 20h18.4ZM12 10v4.5M12 17.3v.1"/>';
 function retPill(k, RS) {
-  const S = schedAt(k), lv = RS ? RS.lv : '', n = ROUTE.length - 1, last = S.P.at[n] + (Math.abs(S.delay) >= 10 ? S.delay : 0), v = r5(S.finish), dot = t => `<i aria-hidden="true"></i><span>${t}</span>`, W = t => `<svg viewBox="0 0 24 24" aria-hidden="true">${RET_W}</svg><b>${t}</b>`;
-  if (lv === 'bad') return ['bad', W('Retour compromis')]; if (lv === 'shut') return ['bad', W('Liaison retour fermée')]; if (lv === 'end') return ['late', dot('<b>Remontées fermées</b>')];
+  const S = schedAt(k), lv = RS ? RS.lv : '', n = ROUTE.length - 1, last = S.P.at[n] + (Math.abs(S.delay) >= 10 ? S.delay : 0), v = r5(S.finish), dot = t => `<i aria-hidden="true"></i><span>${t}</span>`;
+  if (lv === 'bad') return ['rdt', `<span>Arrivée vers <b>${v}</b></span>`]; if (lv === 'shut' || lv === 'end') return ['no', '']; /* le message et le bandeau le disent déjà (version 690) */
   const far = !lv && k === step ? RET_FAR : ''; if (lv === 'warn' || far === 'warn') return ['late', dot(`Arrivée <b>${v}</b> · retour juste`)];
   if (far === 'cut' || (gxRun() && k < n && last > LIFT_CLOSE)) return ['late', dot('<b>Itinéraire à raccourcir</b>')];
   return ['ok', dot(`Arrivée vers <b>${v}</b>`)];
 }
 /* message rouge, en tête de feuille, avec son bouton */
-const retRed = RS => `<div class="gx-li rd" role="alert"><i aria-hidden="true"><svg viewBox="0 0 24 24">${RET_W}</svg></i><span><b>${RS.b}</b>${RS.t}</span>${RS.go ? '<button type="button" class="gx-rt">Rentrer par le plus court</button>' : RS.stop ? '<button type="button" class="gx-rs">Terminer ici</button>' : ''}</div>`;
+const retRed = RS => `<div class="gx-li rd" role="alert"><i aria-hidden="true"><svg viewBox="0 0 24 24">${RET_W}</svg></i><span><b>${RS.b}</b>${RS.t}</span>${RS.go ? `<button type="button" class="gx-rt">Rejoindre ${esc1(RS.rn)}</button>` : RS.stop ? '<button type="button" class="gx-rs">Terminer ici</button>' : ''}</div>`;
 const gxCur = () => { const C = gxCues(step); GX.i = Math.max(0, Math.min(C.length - 1, GX.i)); return C[GX.i] || { peps: [] }; };
 const gxEnd = () => step === ROUTE.length - 1 && GX.i >= gxCues(step).length - 1;
 /* morceau de tracé entre deux fractions, pour cadrer la carte et placer le skieur */
 const gxSub = (p, a, b) => { const o = []; for (let i = 0; i <= 10; i++) o.push(pathAt(p, a + (b - a) * i / 10).map(v => v.toFixed(1)).join(' ')); return 'M' + o.join('L'); };
 function gxFrame() {
-  if (!gxOn()) return ROUTE[step]; const c = gxCur(), C = gxCues(step); if (c.fr) return c.fr;
+  if (!gxOn()) return ROUTE[step]; if (GX.rj) return rjFrame(); const c = gxCur(), C = gxCues(step); if (c.fr) return c.fr;
   const R = []; if (c.m) { if (!c.pt && c.L) R.push({ p: gxSub(c.L.p, c.pre ? 0 : .6, 1) }); c.R.forEach(x => R.push({ p: x.p })); } else if (c.q) R.push({ p: gxSub(c.p, 0, 1) }); else { const a = gxPrevCue(step, GX.i), b = gxNextCue(step, GX.i); if (a) R.push({ p: gxSub(a.p, a.q ? .85 : .55, 1) }); R.push({ p: c.p }); if (b) R.push({ p: gxSub(b.p, 0, .3) }); }
   return (c.fr = { lift: { k: 'Départ' }, runs: R });
 }
@@ -4858,7 +4920,10 @@ const gxAhead = () => { const a = gxCues(step)[GX.i - 1]; return !gxCur().m && a
 function gxMe(pr, host) {
   const h = $(host); if (!h) return; let e = h.querySelector('.gx-me'); const on = gxOn() && gxRun(); if (!on) { if (e) e.remove(); return; }
   if (!e) { e = document.createElement('div'); e.className = 'gx-me'; e.setAttribute('aria-hidden', 'true'); h.appendChild(e); }
-  const c = gxCur(), a = gxPrevCue(step, GX.i), z = a && a.r && gxAhead(), q = c.m ? (c.pt ? (a.peps.length ? pathMid(a.p) : pathAt(c.R[0].p, 0)) : c.L ? pathAt(c.L.p, c.pre ? 0 : MEM_HANDS.includes(c.L.q.k) ? 1 : .5) : pathAt(c.R[0].p, 0)) : c.q ? pathAt(c.p, 0) : a ? pathAt(a.p, a.r ? 1 - z / a.r.l : 1) : pathAt(c.p, 0), [x, y] = pr(q[0], q[1]); e.style.transform = `translate(${x}px,${y}px)`;
+  const H = gxHead(), c = gxCur(), a = gxPrevCue(step, GX.i), z = a && a.r && gxAhead(), q = GX.rj ? GX.rj.me : c.m ? (c.pt ? (a.peps.length ? pathMid(a.p) : pathAt(c.R[0].p, 0)) : c.L ? pathAt(c.L.p, c.pre ? 0 : MEM_HANDS.includes(c.L.q.k) ? 1 : .5) : pathAt(c.R[0].p, 0)) : c.q ? pathAt(c.p, 0) : a ? pathAt(a.p, a.r ? 1 - z / a.r.l : 1) : pathAt(c.p, 0), [x, y] = pr(q[0], q[1]); e.style.transform = `translate(${x}px,${y}px)`;
+  e.classList.toggle('dir', !!H); if (H) { if (!e.firstChild) e.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 4.5 18.5 19 12 15.6 5.5 19Z"/></svg>'; const [x2, y2] = pr(q[0] + H.arr[0] * 6, q[1] + H.arr[1] * 6); e.firstChild.style.transform = `rotate(${Math.atan2(x2 - x, y - y2)}rad)`; }
+  { let l = e.querySelector('.gx-cur'); const on = H && a && a.r; if (!on) { if (l) l.remove(); return; } if (!l) { l = document.createElement('span'); l.className = 'gx-cur'; e.appendChild(l); }
+    if (l.dataset.n !== a.r.n + a.r.t) { l.dataset.n = a.r.n + a.r.t; l.innerHTML = `<i style="background:${RL_COL(a.r.t)}"></i>${esc1(a.r.n)}`; } const w = l.offsetWidth / 2, W = h.clientWidth, cx = Math.max(12 + w, Math.min(W - 84 - w, x)); l.style.transform = `translateX(calc(-50% + ${(cx - x).toFixed(1)}px))`; }
 }
 /* descente à retenir pendant la remontée (version 684) : toutes les pistes sur un écran ; au-delà de 5, en parties de 4 au plus avec un arrêt prévu,
    de préférence à une pépite, sinon à une intersection. Consigne « m » : pt = numéro de la partie, R = pistes, stop = arrêt à la fin de la partie. */
@@ -4879,7 +4944,7 @@ function memAdd(st, C) {
 }
 const memTitle = c => c.of === 1 ? 'Votre descente' : c.pt === 0 ? 'Première partie' : c.pt === c.of - 1 ? 'Dernière partie' : 'Deuxième partie';
 const gxPrevCue = (k, i) => { const C = gxCues(k); while (--i >= 0) if (!C[i].m) return C[i]; return null; }, gxNextCue = (k, i) => { const C = gxCues(k); while (++i < C.length) if (!C[i].m) return C[i]; return null; }, gxFirst = k => ROUTE[k] ? gxCues(k).find(c => !c.m) : null;
-const GX_LV = { 'Télésiège': ['Prenez le télésiège', 'du télésiège'], 'Télécabine': ['Prenez la télécabine', 'de la télécabine'], 'Téléphérique': ['Prenez le téléphérique', 'du téléphérique'], 'Téléski': ['Prenez le téléski', 'du téléski'], 'Navette': ['Prenez la navette', 'de la navette'], 'Télémix': ['Prenez le télémix', 'du télémix'], 'Tapis': ['Prenez le tapis', 'du tapis'], 'Fil neige': ['Prenez le fil neige', 'du fil neige'] };
+const GX_LV = { 'Télésiège': ['Prenez le télésiège', 'du télésiège'], 'Télécabine': ['Prenez la télécabine', 'de la télécabine'], 'Téléphérique': ['Prenez le téléphérique', 'du téléphérique'], 'Téléski': ['Prenez le téléski', 'du téléski'], 'Navette': ['Prenez la navette', 'de la navette'], 'Funitel': ['Prenez le funitel', 'du funitel'], 'Télémix': ['Prenez le télémix', 'du télémix'], 'Tapis': ['Prenez le tapis', 'du tapis'], 'Fil neige': ['Prenez le fil neige', 'du fil neige'] };
 function gxTxt(c, k, i) {
   if (c.m) return { a: '', n: memTitle(c), s: '', sh: memTitle(c) };
   if (c.q) { const dn = / \(descente\)$/.test(c.q.n), n = c.q.n.replace(/ \(descente\)$/, '').replace(/^Télécabine d['’]/, ''), v = GX_LV[c.q.k] || GX_LV['Télésiège']; return { a: dn ? v[0].replace(/^Prenez/, 'Descendez avec') : v[0], n, s: `${c.q.k === 'Navette' ? 'jusqu’à l’arrêt suivant' : dn ? 'jusqu’en bas' : 'jusqu’en haut'} · ${fmtMin(liftMin(c.q))}`, sh: n }; }
@@ -4888,14 +4953,36 @@ function gxTxt(c, k, i) {
 const deN = n => /^Les /.test(n) ? 'des ' + n.slice(4) : /^Le /.test(n) ? 'du ' + n.slice(3) : /^[AEIOUYÀÂÉÈÊÎÔ]/i.test(n) ? 'd’' + n : 'de ' + n;
 const MEM_STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>', gp0 = (C, m) => { const s = C.slice(0, C.indexOf(m)).filter(x => x.m).pop().stop; return s.pep ? `Arrêt : ${esc1(s.pep)}` : `Arrêt à l’entrée ${esc1(deN(s.n))}`; };
 const gxSign = (c, sm) => `<span class="gx-sg${sm ? ' sm' : ''}${c.q ? ' lf' : ''}" style="background:${c.q ? TH('#0C2036') : RL_COL(c.r.t)}">${c.q ? `<svg viewBox="0 0 24 24" aria-hidden="true">${GX_IC[c.q.k] || GX_IC['Télésiège']}</svg>` : GX_ARW[c.side]}</span>`;
+/* bandeau du haut (version 688) : où, quoi, et la couleur de la piste. Le lieu remplace « Maintenant » */
+const gxLiftEnd = q => q.k === 'Navette' ? 'À l’arrivée de la navette' : (/descente/.test(q.n) ? 'En bas ' : 'En haut ') + (GX_LV[q.k] || GX_LV['Télésiège'])[1];
+function gxWhere(k, i, run) {
+  if (!run) return 'Aperçu'; const c = gxCues(k)[i], pv = gxCues(k)[i - 1], gp = gxPrevCue(k, i), dir = c.side === 'g' ? ', à gauche' : c.side === 'd' ? ', à droite' : '';
+  if (c.q) { let a = gp; for (let j = k - 1; !a && j >= 0; j--) a = gxPrevCue(j, gxCues(j).length); return !a ? 'Au départ' : a.r ? 'En bas ' + deN(a.r.n) : gxLiftEnd(a.q); }
+  if (!gp) return 'Au départ' + (dir || ', partez sur'); if (gp.q) return gp.q.k === 'Navette' ? gxLiftEnd(gp.q) : (/descente/.test(gp.q.n) ? 'En bas' : 'En haut') + (dir || ', partez sur');
+  return (pv.m ? 'À l’intersection' : `Dans ${gxAhead()} m`) + (dir || ', continuez sur');
+}
+const HOME_IC = '<path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v9.5h11V10"/><path d="M10.2 19.5v-5h3.6v5"/>', FLAG_IC = '<path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/>', WAY_IC = '<circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="5" r="2.3"/><path d="M8.3 19h7a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7h7"/>', NO_IC = '<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>', TEL_IC = '<path d="M6 3.5h3l1.5 4-2 1.500a12 12 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2 2A15.500 15.500 0 0 1 4 5.500a2 2 0 0 1 2-2Z"/>';
+function gxTop(o) {
+  const b = $('gx-top'); if (!o) { b.hidden = true; b.innerHTML = ''; return; }
+  const n = o.n.length, first = !step && !GX.i; b.hidden = false; b.style.transform = ''; b.classList.toggle('rjb', !!GX.rj);
+  b.innerHTML = `<div class="gx-t1" style="background:${o.bg}">${o.ic}<div><span>${esc1(o.w)}</span><h1 class="${n > 24 ? 'xs' : n > 14 ? 'sm' : ''}">${esc1(o.n)}</h1><p>${o.s}</p></div></div>${o.nx || ''}${GX.rj || first ? '' : '<button type="button" class="gx-pv">Consigne précédente</button>'}`;
+  const p = b.querySelector('.gx-pv'); if (p) p.addEventListener('click', gxPrev);
+}
+const gxMoved = v => { if (!!GX.moved === v || (v && !gxOn())) return; GX.moved = v; V3.det.key = ''; $('phone').classList.toggle('gmv', v); layoutUI(); };
+/* bas d'écran : quitter, heure d'arrivée, avancer */
+const GX_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+function gxBar(RS, fwd) {
+  const q = CUR_ITIN.id ? retPill(step, RS) : ['ok', ''], end = gxEnd() && !gxRun();
+  return `<div class="gx-bar"><button type="button" class="gx-x" aria-label="${gxRun() ? 'Quitter le guidage' : 'Fermer l’aperçu'}">${GX_X}</button><p><span class="gx-eta ${q[0]}" id="gx-eta">${q[1]}</span><small>Étape ${step + 1} sur ${ROUTE.length}</small></p>${fwd ? `<button type="button" class="gx-nx" aria-label="Consigne suivante"${end ? ' disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>` : '<i></i>'}</div>${gxRun() ? '<button type="button" class="gx-pb">Un problème ?</button>' : ''}`;
+}
 const POS_KEY = 'mono-pos-v1'; /* position gardée si l'app est rechargée pendant le guidage */
 function gxRender() {
   if (gxRun() && step >= 0) try { sessionStorage.setItem(POS_KEY, JSON.stringify([CUR_ITIN.id, step, GX.i])); } catch (e) {}
   const on = gxOn(), run = gxRun(), box = $('gx'), card = $('card'); if (!box) return;
   if (!on) GX.full = false; card.classList.toggle('gd', on); card.classList.toggle('gf', on && GX.full); $('phone').classList.toggle('gdm', on);
-  box.hidden = !on; $('gx-snd').hidden = !on; $('gx-eta').hidden = !on || !CUR_ITIN.id; if (!on) return;
+  $('phone').classList.toggle('rj', on && !!GX.rj); box.hidden = !on; $('gx-snd').hidden = !on; if (!on) return gxTop(null); if (GX.rj) return rjRender();
   $('handle').setAttribute('aria-label', collapsed ? 'Agrandir le guidage' : GX.full ? 'Revenir à la consigne' : 'Voir toute l’étape');
-  gxCur(); const RS = retState(step, GX.i), RB = !!RS && RS.c === 'rd', RO = RB && !!(RS.go || RS.stop); { const e = $('gx-eta'), q = retPill(step, RS); e.className = 'gx-eta ' + q[0]; e.innerHTML = q[1]; }
+  gxCur(); const RS = retState(step, GX.i), RB = !!RS && RS.c === 'rd'; gxTop(null);
   const C = gxCues(step), c = gxCur(), i = GX.i, T = gxTxt(c, step, i), PP = itinPeps(DOMAINS.find(x => x.id === DOM.id), CUR_ITIN), prev = C[i - 1];
   const chev = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`, end = gxEnd();
   if (GX.full) {
@@ -4909,46 +4996,123 @@ function gxRender() {
     box.querySelector('[data-t="3d"]').addEventListener('click', () => { setFull(false); $('btn3d').click(); });
     { const o = box.querySelector('.gx-r.on'), l = box.querySelector('.gx-l'); if (o && l.scrollHeight > l.clientHeight) l.scrollTop = o.offsetTop - l.offsetTop - 60; }
   } else if (RS && RS.cue) {
-    const u = RS.cue; box.innerHTML = `${RB ? retRed(RS) : ''}<p class="gx-k"><b>Maintenant</b><span>Étape ${step + 1} / ${ROUTE.length}</span></p>
-      <div class="gx-m"><span class="gx-sg lf" style="background:${TH('#0C2036')}"><svg viewBox="0 0 24 24" aria-hidden="true">${u.ic === 'bus' ? GX_IC['Navette'] : '<path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v9.5h11V10"/><path d="M10.2 19.5v-5h3.6v5"/>'}</svg></span><div><span>${u.a}</span><h1 class="${u.n.length > 24 ? 'xs' : u.n.length > 12 ? 'sm' : ''}">${esc1(u.n)}</h1><p>${u.s}</p></div></div>
-      <div class="gx-b"><button type="button" class="gx-pv" aria-label="Consigne précédente"${!step && !i ? ' disabled' : ''}>${chev(-1)}</button><button type="button" class="gx-nx">Terminer l’itinéraire</button></div>`;
-    box.querySelector('.gx-pv').addEventListener('click', gxPrev); box.querySelector('.gx-nx').addEventListener('click', () => $('it-stop').click());
+    const u = RS.cue; gxTop({ bg: TH('#0C2036'), ic: `<svg class="lf" viewBox="0 0 24 24" aria-hidden="true">${u.ic === 'bus' ? GX_IC['Navette'] : HOME_IC}</svg>`, w: u.a, n: u.n, s: u.s.replace(/^./, x => x.toUpperCase()) });
+    box.innerHTML = `${RB ? retRed(RS) : ''}<button type="button" class="gx-nx gx-lg">Terminer l’itinéraire</button>${gxBar(RS, false)}`;
+    box.querySelector('.gx-lg').addEventListener('click', () => $('it-stop').click());
   } else if (c.m) {
     const nx = gxFirst(step + 1), ppm = n => PEP_META[PP.find(x => x.n === n && x.step === step).t], ppi = n => PP.find(x => x.n === n && x.step === step), sp = c.stop && c.stop.pep;
-    box.innerHTML = `${RB ? retRed(RS) : ''}<p class="gx-k"><b>${c.pre ? 'Avant de monter' : 'À retenir'}</b><span>Étape ${step + 1} / ${ROUTE.length}</span></p>
-      <div class="mm-h"><h1>${memTitle(c)}</h1><span>${c.R.length} piste${c.R.length > 1 ? 's' : ''} · ${fmtLen(c.R.reduce((a, x) => a + x.r.l, 0))}</span></div>
-      ${RS && RS.c && !RB ? `<div class="gx-li ${RS.c}" role="alert"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4ZM12 10v4.5M12 17.3v.1"/></svg></i><span><b>${RS.b}</b>${RS.t}${RS.go ? '<button type="button" class="gx-rt">Rentrer par le plus court</button>' : ''}</span></div>` : ''}
+    box.innerHTML = `${RB ? retRed(RS) : ''}
+      <div class="mm-h"><h1>${c.pre ? 'Avant de monter' : 'À retenir'}</h1><span>${c.of > 1 ? `Partie ${c.pt + 1} sur ${c.of}` : `${c.R.length} piste${c.R.length > 1 ? 's' : ''}`} · ${fmtLen(c.R.reduce((a, x) => a + x.r.l, 0))}</span></div>
+      ${RS && RS.c && !RB ? `<div class="gx-li ${RS.c}" role="alert"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4ZM12 10v4.5M12 17.3v.1"/></svg></i><span><b>${RS.b}</b>${RS.t}${RS.go ? `<button type="button" class="gx-rt">Rejoindre ${esc1(RS.rn)}</button>` : ''}</span></div>` : ''}
       <div class="mm-l" role="list">${c.R.map(x => { const P = x.peps.filter(n => n !== sp), t = P.length ? 'button' : 'div', dir = x.side === 'g' ? 'à gauche' : x.side === 'd' ? 'à droite' : 'tout droit';
         return `<div role="listitem"><${t}${P.length ? ` type="button" data-pp="${esc1(P[0])}"` : ''} class="mm-r">${gxSign(x, 1)}<span class="mm-t"><b>${esc1(x.r.n)}</b><span class="vh">, ${dir}, piste ${GX_COL[x.r.t] || ''}, </span>${P.length ? `<small><i style="background:${ppm(P[0]).col}">${pepIcon(ppi(P[0]).t)}</i>${esc1(P[0])}</small>` : ''}</span><em>${fmtLen(x.r.l)}</em></${t}></div>`; }).join('')}
-      <div role="listitem">${c.stop ? (sp ? `<button type="button" data-pp="${esc1(sp)}" class="mm-r st"><span class="ps" style="background:${ppm(sp).col}">${pepIcon(ppi(sp).t)}</span><b>Arrêt : ${esc1(sp)}</b></button>` : `<div class="mm-r st"><span class="ps">${MEM_STOP}</span><b>Arrêt à l’entrée ${esc1(deN(c.stop.n))}</b></div>`) : nx ? `<div class="mm-r to">${gxSign(nx, 1)}<b>${esc1(gxTxt(nx, step + 1, 0).sh)}</b><em>${nx.q ? nx.q.k.toLowerCase() : ''}</em></div>` : `<div class="mm-r to"><span class="gx-sg sm lf" style="background:${TH('#0C2036')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/></svg></span><b>${esc1(String(CUR_ITIN.end))}</b><em>arrivée</em></div>`}</div></div>
-      <div class="gx-b"><button type="button" class="gx-pv" aria-label="Consigne précédente"${run && !step && !i ? ' disabled' : ''}>${chev(-1)}</button><button type="button" class="gx-nx${RO ? ' out' : ''}">Suivant ${chev(1)}</button></div>`;
-    box.querySelector('.gx-pv').addEventListener('click', gxPrev); box.querySelector('.gx-nx').addEventListener('click', gxNext);
+      <div role="listitem">${c.stop ? (sp ? `<button type="button" data-pp="${esc1(sp)}" class="mm-r st"><span class="ps" style="background:${ppm(sp).col}">${pepIcon(ppi(sp).t)}</span><b>Arrêt : ${esc1(sp)}</b></button>` : `<div class="mm-r st"><span class="ps">${MEM_STOP}</span><b>Arrêt à l’entrée ${esc1(deN(c.stop.n))}</b></div>`) : nx ? `<div class="mm-r to">${gxSign(nx, 1)}<b>${esc1(gxTxt(nx, step + 1, 0).sh)}</b><em>${nx.q ? nx.q.k.toLowerCase() : ''}</em></div>` : `<div class="mm-r to"><span class="gx-sg sm lf" style="background:${TH('#0C2036')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/></svg></span><b>${esc1(String(CUR_ITIN.end))}</b><em>arrivée</em></div>`}</div></div>${gxBar(RS, true)}`;
   } else {
-    const hm = C[i + 1] && C[i + 1].m ? C[i + 1] : null, stp = hm && hm.pt ? hm : null, nc = gxNextCue(step, i) || gxFirst(step + 1), nk = gxNextCue(step, i) ? step : step + 1, nt = nc && gxTxt(nc, nk, gxCues(nk).indexOf(nc)), gp = gxPrevCue(step, i), when = !run ? 'Aperçu' : c.q || !gp || (prev.m && gp.r) ? 'Maintenant' : gp.q ? (/descente/.test(gp.q.n) ? 'En bas ' : 'En haut ') + (GX_LV[gp.q.k] || GX_LV['Télésiège'])[1] : `Dans ${gxAhead()} m`;
-    box.innerHTML = `${RB ? retRed(RS) : ''}<p class="gx-k"><b>${when}</b><span>Étape ${step + 1} / ${ROUTE.length}</span></p>
-      <div class="gx-m">${gxSign(c)}<div><span>${T.a}</span><h1 class="${T.n.length > 24 ? 'xs' : T.n.length > 12 ? 'sm' : ''}">${esc1(T.n)}</h1><p>${T.s}</p></div></div>
+    const hm = C[i + 1] && C[i + 1].m ? C[i + 1] : null, stp = hm && hm.pt ? hm : null, nc = gxNextCue(step, i) || gxFirst(step + 1), nk = gxNextCue(step, i) ? step : step + 1, nt = nc && gxTxt(nc, nk, gxCues(nk).indexOf(nc)), fin = end && run;
+    if (RS && RS.stop) gxTop({ bg: TH('#0C2036'), ic: `<svg class="lf" viewBox="0 0 24 24" aria-hidden="true">${HOME_IC}</svg>`, w: 'Restez dans votre vallée', n: RS.at, s: 'Arrêtez l’itinéraire ici', nx: `<div class="gx-n"><small>Prévu</small>${gxSign(c, 1)}<b>${esc1(T.n)}</b><em>${fmtMin(liftMin(c.q))}</em></div>` });
+    else gxTop({ bg: c.q ? TH('#0C2036') : RL_COL(c.r.t), ic: c.q ? `<svg class="lf" viewBox="0 0 24 24" aria-hidden="true">${GX_IC[c.q.k] || GX_IC['Télésiège']}</svg>` : GX_ARW[c.side], w: gxWhere(step, i, run), n: T.n, s: c.q ? (c.q.k === 'Navette' ? T.s.replace(/^./, x => x.toUpperCase()) : `${c.q.k}${/descente/.test(c.q.n) ? ', à la descente' : ''} · ${fmtMin(liftMin(c.q))}`) : T.s.replace(/^./, x => x.toUpperCase()),
+      nx: `<div class="gx-n"><small>${nc ? 'Ensuite' : 'Arrivée'}</small>${stp ? `<span class="ps">${MEM_STOP}</span><b class="w">${gp0(C, stp)}</b>` : nc ? `${gxSign(nc, 1)}<b>${esc1(nt.sh)}</b><em>${nc.r ? fmtLen(nc.r.l) : fmtMin(liftMin(nc.q))}</em>` : `<b class="ar">${esc1(String(CUR_ITIN.end))}</b>`}</div>` });
+    box.innerHTML = `${RB ? retRed(RS) : ''}${GX.bk ? `<div class="gx-li bk" role="status"><i aria-hidden="true"><svg viewBox="0 0 24 24">${WAY_IC}</svg></i><span><b>Vous revoilà sur l’itinéraire</b>Le guidage reprend ici.</span></div>` : ''}
       ${c.peps.map(n => { const pp = PP.find(x => x.n === n && x.step === step), m = PEP_META[pp.t]; return `<button type="button" class="gx-pp" data-pp="${esc1(n)}"><span class="pi" style="background:${m.col}">${pepIcon(pp.t)}</span><span><b>${esc1(n)}</b><small>${m.label} · ${c.q ? 'à l’arrivée' : 'sur cette piste'}</small></span><i aria-hidden="true">›</i></button>`; }).join('')}
-      ${RS && !RB ? `<div class="gx-li ${RS.c}"${RS.c ? ' role="alert"' : ''}><i aria-hidden="true"><svg viewBox="0 0 24 24">${RS.c ? '<path d="M12 4 2.8 20h18.4ZM12 10v4.5M12 17.3v.1"/>' : '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'}</svg></i><span><b>${RS.b}</b>${RS.t}${RS.go ? '<button type="button" class="gx-rt">Rentrer par le plus court</button>' : ''}</span></div>` : ''}
-      <div class="gx-n"><small>${nc ? 'Ensuite' : 'Arrivée'}</small>${stp ? `<span class="ps">${MEM_STOP}</span><b class="w">${gp0(C, stp)}</b>` : nc ? `${gxSign(nc, 1)}<b>${esc1(nt.sh)}</b><em>${nc.r ? fmtLen(nc.r.l) : fmtMin(liftMin(nc.q))}</em>` : `<b>${esc1(String(CUR_ITIN.end))}</b>`}</div>
-      <div class="gx-b"><button type="button" class="gx-pv" aria-label="Consigne précédente"${run && !step && !i ? ' disabled' : ''}>${chev(-1)}</button><button type="button" class="gx-nx${RO ? ' out' : ''}"${end && !run ? ' disabled' : ''}>${end && run ? 'Je suis arrivé' : 'Suivant ' + chev(1)}</button></div>`;
-    box.querySelector('.gx-pv').addEventListener('click', gxPrev); box.querySelector('.gx-nx').addEventListener('click', gxNext);
+      ${RS && !RB && !(GX.bk && !RS.c) ? `<div class="gx-li ${RS.c}"${RS.c ? ' role="alert"' : ''}><i aria-hidden="true"><svg viewBox="0 0 24 24">${RS.c ? '<path d="M12 4 2.8 20h18.4ZM12 10v4.5M12 17.3v.1"/>' : '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'}</svg></i><span><b>${RS.b}</b>${RS.t}${RS.go ? `<button type="button" class="gx-rt">Rejoindre ${esc1(RS.rn)}</button>` : ''}</span></div>` : ''}
+      ${fin ? '<button type="button" class="gx-nx gx-lg">Je suis arrivé</button>' : ''}${gxBar(RS, !fin)}`;
+    if (fin) box.querySelector('.gx-lg').addEventListener('click', gxNext);
   }
+  gxWire(box);
   box.querySelectorAll('[data-pp]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openPep(PP.find(x => x.n === b.dataset.pp && x.step === step)); }));
-  { const g = box.querySelector('.gx-rt'), z = box.querySelector('.gx-rs'), lv = RS ? RS.lv : ''; if (g) g.addEventListener('click', () => retWay(schedAt(step))); if (z) z.addEventListener('click', () => $('it-stop').click());
+  { const g = box.querySelector('.gx-rt'), z = box.querySelector('.gx-rs'), lv = RS ? RS.lv : ''; if (g) g.addEventListener('click', () => retGo(RS)); if (z) z.addEventListener('click', () => $('it-stop').click());
     if (lv !== GX.lv && /warn|bad|shut/.test(lv) && navigator.vibrate) try { navigator.vibrate(lv === 'warn' ? 200 : [200, 100, 200]); } catch (e) {} GX.lv = lv; }
 }
+function gxWire(box) {
+  const x = box.querySelector('.gx-x'), n = box.querySelector('.gx-bar .gx-nx'), p = box.querySelector('.gx-pb');
+  if (x) x.addEventListener('click', () => gxRun() ? $('it-stop').click() : $('map-back').click()); if (n) n.addEventListener('click', gxNext); if (p) p.addEventListener('click', () => openPb(p));
+}
+/* ---------- un problème ? (version 688) ----------
+   Mono ne recalcule pas d'itinéraire : il donne la prochaine remontée à rejoindre, le plan officiel y mène, puis le guidage reprend.
+   GX.rj = { why : 'shut' piste fermée, 'lost' pas au bon endroit, 'wrong' erreur de piste détectée ; x : phrase ; me : position ; k, i : consigne où reprendre (k null = arrivée) } */
+function rjNext(k, i) { for (; k < ROUTE.length; k++, i = -1) { const C = gxCues(k); for (let j = i + 1; j < C.length; j++) if (C[j].q) return { k, i: j }; } return { k: null, i: 0 }; }
+function gxPos() { const c = gxCur(), a = gxPrevCue(step, GX.i), z = a && a.r && gxAhead(); return c.m ? (c.pt ? (a.peps.length ? pathMid(a.p) : pathAt(c.R[0].p, 0)) : c.L ? pathAt(c.L.p, c.pre ? 0 : MEM_HANDS.includes(c.L.q.k) ? 1 : .5) : pathAt(c.R[0].p, 0)) : c.q ? pathAt(c.p, 0) : a ? pathAt(a.p, a.r ? 1 - z / a.r.l : 1) : pathAt(c.p, 0); }
+const liftName = q => gxTxt({ q }, step, 0).n, liftThe = q => (GX_LV[q.k] || GX_LV['Télésiège'])[0].replace(/^Prenez /, ''), liftAt = q => { const n = liftName(q); return /^Le /.test(n) ? 'au ' + n.slice(3) : /^Les /.test(n) ? 'aux ' + n.slice(4) : 'à ' + n; };
+function rjGoal() {
+  const R = GX.rj; if (R.k == null) { const C = gxCues(ROUTE.length - 1), c = C[C.length - 1]; return { n: String(CUR_ITIN.end), ic: FLAG_IC, at: pathAt(c.p, 1), end: 1 }; }
+  const c = gxCues(R.k)[R.i]; return { n: liftName(c.q), ic: GX_IC[c.q.k] || GX_IC['Télésiège'], at: pathAt(c.p, 0), q: c.q };
+}
+function rjFrame() { const a = GX.rj.me, b = rjGoal().at; return { lift: { k: 'Départ' }, runs: [{ p: `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${(b[0] + .1).toFixed(1)} ${(b[1] + .1).toFixed(1)}` }] }; }
+function rjOff() { GX.rj = null; GX.bk = 0; }
+function rjOpen(o) {
+  if (collapsed) { collapsed = false; syncHandle(); } GX.full = false; GX.bk = 0; GX.rj = o; clearTimeout(ITREC.arr); $('it-gps').hidden = true; gxMoved(false); setRunLabels(); gxRender();
+  if (GX.voice) try { const T = rjGoal(), u = new SpeechSynthesisUtterance(`${o.x}. Rejoignez ${T.q ? liftThe(T.q) + ' ' : ''}${T.n}.`); u.lang = 'fr-FR'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  requestAnimationFrame(() => { layoutUI(); if (V3.on) { drawTex(); stepFly(); } else fitAnim(padBox(gxBox(), 60)); });
+}
+function rjRender() {
+  const R = GX.rj, T = rjGoal(), box = $('gx'), RS = retState(step, GX.i), map3 = DOM.id === '3v' && !T.end, later = R.k != null && R.why !== 'back' && rjNext(R.k, R.i).k != null;
+  gxTop({ bg: TH('#0C2036'), ic: `<svg class="lf" viewBox="0 0 24 24" aria-hidden="true">${T.ic}</svg>`, w: T.q ? 'Rejoignez ' + liftThe(T.q) : 'Rejoignez l’arrivée', n: T.n, s: esc1(R.x) });
+  const bk = R.why === 'back';
+  box.innerHTML = `${RS && RS.c === 'rd' && !bk ? retRed(RS) : ''}<p class="rj-t">${bk ? 'Cette remontée vous ramène dans votre vallée. Vérifiez son heure de fermeture, puis suivez les panneaux.' : T.end ? 'Suivez les panneaux et des pistes ouvertes, de votre niveau.' : `Suivez les panneaux et des pistes ouvertes, de votre niveau. L’itinéraire reprend ${esc1(liftAt(T.q))}.`}</p>
+    <button type="button" class="gx-nx gx-lg">${T.end ? 'Je suis arrivé' : `Je suis ${esc1(liftAt(T.q))}`}</button>
+    ${map3 ? '<a class="rj-m" href="https://m.itinemap.com/fr/les-3-vallees" target="_blank" rel="noopener">Ouvrir le plan des 3 Vallées</a>' : ''}
+    <div class="rj-l"><button type="button" data-rj="back">Revenir à la consigne</button>${later ? '<button type="button" data-rj="later">Reprendre plus loin</button>' : ''}</div>`;
+  box.querySelector('.gx-lg').addEventListener('click', () => { if (T.end) { rjOff(); return stopItinRec(true); } const C = gxCues(R.k), i = C[R.i - 1] && C[R.i - 1].pre ? R.i - 1 : R.i;
+    { const P = itinPlan(CUR_ITIN).at, km = Math.hypot(R.me[0] - T.at[0], R.me[1] - T.at[1]) * DOM.mpp / 1000, m = P[R.k] - P[step] - (10 + km * 6.5); if (R.k > step + 1 && m > 0) GX.cut = { k: R.k, m: m + (GX.cut && step >= GX.cut.k ? GX.cut.m : 0) }; } /* étapes sautées : temps gagné, estimé */
+    goStep(R.k, false, i); GX.bk = 1; gxRender(); gxSay(); });
+  { const a = box.querySelector('.rj-m'); if (a) a.addEventListener('click', () => { try { navigator.clipboard.writeText(T.n).catch(() => {}); } catch (e) {} accTip(`« ${T.n} » est copié : collez-le dans la recherche du plan.`); }); }
+  box.querySelector('[data-rj=back]').addEventListener('click', () => goStep(step, false, GX.i)); { const l = box.querySelector('[data-rj=later]'); if (l) l.addEventListener('click', () => openPb(l, 'later')); }
+  { const g = box.querySelector('.gx-rt'), z = box.querySelector('.gx-rs'); if (g) g.addEventListener('click', () => retGo(RS)); if (z) z.addEventListener('click', () => $('it-stop').click()); }
+}
+let PB_FROM = null;
+const closePb = () => { const m = $('pb-sheet'); if (m.hidden) return; m.hidden = true; if (PB_FROM && PB_FROM.isConnected) PB_FROM.focus({ preventScroll: true }); };
+function openPb(from, view) {
+  if (from) PB_FROM = from; const b = $('pb-b'), c = gxCur(), q = c.q, a = gxPrevCue(step, GX.i), row = (id, ic, t, s, cl) => `<button type="button" class="pb-r${cl || ''}" data-pbr="${id}"><i aria-hidden="true"><svg viewBox="0 0 24 24">${ic}</svg></i><span><b>${t}</b>${s}</span><em aria-hidden="true">›</em></button>`;
+  const nq = q ? liftName(q) : '', shut = q ? `${liftThe(q).replace(/^./, x => x.toUpperCase())} ${nq} est fermé${/^la /.test(liftThe(q)) ? 'e' : ''}` : c.m ? 'Une piste de la descente est fermée' : `${c.r.n} est fermée`;
+  if (view === 'later') {
+    const L = []; let n = rjNext(GX.rj.k, GX.rj.i); while (n.k != null) { L.push(n); n = rjNext(n.k, n.i); } const P = itinPlan(CUR_ITIN).at;
+    $('pb-t').textContent = 'Reprendre plus loin'; b.innerHTML = `<p class="pb-p">Choisissez la remontée où reprendre l’itinéraire.</p>` + L.map((x, j) => { const y = gxCues(x.k)[x.i].q; return row(j, GX_IC[y.k] || GX_IC['Télésiège'], esc1(liftName(y)), `Étape ${x.k + 1} · prévue vers ${r5(P[x.k])}`, ' sm'); }).join('');
+    b.querySelectorAll('[data-pbr]').forEach(e => e.addEventListener('click', () => { const x = L[+e.dataset.pbr], o = GX.rj; closePb(); rjOpen(Object.assign({}, o, x)); }));
+  } else if (view === 'sos') {
+    const p = gxPos(), al = Math.round(elevAt(p[0], p[1]) / 10) * 10, on = c.m && c.L && !c.pt ? `${c.L.q.k} ${liftName(c.L.q)}` : q ? `${q.k} ${nq}, au départ` : `Piste ${a && a.r ? a.r.n : c.r ? c.r.n : ''}`, nx = c.r && a && a.r && gxAhead() ? `${gxAhead()} m avant ${c.r.n}` : '';
+    $('pb-t').textContent = 'Accident'; b.innerHTML = `<ol class="pb-o"><li><b>Protégez</b>Plantez des skis en croix au-dessus du blessé, bien visibles.</li><li><b>Alertez</b>Appelez le service des pistes, dont le numéro figure sur le plan et le forfait, ou le 112.</li><li><b>Restez sur place</b>Couvrez le blessé, sans le déplacer.</li></ol>
+      <div class="pb-w"><h3>À dire aux secours</h3><p><span>Lieu</span><b>${esc1(on)}${nx ? `<small>${esc1(nx)}</small>` : ''}</b></p><p><span>Altitude</span><b>environ ${al.toLocaleString('fr-FR')} m</b></p><p><span>Balise</span><b>numéro au bord de la piste</b></p></div>
+      <button type="button" class="pb-112">Appeler le 112</button><button type="button" class="pb-bk">Retour</button>`;
+    b.querySelector('.pb-112').addEventListener('click', () => { closePb(); accTip('Maquette : aucun appel n’est lancé.'); }); b.querySelector('.pb-bk').addEventListener('click', () => openPb());
+  } else {
+    const here = q ? { k: step, i: GX.i } : c.pre ? { k: step, i: GX.i + 1 } : null, nx = rjNext(step, GX.i + (c.pre ? 1 : 0));
+    $('pb-t').textContent = 'Un problème ?'; b.innerHTML = row('shut', NO_IC, esc1(shut), 'Voir où reprendre l’itinéraire') + row('lost', WAY_IC, 'Je ne suis pas au bon endroit', 'Voir où reprendre l’itinéraire') + row('sos', TEL_IC, 'Accident', 'Secours, position à donner', ' sos');
+    b.querySelectorAll('[data-pbr]').forEach(e => e.addEventListener('click', () => { const id = e.dataset.pbr; if (id === 'sos') return openPb(null, 'sos'); closePb(); rjOpen(Object.assign({ why: id, x: id === 'shut' ? shut : 'Vous n’êtes plus sur l’itinéraire', me: gxPos() }, id === 'shut' ? nx : here || nx)); }));
+  }
+  $('pb-sheet').hidden = false; b.scrollTop = 0; b.querySelector('button').focus({ preventScroll: true });
+}
+document.querySelectorAll('#pb-sheet [data-pbclose]').forEach(e => e.addEventListener('click', closePb));
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pb-sheet').hidden) { e.stopImmediatePropagation(); closePb(); } }, true);
+/* erreur de piste (simulée) : le GPS voit le skieur sur une piste voisine qui n'est pas dans l'étape */
+function wrongDemo() {
+  let k = step, i = GX.i; const isR = () => { const c = gxCues(k)[i], a = c && c.r && gxPrevCue(k, i); return a && a.r; };
+  for (let n = 0; n < 200 && !isR(); n++) { i++; if (i >= gxCues(k).length) { k = (k + 1) % ROUTE.length; i = 0; } }
+  goStep(k, true, i); const me = gxPos(), own = new Set(ROUTE[k].runs.map(r => r.n)); let best = null;
+  DATA.items.forEach(it => { if (it.t === 'l' || !it.n || own.has(it.n)) return; for (let f = .05; f < 1; f += .1) { const p = pathAt(it.p, f), d = Math.hypot(p[0] - me[0], p[1] - me[1]) * DOM.mpp, z = Math.abs(d - 260) + (elevAt(p[0], p[1]) > elevAt(me[0], me[1]) + 20 ? 400 : 0); if (!best || z < best.z) best = { z, p, n: it.n }; } });
+  if (navigator.vibrate) try { navigator.vibrate([200, 100, 200]); } catch (e) {}
+  rjOpen(Object.assign({ why: 'wrong', x: `Vous êtes sur ${best.n}`, me: best.p }, rjNext(step, GX.i)));
+}
+{ /* glisser le bandeau : consigne précédente ou suivante */
+  const b = $('gx-top'); let x0 = null, y0 = 0, dx = 0; const lim = v => Math.max(-90, Math.min(90, v * .6));
+  b.addEventListener('pointerdown', e => { if (GX.rj || e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) return; x0 = e.clientX; y0 = e.clientY; dx = 0; try { b.setPointerCapture(e.pointerId); } catch (er) {} });
+  b.addEventListener('pointermove', e => { if (x0 === null) return; dx = e.clientX - x0; b.style.transform = Math.abs(dx) > 6 ? `translateX(${lim(dx)}px)` : ''; });
+  const end = () => { if (x0 === null) return; x0 = null; b.style.transform = ''; if (dx > 45) gxPrev(); else if (dx < -45 && !(gxEnd() && gxRun())) gxNext(); };
+  b.addEventListener('pointerup', end); b.addEventListener('pointercancel', () => { x0 = null; b.style.transform = ''; });
+}
 function goCue(k) {
+  rjOff(); gxMoved(false);
   GX.i = k; gxCur(); setRunLabels(); gxRender(); gpsCheck(); gxSay();
   requestAnimationFrame(() => { layoutUI(); fitAnim(padBox(gxBox(), 60), 520, true); if (V3.on) stepFly(); });
 }
-function gxNext() { if ((retState(step, GX.i) || {}).cue) return $('it-stop').click(); if (GX.i < gxCues(step).length - 1) return goCue(GX.i + 1); if (step < ROUTE.length - 1) { goStep(step + 1, false, 0); return gxSay(); } if (gxRun()) stopItinRec(true); }
-function gxPrev() { if (GX.i > 0) return goCue(GX.i - 1); if (step > 0) { goStep(step - 1, false, 99); return gxSay(); } if (!gxRun()) goStep(-1); }
+function gxNext() { if (GX.rj) return; if ((retState(step, GX.i) || {}).cue) return $('it-stop').click(); if (GX.i < gxCues(step).length - 1) return goCue(GX.i + 1); if (step < ROUTE.length - 1) { goStep(step + 1, false, 0); return gxSay(); } if (gxRun()) stopItinRec(true); }
+function gxPrev() { if (GX.rj) return; if (GX.i > 0) return goCue(GX.i - 1); if (step > 0) { goStep(step - 1, false, 99); return gxSay(); } if (!gxRun()) goStep(-1); }
 function setFull(f, then) { if (f === GX.full) return then && then(); animCard(() => { GX.full = f; gxRender(); }); if (then) then(); else if (!f) setTimeout(() => { layoutUI(); if (V3.on) stepFly(); else fitAnim(padBox(gxBox(), 60)); }, 360); }
 /* guidage vocal : lit la consigne affichée avec la voix du téléphone */
 function gxSay() {
   if (!GX.voice || !gxOn() || !('speechSynthesis' in window)) return;
   { const R = retState(step, GX.i); if (R && R.cue) try { const u = new SpeechSynthesisUtterance(`${R.cue.a} ${R.cue.n}, ${R.cue.s}.${R.b ? ` ${R.b}.` : ''}`); u.lang = 'fr-FR'; speechSynthesis.cancel(); speechSynthesis.speak(u); return; } catch (e) { return; } }
   if (gxCur().m) try { const c = gxCur(), nx = gxFirst(step + 1), u = new SpeechSynthesisUtterance(`${(r => r && r.c === 'rd' ? `${r.b}. ${r.t.replace(/&#39;/g, '’')} ` : '')(retState(step, GX.i))}${memTitle(c)}. ${c.R.map(x => `${x.side === 'g' ? 'À gauche, ' : x.side === 'd' ? 'À droite, ' : ''}${x.r.n}, ${fmtLen(x.r.l).replace(/ m$/, ' mètres').replace(/km$/, 'kilomètres')}`).join('. ')}. ${c.stop ? 'Puis arrêt' + (c.stop.pep ? ', ' + c.stop.pep : ' à l’entrée ' + deN(c.stop.n)) : nx && nx.q ? 'Puis ' + nx.q.k.toLowerCase() + ' ' + gxTxt(nx, step + 1, 0).n : 'Puis arrivée'}.`); u.lang = 'fr-FR'; speechSynthesis.cancel(); speechSynthesis.speak(u); return; } catch (e) { return; }
+  { const R = retState(step, GX.i); if (R && R.stop) try { const u = new SpeechSynthesisUtterance(`Restez dans votre vallée, ${R.at}. ${R.t.replace(/&#39;/g, '’')}`); u.lang = 'fr-FR'; speechSynthesis.cancel(); speechSynthesis.speak(u); return; } catch (e) { return; } }
   try { const c = gxCur(), T = gxTxt(c, step, GX.i), d = gxRun() ? gxAhead() : 0, u = new SpeechSynthesisUtterance(`${c.r && d ? `Dans ${d} mètres, ` : ''}${T.a} ${c.r && c.side !== 's' ? 'sur ' : ''}${T.n}.${(r => r ? ` ${r.b}. ${r.t.replace(/&#39;/g, '’').replace(/\.$/, '')}.` : '')(retState(step, GX.i))}`); u.lang = 'fr-FR'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
 $('gx-snd').addEventListener('click', () => { GX.voice = !GX.voice; $('gx-snd').setAttribute('aria-pressed', String(GX.voice)); accTip(GX.voice ? 'Guidage vocal activé' : 'Guidage vocal coupé'); if (GX.voice) gxSay(); else try { speechSynthesis.cancel(); } catch (e) {} });
@@ -4994,7 +5158,7 @@ function setCollapsed(c) {
     if (V3.on) { if (mode === 'route' && step < 0) goDefault(); else stepFly(); }
   }, 300);
 }
-$('handle').addEventListener('click', () => { if (gxOn() && !collapsed) return setFull(!GX.full); setCollapsed(!collapsed); });
+$('handle').addEventListener('click', () => { if (GX.rj && !collapsed) return; if (gxOn() && !collapsed) return setFull(!GX.full); setCollapsed(!collapsed); });
 $('compass').addEventListener('click', () => {
   const ga = goodAngle(), off = angDiff(V3.cam.th, ga.th) > 4 || Math.abs(V3.cam.ph - ga.ph) > 4;
   const t = off ? ga : (V3.base || ga), cur = V3.cam.th; V3.manual = false; if (!off) V3.rot = false;
@@ -5005,12 +5169,12 @@ $('mini-title').addEventListener('click', () => setCollapsed(false));
 /* encart des étapes : un appui sur la bande du haut ou sur l’encart réduit l’ouvre / le ferme ; glisser vers le bas le réduit, vers le haut l’agrandit */
 $('card-mini').addEventListener('click', e => { if (e.target.closest('#mini-nav') || e.target.closest('#mini-title')) return; if (collapsed) setCollapsed(false); });
 { const card = $('card'); let y0 = null, dy = 0, drag = false;
-  card.addEventListener('pointerdown', e => { if (e.target.closest('input, .free-cta, #it-go, #it-stop, .gx-b, .gx-tl') || (l => l && l.scrollHeight > l.clientHeight + 2)(e.target.closest('.gx-l')) || (e.pointerType === 'mouse' && e.button !== 0)) return; y0 = e.clientY; dy = 0; drag = false; });
+  card.addEventListener('pointerdown', e => { if (e.target.closest('input, .free-cta, #it-go, #it-stop, .gx-bar, .gx-lg, .gx-tl') || (l => l && l.scrollHeight > l.clientHeight + 2)(e.target.closest('.gx-l')) || (e.pointerType === 'mouse' && e.button !== 0)) return; y0 = e.clientY; dy = 0; drag = false; });
   card.addEventListener('pointermove', e => { if (y0 === null) return; dy = e.clientY - y0;
     if (!drag && Math.abs(dy) > 12) { drag = true; card.classList.add('dragging'); try { card.setPointerCapture(e.pointerId); } catch (er) {} }
     if (drag) { const v = collapsed ? (dy < 0 ? dy * 0.5 : dy * 0.15) : (dy > 0 ? dy * 0.85 : dy * 0.15); card.style.transform = `translateY(${Math.max(-60, Math.min(140, v))}px)`; } });
   const end = () => { if (y0 === null) return; y0 = null; card.classList.remove('dragging'); card.style.transform = '';
-    if (!drag) return; if (gxOn() && GX.full && dy > 45) return setFull(false); if (gxOn() && !collapsed && !GX.full && dy < -30) return setFull(true); if (!collapsed && dy > 45) setCollapsed(true); else if (collapsed && dy < -30) setCollapsed(false); };
+    if (!drag) return; if (gxOn() && GX.full && dy > 45) return setFull(false); if (GX.rj && !collapsed && dy < 0) return; if (gxOn() && !collapsed && !GX.full && dy < -30) return setFull(true); if (!collapsed && dy > 45) setCollapsed(true); else if (collapsed && dy < -30) setCollapsed(false); };
   card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
   card.addEventListener('click', e => { if (drag) { e.stopPropagation(); e.preventDefault(); drag = false; } }, true);
   card.addEventListener('click', e => { if (collapsed && !e.target.closest('button, a, input, [role="button"]')) setCollapsed(false); }); }
@@ -5147,16 +5311,16 @@ function paintTex(ctx, x0, y0, span, px, sp) {
     const im = $('relief'), k = im.naturalWidth / 2048; ctx.drawImage(im, x0 * k, y0 * k, span * k, span * k, 0, 0, px, px);
   }
   ctx.setTransform(S, 0, 0, S, -x0 * S, -y0 * S); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  paintOSM(ctx, f);
+  const lite = gxOn() && gxRun() && !GX.rj; if (lite) ctx.globalAlpha = .55; paintOSM(ctx, f, lite);
   const line = (d, color, w, dash) => { ctx.strokeStyle = color; ctx.lineWidth = w * f; ctx.setLineDash(dash ? dash.map(v => v * f) : []); ctx.stroke(typeof d === 'string' ? new Path2D(d) : d); };
-  ctx.globalAlpha = mode === 'route' ? 0.75 : 1;
+  ctx.globalAlpha = lite ? 0.3 : mode === 'route' ? 0.75 : 1;
   ['h', 'v', 'b', 'r', 'n'].forEach(t => {
     if ($('g-' + t).style.display === 'none') return;
     DATA.items.forEach(it => { if (it.t === t) line(it.p2 || (it.p2 = new Path2D(it.p)), COL(t), 1.6, t === 'h' ? [4, 5] : null); });
   });
   if ($('g-l').style.display !== 'none') DATA.items.forEach(it => { if (it.t === 'l') line(it.p2 || (it.p2 = new Path2D(it.p)), '#44546A', 1.0); });
   ctx.globalAlpha = 1;
-  if (sp) { const kv = S / sp; ctx.setTransform(kv, 0, 0, kv, 0, 0); ctx.setLineDash([]); const M = camMats().M, sx = (x, y) => { const p = [x - 1024, Hw(elevAt(x, y)), y - 1024], X = M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12], W = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15]; return X / W; };
+  if (sp && !(lite && !GX.moved)) { const kv = S / sp; /* noms des autres pistes : seulement si l'on déplace la carte */ ctx.setTransform(kv, 0, 0, kv, 0, 0); ctx.setLineDash([]); const M = camMats().M, sx = (x, y) => { const p = [x - 1024, Hw(elevAt(x, y)), y - 1024], X = M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12], W = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15]; return X / W; };
     const mx = x0 + span / 2, my = y0 + span / 2, gx = sx(mx + 1, my) - sx(mx, my), gz = sx(mx, my + 1) - sx(mx, my);
     drawLabels(ctx, span * sp, span * sp, -x0 * sp, -y0 * sp, sp, false, sg => sx(sg.x1, sg.y1) >= sx(sg.x0, sg.y0), Math.atan2(gz, gx)); }
 }
@@ -5206,17 +5370,22 @@ function drawRoute3(M, eye, Wc, Hc, dpr) {
   if (mode !== 'route' || !ROUTE.length) return;
   const pr = q => { const X = M[0] * q[0] + M[4] * q[1] + M[8] * q[2] + M[12], Y = M[1] * q[0] + M[5] * q[1] + M[9] * q[2] + M[13], Wv = M[3] * q[0] + M[7] * q[1] + M[11] * q[2] + M[15]; return Wv > 1 ? [(X / Wv * 0.5 + 0.5) * Wc, (-Y / Wv * 0.5 + 0.5) * Hc] : null; };
   const hidden = q => { for (let t = 0.04; t < 1; t += 0.04) { const x = q[0] + (eye[0] - q[0]) * t, y = q[1] + (eye[1] - q[1]) * t, z = q[2] + (eye[2] - q[2]) * t; if (x < -1024 || x > 1024 || z < -1024 || z > 1024) return false; if (Hw(elevAt(x + 1024, z + 1024)) > y + 1.5) return true; } return false; };
-  const ks = step < 0 ? ROUTE.map((_, k) => k) : [step + 1, step].filter(k => k >= 0 && k < ROUTE.length);
+  const HD = gxHead(), hc = HD && gxCur(), lastRun = HD && !gxNextCue(step, GX.i); let ri = -1;
+  const RJ = GX.rj, tk = HD ? 1.6 : 1.15; /* le tracé à suivre est plus épais au guidage (version 688) */
+  const ks = RJ ? (RJ.k == null ? [] : [RJ.k]) : HD ? (lastRun ? [step + 1, step].filter(k => k < ROUTE.length) : [step]) : step < 0 ? ROUTE.map((_, k) => k) : [step + 1, step].filter(k => k >= 0 && k < ROUTE.length);
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   const stroke = (P, w, col, dash, alpha) => { ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); let pen = false; P.forEach(p => { if (!p) { pen = false; return; } if (pen) ctx.lineTo(p[0], p[1]); else { ctx.moveTo(p[0], p[1]); pen = true; } }); ctx.stroke(); };
+  if (HD && HD.fork) stroke(HD.fork.p.map(pr), 5.5, RL_COL(HD.fork.t), null, .85); /* suite de la piste que l'on quitte */
   ks.forEach(k => {
-    const cur = step < 0 || k === step, big = step >= 0 && k === step;
+    const cur = step < 0 || k === step || !!RJ, big = step >= 0 && (k === step || !!RJ);
     stepW3(ROUTE[k]).forEach(l => {
+      if (RJ && l.k === 'run') return;
+      if (HD && big) { if (l.k !== 'run') return; ri++; if (ri < hc.ri - 1) return; }
       const S = l.p.map(pr), occ = big && l.k === 'run' ? l.p.map((q, i) => i % 2 ? null : hidden(q)) : null;
       if (occ) for (let i = 1; i < occ.length; i += 2) occ[i] = occ[i - 1];
       const part = vis => S.map((p, i) => (!occ || occ[i] === vis) ? p : null);
       if (l.k === 'run') {
-        if (big) { stroke(part(false), 9, '#fff', null, 1); stroke(part(false), 5.5, '#FF8A00', null, 1); stroke(part(true), 7, '#fff', [7, 6], 0.85); stroke(part(true), 4.5, '#FF8A00', [7, 6], 1); }
+        if (big) { const da = [7 * tk, 6 * tk]; stroke(part(false), 9 * tk, '#fff', null, 1); stroke(part(false), 5.8 * tk, '#FF8A00', null, 1); stroke(part(true), 7 * tk, '#fff', da, 0.85); stroke(part(true), 4.5 * tk, '#FF8A00', da, 1); }
         else stroke(S, cur ? 3 : 2.5, '#FF8A00', null, cur ? 1 : 0.8);
       } else if (l.k === 'lift') { if (big) stroke(S, 8, '#fff', [0.1, 9], 1); stroke(S, big ? 5 : 3, '#FF8A00', [0.1, big ? 9 : 7], cur ? 1 : 0.8); }
       else { stroke(S, big ? 3 : 2, '#0E2A47', [8, 6], cur ? 1 : 0.8); }
@@ -5247,12 +5416,13 @@ function render3d() {
   const Wc = cv.clientWidth, Hc = cv.clientHeight;
   drawRoute3(M, eye, Wc, Hc, dpr);
   { const cp = $('compass'); const ga = V3.on ? goodAngle() : null, off = ga && (angDiff(V3.cam.th, ga.th) > 4 || Math.abs(V3.cam.ph - ga.ph) > 4);
-    const hid = !(V3.on && (off || (V3.rot && mode === 'route'))); if (cp.hidden !== hid) { cp.hidden = hid; layoutUI(); } cp.classList.toggle('off', !!off);
+    const hid = !(V3.on && (off || (V3.rot && mode === 'route' && !gxOn()))); if (cp.hidden !== hid) { cp.hidden = hid; layoutUI(); } cp.classList.toggle('off', !!off);
     if (!cp.hidden) { const c = V3.cam, pr = (x, z) => { const y = Hw(elevAt(x + 1024, z + 1024)), X = M[0] * x + M[4] * y + M[8] * z + M[12], Y = M[1] * x + M[5] * y + M[9] * z + M[13], Wv = M[3] * x + M[7] * y + M[11] * z + M[15]; return [X / Wv * Wc, -Y / Wv * Hc]; };
       const a = pr(c.tx, c.tz), b = pr(c.tx, c.tz - 60); cp.style.setProperty('--n', (Math.atan2(b[0] - a[0], -(b[1] - a[1])) * 180 / Math.PI).toFixed(1) + 'deg'); } }
+  const HDm = gxHead(), HDl = HDm && !gxNextCue(step, GX.i);
   ROUTE.forEach((st, k) => {
     const p = st.w3, x = M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12], y = M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13], wv = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15];
-    const show = mode === 'route' && wv > 0 && (step < 0 || k === step || k === step + 1);
+    const show = mode === 'route' && wv > 0 && (step < 0 || k === step || k === step + 1) && !(HDm && (k === step || !HDl));
     st.el3.style.display = show ? '' : 'none';
     if (show) st.el3.style.transform = `translate(${(x / wv * 0.5 + 0.5) * Wc}px,${(-y / wv * 0.5 + 0.5) * Hc}px)`;
     st.el3.classList.toggle('cur', k === step); st.el3.classList.toggle('nxt', k === step + 1);
@@ -5265,11 +5435,12 @@ function render3d() {
     if (wv > 0 && o.jct) { const q = [o.x + o.dx - 1024, Hw(elevAt(o.x + o.dx, o.y + o.dy)) + 4, o.y + o.dy - 1024], x2 = M[0] * q[0] + M[4] * q[1] + M[8] * q[2] + M[12], y2 = M[1] * q[0] + M[5] * q[1] + M[9] * q[2] + M[13], w2 = M[3] * q[0] + M[7] * q[1] + M[11] * q[2] + M[15];
       if (w2 > 0) o.el3.style.setProperty('--ja', Math.atan2(-(y2 / w2) * Hc + (y / wv) * Hc, (x2 / w2) * Wc - (x / wv) * Wc) + 'rad'); }
   });
+  const lbTop = gxOn() ? layoutUI().top + 14 : -40; /* noms de lieux : jamais sous le bandeau */
   LABELS.forEach(l => {
     if (!l.w3) l.w3 = [l.x - 1024, Hw(elevAt(l.x, l.y)) + 6, l.y - 1024];
     const p = l.w3, x = M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12], y = M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13], wv = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15];
     const sx = (x / wv * 0.5 + 0.5) * Wc, sy = (-y / wv * 0.5 + 0.5) * Hc;
-    const show = wv > 0 && sx > -80 && sx < Wc + 80 && sy > -40 && sy < Hc + 40;
+    const show = wv > 0 && sx > -80 && sx < Wc + 80 && sy > lbTop && sy < Hc + 40;
     l.el3.style.display = show ? '' : 'none';
     if (show) { l.el3.style.transform = `translate(${sx}px,${sy}px) ${lblShift(l)}`; l.el3.style.opacity = wv > V3.cam.dist * 2.4 ? 0.55 : 1; }
   });
@@ -5383,7 +5554,33 @@ function frame3(st, th, ph) {
   Object.assign(V3.cam, save);
   return { tx, tz, dist };
 }
+/* recadre la vue du skieur pour qu'il reste visible entre la barre du haut et la feuille, quelle que soit sa hauteur */
+function hdFit(h) {
+  const sv = { ...V3.cam }, cv = $('gl'), Wc = cv.clientWidth, Hc = cv.clientHeight, ar = layoutUI(), mx = h.me[0] - 1024, mz = h.me[1] - 1024, q = [mx, Hw(elevAt(h.me[0], h.me[1])) + 4, mz]; let o = null;
+  for (let f = 1; f > -.05; f -= .1) { o = { tx: mx + (h.tx - mx) * f, tz: mz + (h.tz - mz) * f, dist: h.dist, th: h.th, ph: h.ph }; Object.assign(V3.cam, o); const M = camMats().M, w = M[3] * q[0] + M[7] * q[1] + M[11] * q[2] + M[15], x = ((M[0] * q[0] + M[4] * q[1] + M[8] * q[2] + M[12]) / w * .5 + .5) * Wc, y = (-(M[1] * q[0] + M[5] * q[1] + M[9] * q[2] + M[13]) / w * .5 + .5) * Hc;
+    if (x > 44 && x < Wc - 92 && y > ar.top + 12 && y < ar.bottom - 78) break; }
+  Object.assign(V3.cam, sv); return o;
+}
+/* vue du skieur (version 687) : sur une piste, caméra derrière lui, dans le sens de la descente ; sur une remontée ou « À retenir », vue d'ensemble */
+function gxHead() {
+  if (!gxOn() || !gxRun() || GX.rj) return null; const c = gxCur(); if (!c.r || (retState(step, GX.i) || {}).cue) return null; if (c.hd) return c.hd;
+  const a = gxPrevCue(step, GX.i), nrm = q => { const l = Math.hypot(q[0], q[1]) || 1; return [q[0] / l, q[1] / l]; }, L = c.r.l, f = a && a.r ? 1 - gxAhead() / a.r.l : 1, me = a ? pathAt(a.p, Math.max(0, f)) : pathAt(c.p, 0);
+  let v = nrm((p => [p[0] - pathAt(c.p, 0)[0], p[1] - pathAt(c.p, 0)[1]])(pathAt(c.p, Math.min(1, 200 / L)))), u = v, arr = v, fork = null;
+  if (a) { const t = turnAt(a.r || { p: a.p, t: 'l', n: a.q.n }, c.r); u = t.ref; v = t.out; arr = t.arr; if (t.fork && c.side !== 's') { fork = []; let n = 0; t.fork.some((q, i) => { if (i) n += Math.hypot(q[0] - t.fork[i - 1][0], q[1] - t.fork[i - 1][1]); fork.push(q); return n > 40; }); fork = { t: a.r.t, p: fork.map(q => [q[0] - 1024, Hw(elevAt(q[0], q[1])) + 2, q[1] - 1024]) }; } }
+  /* le haut de l'écran = là où regarde le skieur ; si la piste quittée tourne, on suit sa suite, pour que la piste à prendre reste du côté de la flèche */
+  const crs = (m, n) => m[0] * n[1] - m[1] * n[0], w = crs(arr, v) * crs(u, v) > 0 ? arr : u, sharp = Math.abs(Math.atan2(crs(w, v), w[0] * v[0] + w[1] * v[1])) * 180 / Math.PI; let d = [w[0] + v[0] * .35, w[1] + v[1] * .35]; d = nrm(d);
+  const dist = Math.max(250, Math.min(380, 215 + L / 9)), th = Math.atan2(-d[0], -d[1]) * 180 / Math.PI, tx = me[0] - 1024 + (d[0] * .1 + v[0] * .13) * dist, tz = me[1] - 1024 + (d[1] * .1 + v[1] * .13) * dist;
+  /* le relief ne doit pas cacher le skieur ni le début de la piste : on relève la caméra au besoin */
+  const P = [me]; for (let i = 0; i <= 8; i++) P.push(pathAt(c.p, Math.min(1, i * 60 / L))); let best = null;
+  /* plus la piste plonge devant soi, plus la caméra monte, sinon le tracé s'écrase */
+  const q0 = pathAt(c.p, 0), q1 = pathAt(c.p, Math.min(1, 450 / L)), run = (q1[0] - q0[0]) * d[0] + (q1[1] - q0[1]) * d[1], dive = Math.atan2(Hw(elevAt(q0[0], q0[1])) - Hw(elevAt(q1[0], q1[1])), Math.max(4, Math.abs(run))) * 180 / Math.PI, top = Math.max(24, Math.min(58 - Math.max(0, sharp - 60) * .2, 60 - Math.max(0, dive) * .8));
+  for (const ph of [top, top - 6, top - 12, top - 18, top - 24].map(x => Math.max(18, x))) { const r = ph * Math.PI / 180, ty = Hw(elevAt(tx + 1024, tz + 1024)), e = [tx - d[0] * dist * Math.sin(r), ty + dist * Math.cos(r), tz - d[1] * dist * Math.sin(r)]; let ok = 0;
+    P.forEach(p => { const q = [p[0] - 1024, Hw(elevAt(p[0], p[1])) + 3, p[1] - 1024]; let vis = 1; for (let t = .04; t < 1; t += .04) { const x = q[0] + (e[0] - q[0]) * t, y = q[1] + (e[1] - q[1]) * t, z = q[2] + (e[2] - q[2]) * t; if (x < -1024 || x > 1024 || z < -1024 || z > 1024) break; if (Hw(elevAt(x + 1024, z + 1024)) > y + 1) { vis = 0; break; } } ok += vis; });
+    const sc = ok / P.length; if (!best || sc > best.sc + .05) best = { ph, sc }; if (sc >= .9) break; }
+  return (c.hd = { th, ph: best.ph, tx, tz, dist, u, v, arr, fork, me, sc: best.sc });
+}
 function goodAngle() {
+  { const h = gxHead(); if (h) return { th: h.th, ph: h.ph }; }
   if (mode === 'route' && step >= 0 && ROUTE.length) { const v = stepView(step); return { th: v.th, ph: v.ph }; }
   return V3.base || { th: DEFAULT_CAM.th, ph: DEFAULT_CAM.ph };
 }
@@ -5391,6 +5588,8 @@ const angDiff = (a, b) => Math.abs((((a - b) % 360) + 540) % 360 - 180);
 function stepFly(opts) {
   V3.manual = false;
   if (mode !== 'route' || step < 0) { V3.rot = false; return flyTo(viewBox(), opts); }
+  gxMoved(false);
+  { const h = gxHead(); if (h) { V3.rot = true; return flyTo(viewBox(), Object.assign({}, opts, matchMedia('(prefers-reduced-motion: reduce)').matches ? { instant: true } : null, hdFit(h))); } }
   const v = stepView(step), cur = V3.cam.th, th = cur + ((((v.th - cur) % 360) + 540) % 360 - 180);
   V3.rot = Math.abs(v.th - (V3.base ? V3.base.th : v.th)) > 1;
   const f = frame3(gxFrame(), th, v.ph); f.dist = Math.max(f.dist, 380); if (!opts || !opts.instant) { const d0 = V3.cam.dist; if (d0 >= f.dist && d0 <= f.dist * 1.3) f.dist = d0; }
@@ -5419,7 +5618,7 @@ function bind3d() {
   cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); V3.anim = null; g = null; });
   cv.addEventListener('pointermove', e => {
     if (!pts.has(e.pointerId)) return;
-    const prev = pts.get(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const prev = pts.get(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); gxMoved(true);
     if (pts.size === 1) {
       const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
       if (e.buttons === 2 || e.shiftKey || e.ctrlKey) { V3.cam.th -= dx * 0.3; V3.cam.ph -= dy * 0.25; V3.manual = true; } else pan(dx, dy);
@@ -5433,7 +5632,7 @@ function bind3d() {
   const up = e => { pts.delete(e.pointerId); g = null; };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('contextmenu', e => e.preventDefault());
-  cv.addEventListener('wheel', e => { e.preventDefault(); V3.cam.dist *= Math.exp(e.deltaY * 0.0015); clampT(); req3d(); }, { passive: false });
+  cv.addEventListener('wheel', e => { e.preventDefault(); gxMoved(true); V3.cam.dist *= Math.exp(e.deltaY * 0.0015); clampT(); req3d(); }, { passive: false });
   V3.zoom = f => { V3.cam.dist /= f; clampT(); req3d(); };
 }
 function viewBox() { return mode === 'route' ? (step < 0 ? padBox(ROUTE_BOX, 30) : padBox(ROUTE[step].box, 60)) : HOME; }
@@ -8770,6 +8969,7 @@ function buildAccount() {
       ${tog('Mono Shop', 'Masquée pour le lancement : accessoires à commander dans Mon séjour', 'shop')}
       ${row('Notification du soir', 'Simuler le rappel de 19 h pour demain', '', 'eve')}
       ${row('Alerte de retour', 'Voir un exemple sur l’écran verrouillé', '', 'lock')}
+      ${row('Erreur de piste', 'Simuler un skieur qui quitte l’itinéraire en cours', '', 'wrong')}
       ${row('Rythme simulé', PACE_OPTS.find(o => o.id === ACC_PREFS.pace).name + ' · pour tester les alertes d’horaire', 'Modifier', 'pace')}
       ${row('Réinitialiser des badges', demoReset().length ? `${demoReset().length} badges à redébloquer à la prochaine sortie` : 'Pour revoir l’animation de déblocage', '', 'demo-reset')}
     </div></div>
@@ -8786,6 +8986,7 @@ function buildAccount() {
     if (b.dataset.id === 'wx') return openWx();
     if (b.dataset.id === 'eve') return eveningNotif();
     if (b.dataset.id === 'lock') return lockDemo();
+    if (b.dataset.id === 'wrong') { if (!ITREC.t0) return accToast('Démarrez d’abord un itinéraire, puis revenez ici.'); resumeItin(); return setTimeout(wrongDemo, 700); }
     if (b.dataset.id === 'lang') return openChoice('Langue', 'Choisissez la langue de l’application.', LANG_OPTS, 'lang', o => accToast(`Langue : ${o.name}.`));
     if (ED_DEFS[b.dataset.id]) return openEdit(b.dataset.id);
     if (b.dataset.id === 'plan' && PLAN_ST.cur === 'free' && !(PLAN_ST.owned || []).length) return openPaywall(xdom(), null, () => refreshAccount());
@@ -9013,12 +9214,13 @@ function fillHowto() {
         <div class="hx"><span class="hx-l">${ic('Télécabine')}Rhodos</span><span class="hx-t">Rejoignez <b>le bas</b> de la télécabine <b>Rhodos</b></span></div>
       </div>
       <p class="howto-note">Vous ne descendez <strong>pas chaque piste en entier</strong> : vous changez de piste aux intersections, dans la direction de la flèche. Sa couleur est celle de la piste.</p>
-      <p class="howto-note">Pendant la remontée, Mono affiche <strong>toute la descente à retenir</strong>. Si elle compte plus de ${MEM_MAX} pistes, un arrêt est prévu en chemin pour regarder la suite.</p>`;
+      <p class="howto-note">Pendant la remontée, Mono affiche <strong>toute la descente à retenir</strong>. Si elle compte plus de ${MEM_MAX} pistes, un arrêt est prévu en chemin pour regarder la suite.</p>
+      <p class="howto-note">Pour revoir la consigne d’avant, <strong>glissez le bandeau du haut vers la droite</strong>.</p>`;
   });
 }
 fillHowto();
 function seenHowto() { try { return localStorage.getItem(HOWTO_KEY) === '1'; } catch (e) { return false; } }
-function launchItin() { startItinRec(); GX.full = false; goStep(0, false, 0); { const b = $('gx').querySelector('.gx-nx'); if (b) b.focus({ preventScroll: true }); } }
+function launchItin() { GX.cut = null; startItinRec(); GX.full = false; goStep(0, false, 0); { const b = $('gx').querySelector('.gx-nx'); if (b) b.focus({ preventScroll: true }); } }
 $('howto-ok').addEventListener('click', () => { try { localStorage.setItem(HOWTO_KEY, '1'); } catch (e) {} $('howto-modal').hidden = true; launchItin(); });
 $('safe-ok').addEventListener('click', goItin); /* version 671 : plus de fenêtre « Comment lire une étape » au départ, elle reste dans l’aide */
 document.querySelectorAll('#safe-modal [data-sfclose]').forEach(e => e.addEventListener('click', closeSafe));
@@ -9026,7 +9228,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeSafe(); });
 /* simulation du GPS : arrivée détectée quand on atteint la dernière étape */
 function gpsCheck() {
   clearTimeout(ITREC.arr);
-  if (!ITREC.t0 || mode !== 'route' || step !== ROUTE.length - 1 || !gxEnd()) { $('it-gps').hidden = true; return; }
+  if (!ITREC.t0 || GX.rj || mode !== 'route' || step !== ROUTE.length - 1 || !gxEnd()) { $('it-gps').hidden = true; return; }
   $('it-gps').textContent = 'GPS : arrivée en vue, fin automatique de l’itinéraire…'; $('it-gps').hidden = false;
   ITREC.arr = setTimeout(() => { if (ITREC.t0 && step === ROUTE.length - 1 && gxEnd()) { accTip('Arrivée détectée par le GPS'); stopItinRec(true); } }, 7000);
 }
@@ -9132,6 +9334,7 @@ $('it-stop').addEventListener('click', () => {
   { const R = gxOn() ? retState(step, GX.i) : null, y = !!R && !!(R.stop || R.cue), a = $('it-yes'), b = $('it-keep'); $('it-title').textContent = y ? 'Terminer l’itinéraire ?' : 'Interrompre l’itinéraire ?'; a.textContent = y ? 'Terminer l’itinéraire' : 'Interrompre l’itinéraire'; b.textContent = y ? (R.cue ? 'Revenir au guidage' : 'Continuer quand même') : 'Continuer l’itinéraire'; a.classList.toggle('out', !y); b.classList.toggle('sec', y); a.style.order = y ? -1 : '';
     $('it-modal').hidden = false; (y ? a : b).focus({ preventScroll: true }); }
 });
+$('it-leave').addEventListener('click', () => { $('it-modal').hidden = true; $('map-back').click(); });
 $('it-yes').addEventListener('click', () => { $('it-modal').hidden = true; stopItinRec(false); });
 document.querySelectorAll('#it-modal [data-itclose]').forEach(e => e.addEventListener('click', closeItModal));
 addEventListener('keydown', e => { if (e.key === 'Escape') closeItModal(); });
@@ -9441,7 +9644,7 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     if (window.visualViewport) visualViewport.addEventListener('resize', tick);
     /* ligne de diagnostic en bas de Mon compte */
     setInterval(function(){ var e = document.querySelector('.acc-ver'); if (!e || !e.offsetParent) return; var d = e.querySelector('i') || e.appendChild(document.createElement('i')), v = window.visualViewport, ph = document.getElementById('phone').getBoundingClientRect();
-      var x = 'Web app v14 · barre ' + (document.querySelector('.wa-tint') ? hex(document.querySelector('.wa-tint').style.backgroundColor) : 'non') + ' · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
+      var x = 'Web app v15 · barre ' + (document.querySelector('.wa-tint') ? hex(document.querySelector('.wa-tint').style.backgroundColor) : 'non') + ' · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
       d.style.cssText = 'display:block;font-style:normal;font-size:11px;margin-top:6px'; if (d.textContent !== x) d.textContent = x; }, 700);
   }
   /* couleur moyenne du haut d'une photo (ciel), calculée une fois par photo */
