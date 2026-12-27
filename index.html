@@ -9884,7 +9884,11 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
 <script id="webapp-js">
 (function(){
   if ('serviceWorker' in navigator && window.isSecureContext) {
-    addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+    /* v21 : nouvelle version installée dès qu'elle est en ligne ; la page se recharge seule tant qu'on n'a rien touché, ou quand on quitte l'app */
+    var had = !!navigator.serviceWorker.controller, fresh = false, used = false, swap = function(){ if (!fresh) return; fresh = false; location.reload(); };
+    navigator.serviceWorker.addEventListener('controllerchange', function(){ if (!had) { had = true; return; } fresh = true; if (document.hidden || !used) swap(); });
+    addEventListener('pointerdown', function(){ used = true; }, true);
+    addEventListener('load', function(){ navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function(g){ document.addEventListener('visibilitychange', function(){ if (document.hidden) swap(); else { used = false; g.update().catch(function(){}); } }); }).catch(function(){}); });
   }
   var standalone = navigator.standalone === true || (matchMedia && matchMedia('(display-mode: standalone)').matches);
   /* zone de la barre d'accueil : même couleur que le bas de l'écran affiché */
@@ -9920,7 +9924,7 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     if (window.visualViewport) visualViewport.addEventListener('resize', tick);
     /* ligne de diagnostic en bas de Mon compte */
     setInterval(function(){ var e = document.querySelector('.acc-ver'); if (!e || !e.offsetParent) return; var d = e.querySelector('i') || e.appendChild(document.createElement('i')), v = window.visualViewport, ph = document.getElementById('phone').getBoundingClientRect();
-      var x = 'Web app v20 · barre ' + (document.querySelector('.wa-tint') ? hex(document.querySelector('.wa-tint').style.backgroundColor) : 'non') + ' · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
+      var x = 'Web app v21 · barre ' + (document.querySelector('.wa-tint') ? hex(document.querySelector('.wa-tint').style.backgroundColor) : 'non') + ' · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
       d.style.cssText = 'display:block;font-style:normal;font-size:11px;margin-top:6px'; if (d.textContent !== x) d.textContent = x; }, 700);
   }
   /* couleur moyenne du haut d'une photo (ciel), calculée une fois par photo */
