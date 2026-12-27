@@ -3493,6 +3493,12 @@ button.pl-od { cursor: pointer; }
 .gx-top .gx-n b { white-space: normal; line-height: 1.2; text-wrap: balance; } @media (max-width: 374px) { .gx-top .gx-n { gap: 9px; font-size: 15px; } .gx-top .gx-n small { font-size: 13px; } .gx-top .gx-n em { font-size: 14px; } }
 #phone .gx-eta.rdt { color: #B3261E; } .gx-eta.no { display: none !important; } .gx-eta.no + small { margin: 0; font-size: 16px; font-weight: 600; color: #0C2036; }
 #card.gd.compact #gx .gx-li.rd { display: grid !important; margin-bottom: 12px !important; } #card.gd.compact #gx .gx-li.rd button { display: none !important; }
+/* Mon séjour : Démarrer visible sans défiler (version 691) */
+#sej .dv-cta + .dv-m { margin-top: 6px; } @media (max-width: 374px) { #sej .dcard:not(.todo) .dv-n { font-size: 27px !important; } #sej .dcard:not(.todo) .dv-n.lg { font-size: 22.5px !important; } }
+#sej .dcard .dv-run { background: none !important; padding: 0 !important; color: #AB5423 !important; }
+/* Mon séjour : aujourd’hui toujours en cuivre, même après une sortie (version 693) */
+.s2-rib .rb.now.done:not(.sel) span { background: #B65B26 !important; border-color: rgba(255,255,255,.85) !important; color: #fff !important; }
+#sej .dc-b.dv-ag { width: 100%; margin-top: 16px; background: #E6E1D6 !important; border: 0 !important; color: #0C2036 !important; } #sej .dv-okt.dv-int { color: #AB5423 !important; }
 </style>
 
 <div class="phone" id="phone">
@@ -6261,8 +6267,10 @@ function dayPick(d, iso) {
 }
 /* demain a toujours une proposition de Mono, même sans plan enregistré */
 function dayEntry(d, iso) { const p = dayPick(d, iso); if (p || iso !== tomIso() || (SEJ.none || {})[iso]) return p; const it = sejCands(d)[0]; return it ? { it, by: 'mono', fb: true } : null; }
+/* itinéraire prévu aujourd’hui et pas encore bouclé : une sortie interrompue, ou une autre sortie, ne le remplace pas (version 693) */
+function todayPlan(d) { const iso = isoDay(Date.now()), p = dayPick(d, iso); if (!p || !p.it) return null; const o = sejOuting(d, iso, 0); return !o || !o.it || o.a.partial || o.it.id !== p.it.id ? p.it : null; }
 /* jours encore planifiables : demain et après, et aujourd’hui tant qu’aucune sortie n’est enregistrée */
-function planDays(d) { const run = typeof ITREC !== 'undefined' && ITREC.t0; return sejDays().filter(x => x.k > 0 || (x.k === 0 && !run && !sejOuting(d, x.iso, 0))); }
+function planDays(d) { const run = typeof ITREC !== 'undefined' && ITREC.t0; return sejDays().filter(x => x.k > 0 || (x.k === 0 && !run && !(o => o && !o.a.partial)(sejOuting(d, x.iso, 0)))); }
 function setDay(d, iso, e) {
   SEJ.days = SEJ.days || {}; SEJ.auto = SEJ.autoDom === d.id ? (SEJ.auto || {}) : {}; SEJ.autoDom = d.id; SEJ.rest = SEJ.rest || {};
   delete SEJ.days[iso]; delete SEJ.auto[iso]; delete SEJ.rest[iso]; if (SEJ.none) delete SEJ.none[iso];
@@ -6612,12 +6620,12 @@ function renderJournal(d, P) {
   const meta = it => { const L = LEVELS[it.level], km = it.steps.reduce((a, s2) => a + s2.runs.reduce((y, r) => y + r.l, 0), 0); return `${L ? `<em class="dv-lv" style="background:${COL(L.t)}">${L.label}</em>` : ''}<span>${fmtMin(itinMinutes(it))}</span><i></i><span>${fmtLen(km)}</span>`; };
   const photo = (dd, it, xcls) => it ? img(dd, it).replace('class="fc-img dc-img', `class="fc-img dc-img dv-img${xcls ? ' ' + xcls : ''}`) : '<span class="dv-img dv-blank" aria-hidden="true"></span>';
   const card = x => {
-    const isT = x.iso === today, isTom = x.iso === tom, o = x.k <= 0 ? sejOuting(d, x.iso, x.k) : null;
+    const isT = x.iso === today, isTom = x.iso === tom, o = x.k <= 0 && !(isT && todayPlan(d)) ? sejOuting(d, x.iso, x.k) : null, ag = isT ? `<button type="button" class="dc-b dv-ag" data-pick="${x.iso}">Choisir un autre itinéraire</button>` : '';
     const lbl = isT ? 'Aujourd’hui' : isTom ? 'Demain' : cap(new Date(x.iso + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long' })), sub = new Date(x.iso + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
     let cls = '', bg = '', open = '', icons = '', name = '', line = '', extra = '', cta = '';
     if (isT && running) { const dd = DOMAINS.find(z => z.id === DOM.id) || d; cls = 'run'; bg = photo(dd, CUR_ITIN); name = CUR_ITIN.name; line = `<em class="dv-run"><span class="rec-dot"></span>En cours</em><span>Étape ${Math.max(1, step + 1)} sur ${ROUTE.length}</span>`; cta = '<button type="button" class="dv-cta" data-run>Reprendre le guidage</button>'; }
-    else if (o && !o.rest && o.it && !o.free) { cls = 'done'; bg = photo(d, o.it, 'dv-past'); open = `data-it="${o.it.id}"`; name = o.it.name; line = ''; icons = IB(`data-share-day="${x.iso}"`, 'Partager ma journée', SH); }
-    else if (o && !o.rest) { cls = 'done'; bg = photo(d, o.trk, 'dv-past'); open = o.trk ? 'data-fm' : ''; name = 'Sortie libre'; line = ''; icons = IB(`data-share-day="${x.iso}"`, 'Partager ma journée', SH); }
+    else if (o && !o.rest && o.it && !o.free) { cls = 'done'; bg = photo(d, o.it, 'dv-past'); open = `data-it="${o.it.id}"`; name = o.it.name; line = isT && o.a.partial ? `<span>Étape ${o.a.steps} sur ${o.it.steps.length} · ${dec(o.a.km)} km</span>` : ''; cta = ag; icons = IB(`data-share-day="${x.iso}"`, 'Partager ma journée', SH); }
+    else if (o && !o.rest) { cls = 'done'; bg = photo(d, o.trk, 'dv-past'); open = o.trk ? 'data-fm' : ''; name = 'Sortie libre'; line = ''; cta = ag; icons = IB(`data-share-day="${x.iso}"`, 'Partager ma journée', SH); }
     else if (o && o.rest) { cls = 'rest'; bg = '<span class="fc-img dc-img dv-img dc-rest" aria-hidden="true"></span>'; name = 'Journée de repos'; line = '<span>Pas de ski ce jour-là</span>'; }
     else if (x.k >= 0) { const p = isTom ? (P.rest ? { rest: true } : P.it ? { it: P.it, by: P.auto ? 'mono' : 'me' } : null) : dayPick(d, x.iso);
       if (p && p.rest) { cls = 'rest'; bg = '<span class="fc-img dc-img dv-img dc-rest" aria-hidden="true"></span>'; name = 'Journée de repos'; line = '<span>Profitez de la station</span>'; icons = IB(`data-day="${x.iso}" aria-haspopup="dialog"`, 'Modifier la journée', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg>'); }
@@ -6628,10 +6636,10 @@ function renderJournal(d, P) {
       else { cls = 'todo';
         return `<article class="dcard dv todo" data-iso="${x.iso}" role="listitem" aria-label="${lbl} ${sub}, pas encore d’itinéraire"><span class="dv-tday">${lbl}</span><div class="dv-empty"><span class="dv-plus" aria-hidden="true">+</span><b>Pas encore d’itinéraire</b></div><div class="dv-acts"><button type="button" class="dc-b alt" data-pick="${x.iso}">Choisir dans Explorer</button><button type="button" class="dc-b" data-mono="${x.iso}">La Reco de Mono</button></div></article>`; } }
     else { cls = 'none'; return `<article class="dcard dv todo none" data-iso="${x.iso}" role="listitem" aria-label="${lbl} ${sub}, pas de sortie"><span class="dv-tday">${lbl}</span><div class="dv-empty"><b>Pas de sortie</b></div></article>`; }
-    return `<article class="dcard dv ${cls}" data-iso="${x.iso}" role="listitem" aria-label="${lbl} ${sub} : ${esc(name)}">${bg}<span class="dv-shade" aria-hidden="true"></span>${open ? `<button type="button" class="dv-open" ${open} aria-label="Voir ${esc(name)}"></button>` : ''}<div class="dv-top"><span class="dv-day">${lbl}${cls === 'done' && x.k < 0 ? '<em class="dv-ok dv-okt">✓ Skié</em>' : ''}</span><span class="dv-icons">${icons}</span></div><div class="dv-bot"><b class="dv-n">${esc(name)}</b>${extra}<span class="dv-m">${line}</span>${cta}</div></article>`;
+    return `<article class="dcard dv ${cls}" data-iso="${x.iso}" role="listitem" aria-label="${lbl} ${sub} : ${esc(name)}">${bg}<span class="dv-shade" aria-hidden="true"></span>${open ? `<button type="button" class="dv-open" ${open} aria-label="Voir ${esc(name)}"></button>` : ''}<div class="dv-top"><span class="dv-day">${lbl}${cls === 'done' ? (o.a.partial && isT ? '<em class="dv-ok dv-okt dv-int">Interrompu</em>' : '<em class="dv-ok dv-okt">✓ Skié</em>') : ''}</span><span class="dv-icons">${icons}</span></div><div class="dv-bot"><b class="dv-n${name.length > 24 ? ' lg' : ''}">${esc(name)}</b>${extra}${extra ? cta : ''}<span class="dv-m">${line}</span>${extra ? '' : cta}</div></article>`; /* Démarrer juste sous l’heure de départ (version 691) */
   };
   /* carte affichée : celle choisie, sinon aujourd’hui (demain si la journée est déjà skiée) */
-  if (!days.some(x => x.iso === DC_ISO)) { const t0 = days.find(x => x.k === 0), o0 = t0 && sejOuting(d, today, 0); DC_ISO = t0 ? (o0 && !o0.rest && !running && days.some(x => x.iso === tom) ? tom : today) : days.length && days[0].k > 0 ? days[0].iso : days.length ? days[days.length - 1].iso : null; }
+  if (!days.some(x => x.iso === DC_ISO)) { const t0 = days.find(x => x.k === 0), o0 = t0 && sejOuting(d, today, 0); DC_ISO = t0 ? (o0 && !o0.rest && !o0.a.partial && !todayPlan(d) && !running && days.some(x => x.iso === tom) ? tom : today) : days.length && days[0].k > 0 ? days[0].iso : days.length ? days[days.length - 1].iso : null; }
   /* ruban des jours : où j’en suis dans le séjour, d’un coup d’œil */
   /* séjour recommandé : proposer les jours libres, ou reproposer ceux de Mono */
   const futs = planDays(d), empt = futs.filter(x => !dayPick(d, x.iso)), gen = futs.length > 0;
@@ -6762,6 +6770,8 @@ function renderPastDay(d, x, back) {
 }
 /* planifier une journée : on choisit dans Explorer, avec toutes les infos des itinéraires */
 var PLAN_FOR = null;
+/* jour visé, en toutes lettres : « aujourd’hui », « demain », « le mardi 29 décembre » (version 692) */
+function planDay(iso) { const k = dayDiff(isoDay(Date.now()), iso); return k === 0 ? 'aujourd’hui' : k === 1 ? 'demain' : 'le ' + new Date(iso + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); }
 /* La Reco de Mono : on calcule la proposition sans l’enregistrer, puis on ouvre sa fiche pour la valider ou en demander une autre */
 function monoReco(d, iso, tried) {
   const snap = JSON.stringify({ days: SEJ.days || {}, auto: SEJ.auto || {}, autoDom: SEJ.autoDom, rest: SEJ.rest || {}, none: SEJ.none || {} }); let it = null;
@@ -6803,7 +6813,7 @@ function renderPlanBar() {
   let b = $('plan-bar');
   if (!b) { b = document.createElement('div'); b.id = 'plan-bar'; b.className = 'plan-bar'; b.setAttribute('role', 'status'); $('page-xp').appendChild(b); }
   const show = false; /* bandeau de planification retiré : le bouton de la fiche suffit */ b.hidden = true; if (!show) return;
-  b.innerHTML = `<span class="pb-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="pb-t"><b>Planifier le ${PLAN_FOR.lbl}</b><small>Ouvrez un itinéraire puis touchez « Planifier »</small></span><button type="button" class="pb-auto">Mono choisit</button><button type="button" class="pb-x" aria-label="Annuler la planification">×</button>`;
+  b.innerHTML = `<span class="pb-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="pb-t"><b>Planifier pour ${planDay(PLAN_FOR.iso)}</b><small>Ouvrez un itinéraire puis touchez « Planifier »</small></span><button type="button" class="pb-auto">Mono choisit</button><button type="button" class="pb-x" aria-label="Annuler la planification">×</button>`;
   b.querySelector('.pb-x').addEventListener('click', cancelPlan);
   b.querySelector('.pb-auto').addEventListener('click', () => { const iso = PLAN_FOR.iso, d = xdom(); setDay(d, iso, null); genDays(d, [iso], true); const p = dayPick(d, iso), l = PLAN_FOR.lbl; PLAN_FOR = null; setTab('favoris');  flashDay(iso); });
 }
@@ -7633,12 +7643,13 @@ function showItin(d, it, from) {
     </div><div class="cta-wrap"><div class="cta-row">${!PLAN_FOR ? `<button type="button" class="cta-pl" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Planifier</button>` : ''}<button type="button" class="cta">Démarrer</button></div></div>`;
   const acts = $('tb-acts'); acts.innerHTML = ''; acts.append(shareBtn(d, it), heartBtn(d, it));
   $('tb-back').onclick = from ? from.back : showDomains; $('tb-back').setAttribute('aria-label', 'Retour ' + (from ? from.label : 'à l’accueil')); $('xp-topbar').hidden = false;
-  if (PLAN_FOR && PLAN_FOR.reco) { const c = el.querySelector('.cta'), k = dayDiff(isoDay(Date.now()), PLAN_FOR.iso); c.textContent = `Valider pour ${k === 0 ? 'aujourd’hui' : k === 1 ? 'demain' : 'le ' + PLAN_FOR.lbl.replace(/\.$/, '')}`; c.classList.add('cta-plan');
+  if (PLAN_FOR && PLAN_FOR.reco) { const c = el.querySelector('.cta'); c.textContent = `Valider pour ${planDay(PLAN_FOR.iso)}`; c.classList.add('cta-plan');
     const cw = el.querySelector('.cta-wrap');
     /* « Une autre proposition » seulement si Mono a au moins deux propositions pour ce jour ; elles tournent en boucle (version 587) */
     if (recoCount(d, PLAN_FOR.iso) > 1) { cw.insertAdjacentHTML('beforeend', `<div class="reco-alt"><button type="button" class="reco-other">Une autre proposition</button></div>`);
       cw.querySelector('.reco-other').addEventListener('click', () => openReco(d, PLAN_FOR.iso, PLAN_FOR.idx)); } }
-  else if (PLAN_FOR) { const c = el.querySelector('.cta'); c.textContent = `Planifier pour le ${PLAN_FOR.lbl}`; c.classList.add('cta-plan'); }
+  else if (PLAN_FOR) { const c = el.querySelector('.cta'); c.textContent = `Planifier pour ${planDay(PLAN_FOR.iso)}`; c.classList.add('cta-plan');
+    if (hasAccess(d, it)) { const cw = el.querySelector('.cta-wrap'); cw.insertAdjacentHTML('beforeend', '<div class="reco-alt"><button type="button" class="reco-other">Démarrer maintenant</button></div>'); cw.querySelector('.reco-other').addEventListener('click', () => startItin(d, it)); } }
   { const pl = el.querySelector('.cta-pl'); if (pl) pl.addEventListener('click', () => openPlanSheet(d, it)); }
   const LK = !hasAccess(d, it);
   if (LK && !PLAN_FOR) { const c = el.querySelector('.cta'); c.textContent = `Débloquer dès ${itinPrice(it).l.replace(/ /g, '\u00a0')}`; c.setAttribute('aria-label', `Débloquer cet itinéraire, dès ${itinPrice(it).l}`); c.classList.add('cta-lock'); }
@@ -9343,7 +9354,7 @@ $('nt-itin').addEventListener('click', () => setTab('explorer'));
 function renderNavHome() {
   const box = $('nv2'); if (!box) return;
   const d = xdom(); let p = null; try { p = dayPick(d, isoDay(Date.now())); } catch (e) {}
-  const it = p && !p.rest && p.it, lk = it && !hasAccess(d, it), run = typeof ITREC !== 'undefined' && ITREC.t0 && CUR_ITIN && CUR_ITIN.id;
+  const it = p && !p.rest && todayPlan(d), lk = it && !hasAccess(d, it), run = typeof ITREC !== 'undefined' && ITREC.t0 && CUR_ITIN && CUR_ITIN.id;
   const RIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19h7a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7h7"/></svg>';
   const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5 9 8l4 6.5 2.5-3.5 6 8.5Z"/></svg>';
   let main;
@@ -9644,7 +9655,7 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     if (window.visualViewport) visualViewport.addEventListener('resize', tick);
     /* ligne de diagnostic en bas de Mon compte */
     setInterval(function(){ var e = document.querySelector('.acc-ver'); if (!e || !e.offsetParent) return; var d = e.querySelector('i') || e.appendChild(document.createElement('i')), v = window.visualViewport, ph = document.getElementById('phone').getBoundingClientRect();
-      var x = 'Web app v15 · barre ' + (document.querySelector('.wa-tint') ? hex(document.querySelector('.wa-tint').style.backgroundColor) : 'non') + ' · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
+      var x = 'Web app v16 · barre ' + (document.querySelector('.wa-tint') ? hex(document.querySelector('.wa-tint').style.backgroundColor) : 'non') + ' · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
       d.style.cssText = 'display:block;font-style:normal;font-size:11px;margin-top:6px'; if (d.textContent !== x) d.textContent = x; }, 700);
   }
   /* couleur moyenne du haut d'une photo (ciel), calculée une fois par photo */
