@@ -3676,6 +3676,8 @@ button.pl-od { cursor: pointer; }
 .of-re { align-self: center; min-height: 48px; margin: 14px 0 6px; padding: 0 16px; border: 0; background: none; color: #AB5423; font: 600 15.5px/1.2 var(--font); cursor: pointer; } .of :is(button):focus-visible { outline: 2px solid #C2642C; outline-offset: 2px; border-radius: 14px; } .of .of-h button:focus-visible { border-radius: 21px; } .of .of-go:focus-visible { border-radius: 27px; } @media (max-height: 699px) { .of-c { height: 230px; } .of-c.ok { height: 310px; } }
 .ms-big, .ms-list { border-color: #E1DACB; background: #F7F3EA; } .ms-row + .ms-row { border-top-color: #E1DACB; }
 .st-p { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 8px 0 0; padding: 0; border: 0; background: none; color: #0C2036; font: 600 16px/1.2 var(--font); cursor: pointer; } .st-p + .s7-h { margin-top: 8px; } .st-p svg { width: 19px; height: 19px; fill: none; stroke: #C2642C; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .st-p:focus-visible { outline: 2px solid #C2642C; outline-offset: 2px; border-radius: 8px; }
+/* niveau : les quatre barres de l'inscription, partout dans Explorer (version 724) */
+.e5-b { flex: none; display: flex; align-items: flex-end; gap: 2.5px; height: 14px; margin-right: 2px; } .e5-b u { width: 3.5px; height: 5px; border-radius: 2px; background: #DAD3C4; text-decoration: none; } .e5-b u:nth-child(2) { height: 8px; } .e5-b u:nth-child(3) { height: 11px; } .e5-b u:nth-child(4) { height: 14px; } .e5-b u.on { background: #C2642C; } .e5-t .e5-b u { background: rgba(255,255,255,.38); } .e5-t .e5-b u.on { background: #fff; } .e5-t p { white-space: nowrap; } #phone .lvl-opt .e5-b { width: auto; height: 14px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none !important; } #phone .lvl-opt .e5-b u { box-shadow: none; } #xf-sheet.e5s .chx .g2 { grid-template-columns: minmax(0, .74fr) minmax(0, 1fr); column-gap: 18px; }
 </style>
 
 <div class="phone" id="phone">
@@ -4885,6 +4887,8 @@ const PACE_OPTS = [
 ];
 const stepMins = st => (isStart(st) ? 0 : liftMin(st.lift)) + skiMin(st.runs.reduce((a, r) => a + r.l, 0));
 /* horaire conseillé : départ selon la longueur, pause déjeuner de 45 min glissée après midi */
+/* version 724 : durée d'un itinéraire arrondie au quart d'heure au-dessus ; l'heure de fin suit la même règle, les calculs gardent la valeur exacte */
+const up15 = m => Math.ceil(Math.round(m) / 15) * 15, fmtEst = m => fmtMin(up15(m));
 function itinPlan(it) {
   const tot = it.steps.reduce((a, st) => a + stepMins(st), 0), start = tot > 360 ? 8 * 60 + 30 : tot > 240 ? 9 * 60 : 9 * 60 + 30;
   const at = []; let t = start, lunch = -1;
@@ -6111,7 +6115,7 @@ function xGeo() {
 }
 /* Explorer (version 705) : la recommandation en photo plein écran, puis tous les itinéraires sur la feuille crème */
 let E5_AT = '';
-const e5Km = it => fmtLen(it.steps.reduce((a, x) => a + x.runs.reduce((y, r) => y + r.l, 0), 0)), e5Dot = it => `<i class="e5-d" style="background:${COL((LEVELS[it.level] || LEVELS.moyen).t)}" aria-hidden="true"></i>`, e5Lv = it => (LEVELS[it.level] || LEVELS.moyen).label;
+const e5Km = it => fmtLen(it.steps.reduce((a, x) => a + x.runs.reduce((y, r) => y + r.l, 0), 0)), e5Bars = n => `<i class="e5-b" aria-hidden="true">${[1, 2, 3, 4].map(k => `<u${k <= n ? ' class="on"' : ''}></u>`).join('')}</i>`, e5Dot = it => e5Bars({ facile: 1, moyen: 2, expert: 4 }[it.level] || (it.level ? 3 : 2)), e5Lv = it => (LEVELS[it.level] || LEVELS.moyen).label;
 function buildHome() {
   const d = xdom(); xGeo();
   const res = $('xp-resume'), hd = $('xh-dom'), n = d.itins.filter(i => !i.variantOf).length, stn = stationOf(d), po = passOpts(d), cur = po.find(o => o.id === passOf(d)) || { name: d.name };
@@ -6124,7 +6128,7 @@ function buildHome() {
   { const b = $('stn-btn'), w = b.querySelectorAll('.nw'), two = po.length > 1; w[0].innerHTML = esc0(stn) + (two ? '<i> ·</i>' : ''); w[1].innerHTML = (two ? `Forfait ${esc0(cur.short || cur.name)}` : '') + '<svg class="v" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'; b.setAttribute('aria-label', `Mon départ : ${stn}${two ? `, forfait ${cur.name}` : ''}. Modifier`); b.addEventListener('click', () => openBase(d)); }
   const tr = hd.querySelector('.e5-tr');
   une.forEach(ti => { const lk = !hasAccess(d, ti), sl = document.createElement('div'); sl.className = 'e5-s'; sl.setAttribute('role', 'listitem'); sl.dataset.ph = photoOf(d, ti) || ''; sl.dataset.id = ti.id;
-    sl.innerHTML = `<button type="button" class="e5-o" aria-label="Recommandé par Mono : ${esc0(ti.name)}, ${e5Lv(ti)}, ${fmtMin(itinMinutes(ti))}, ${e5Km(ti)}${lk ? ', à débloquer' : ''}. Voir la fiche"></button><div class="e5-t"><small>Recommandé par Mono</small><b>${esc0(ti.name)}</b><p>${e5Dot(ti)}${e5Lv(ti)} · ${fmtMin(itinMinutes(ti))} · ${e5Km(ti)}${lk ? LOCK_IC : ''}</p></div>`;
+    sl.innerHTML = `<button type="button" class="e5-o" aria-label="Recommandé par Mono : ${esc0(ti.name)}, ${e5Lv(ti)}, ${fmtEst(itinMinutes(ti))}, ${e5Km(ti)}${lk ? ', à débloquer' : ''}. Voir la fiche"></button><div class="e5-t"><small>Recommandé par Mono</small><b>${esc0(ti.name)}</b><p>${e5Dot(ti)}${e5Lv(ti)} · ${fmtEst(itinMinutes(ti))} · ${e5Km(ti)}${lk ? LOCK_IC : ''}</p></div>`;
     sl.querySelector('.e5-o').addEventListener('click', () => { E5_AT = ti.id; showItin(d, ti); }); sl.append(heartBtn(d, ti)); tr.appendChild(sl); });
   if (!une.length) { const has = d.itins.some(ti => itinStart(ti) === stn), sl = document.createElement('div'); sl.className = 'e5-s'; sl.dataset.ph = '';
     sl.innerHTML = '<div class="e5-t"><small>Recommandé par Mono</small><b class="no"></b></div>'; sl.querySelector('b').textContent = has ? (XF.fp && !d.itins.some(ti => itinStart(ti) === stn && fpOk(d, ti)) ? `Pas encore d’itinéraire avec votre forfait` : `Pas encore d’itinéraire pour le niveau ${userLevel().toLowerCase()}`) : `Pas encore d’itinéraire au départ ${deSt(stn)}`; tr.appendChild(sl); }
@@ -6171,8 +6175,8 @@ const fltN = () => XF.lv.size + (XF.du ? 1 : 0) + (XF.st ? 1 : 0) + (XF.fv ? 1 :
 function clearFlt() { XF.lv.clear(); XF.du = ''; XF.st = ''; XF.fv = XF.wx = XF.ac = false; try { syncFilterBar(); } catch (e) {} }
 function openFlt() {
   const d = xdom(), l = e5Sheet('Filtrer', true), S = d.itins.filter(i => itinStart(i) === stationOf(d)), half = S.filter(i => itinMinutes(i) < 240).length; XF_SHEET_BTN = $('e5-f');
-  const o = (k, v, n, dot, off) => `<button type="button" class="lvl-opt chk" role="checkbox" data-k="${k}" data-v="${v}"${off ? ' disabled' : ''}><span>${dot ? `<i class="e5-d" style="background:${dot}" aria-hidden="true"></i>` : ''}<b>${n}</b></span><em aria-hidden="true"></em></button>`;
-  l.innerHTML = `<div class="chx"><p class="chx-g">Niveau</p><div class="g2">${XF_LV.map(g => o('lv', g.t, g.name, COL(g.t), !S.some(i => g.ks.includes(i.level)))).join('')}</div>${half && half < S.length ? `<p class="chx-g">Durée</p><div class="g2">${o('du', 'half', 'Demi-journée')}${o('du', 'day', 'Journée')}</div>` : ''}<p class="chx-g">Afficher seulement</p>${o('st', 'new', 'Jamais faits')}${o('st', 'done', 'Déjà faits')}${o('fv', '1', 'Mes favoris')}${o('wx', '1', 'Adaptés à la météo du jour')}${fullAccess(d) ? '' : o('ac', '1', 'Offerts ou achetés')}</div>`;
+  const o = (k, v, n, nb, off) => `<button type="button" class="lvl-opt chk" role="checkbox" data-k="${k}" data-v="${v}"${off ? ' disabled' : ''}><span>${nb ? e5Bars(nb) : ''}<b>${n}</b></span><em aria-hidden="true"></em></button>`;
+  l.innerHTML = `<div class="chx"><p class="chx-g">Niveau</p><div class="g2">${XF_LV.map((g, i) => o('lv', g.t, g.name, i + 1, !S.some(i => g.ks.includes(i.level)))).join('')}</div>${half && half < S.length ? `<p class="chx-g">Durée</p><div class="g2">${o('du', 'half', 'Demi-journée')}${o('du', 'day', 'Journée')}</div>` : ''}<p class="chx-g">Afficher seulement</p>${o('st', 'new', 'Jamais faits')}${o('st', 'done', 'Déjà faits')}${o('fv', '1', 'Mes favoris')}${o('wx', '1', 'Adaptés à la météo du jour')}${fullAccess(d) ? '' : o('ac', '1', 'Offerts ou achetés')}</div>`;
   const on = b => { const k = b.dataset.k, v = b.dataset.v; return k === 'lv' ? XF.lv.has(v) : k === 'du' || k === 'st' ? XF[k] === v : XF[k]; };
   const sync = () => { l.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-checked', String(!!on(b)))); renderHomeItins(); const n = $('xh-items').querySelectorAll('.e5-r').length, g = $('xf-sheet-go'); g.textContent = n ? `Afficher ${n} itinéraire${n > 1 ? 's' : ''}` : 'Aucun itinéraire'; g.disabled = !n; $('xf-sheet-clear').hidden = !fltN(); };
   l.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.k, v = b.dataset.v; if (k === 'lv') XF.lv.has(v) ? XF.lv.delete(v) : XF.lv.add(v); else if (k === 'du' || k === 'st') XF[k] = XF[k] === v ? '' : v; else XF[k] = !XF[k]; sync(); }));
@@ -6181,7 +6185,7 @@ function openFlt() {
 /* une ligne : photo, nom, niveau, durée et distance ; le reste est sur la fiche */
 function e5Row(d, it) {
   const w = document.createElement('div'), ph = photoOf(d, it), F = PW_FRAME[ph] || [.45, 24], Z = 104, W = 150, dn = isDone(d, it), lk = !hasAccess(d, it); w.className = 'e5-r';
-  w.innerHTML = `<button type="button" class="e5-m" aria-label="${esc0(it.name)}, ${e5Lv(it)}${dn ? ', déjà fait' : ''}, ${fmtMin(itinMinutes(it))}, ${e5Km(it)}${lk ? ', à débloquer' : ''}. Voir la fiche"><span class="e5-i"${ph ? ` style="background:var(--ph-${ph}) ${Math.round(Math.max(Z - W, Math.min(0, Z / 2 - F[1] / 100 * W - 8)))}px ${Math.round(Math.max(Z - W * 1.5, Math.min(0, Z * .42 - F[0] * W * 1.5)))}px / ${W}px auto no-repeat"` : ''}></span><span class="e5-x"><b>${esc0(it.name)}</b><span class="l">${e5Dot(it)}${e5Lv(it)}</span><span class="k">${fmtMin(itinMinutes(it))} · ${e5Km(it)}${lk ? LOCK_IC : ''}</span></span></button>`;
+  w.innerHTML = `<button type="button" class="e5-m" aria-label="${esc0(it.name)}, ${e5Lv(it)}${dn ? ', déjà fait' : ''}, ${fmtEst(itinMinutes(it))}, ${e5Km(it)}${lk ? ', à débloquer' : ''}. Voir la fiche"><span class="e5-i"${ph ? ` style="background:var(--ph-${ph}) ${Math.round(Math.max(Z - W, Math.min(0, Z / 2 - F[1] / 100 * W - 8)))}px ${Math.round(Math.max(Z - W * 1.5, Math.min(0, Z * .42 - F[0] * W * 1.5)))}px / ${W}px auto no-repeat"` : ''}></span><span class="e5-x"><b>${esc0(it.name)}</b><span class="l">${e5Dot(it)}${e5Lv(it)}</span><span class="k">${fmtEst(itinMinutes(it))} · ${e5Km(it)}${lk ? LOCK_IC : ''}</span></span></button>`;
   w.querySelector('.e5-m').addEventListener('click', () => showItin(d, it)); w.append(heartBtn(d, it)); return w;
 }
 function renderHomeItins() {
@@ -6353,9 +6357,9 @@ function itinInfo(d, it) {
   const top = Object.entries(by).sort((a, b) => b[1] - a[1])[0], pct = top && ski ? Math.round(top[1] / ski * 100) : 0;
   const desc = (ITIN_DESC[d.id + '/' + (it.variantOf || it.id)] || [])[0] || '', short = (typeof SHORT_DESC !== 'undefined' && SHORT_DESC[d.id + '/' + (it.variantOf || it.id)]) || desc.split(/(?<=[.!?])\s/)[0];
   const html = `<b class="ii-n">${esc0(it.name)}</b><span class="li-tags">${L ? `<em class="lv-tag" style="background:${m.bg};color:${m.fg}"><i style="background:${COL(L.t)}"></i>${L.label}</em>` : ''}${isDone(d, it) ? '<em class="done-tag">✓ Fait</em>' : ''}</span>
-    <span class="li-g"><span>${ICF_T}${fmtMin(mins)}</span><span>${ICF_D}${fmtLen(ski)}</span><span title="Remontées">${ICF_L}${lifts}<small> remontée${lifts > 1 ? 's' : ''}</small></span><span>${ICF_H}${fmtM(itinRelief(d, it).drop)} D−</span></span>
+    <span class="li-g"><span>${ICF_T}${fmtEst(mins)}</span><span>${ICF_D}${fmtLen(ski)}</span><span title="Remontées">${ICF_L}${lifts}<small> remontée${lifts > 1 ? 's' : ''}</small></span><span>${ICF_H}${fmtM(itinRelief(d, it).drop)} D−</span></span>
     ${short ? `<span class="li-d">${esc0(short)}</span>` : ''}`;
-  return { html, label: `${it.name}${L ? ', niveau ' + L.label.toLowerCase() : ''}. ≈ ${fmtMin(mins)}, ${fmtLen(ski)} de ski` };
+  return { html, label: `${it.name}${L ? ', niveau ' + L.label.toLowerCase() : ''}. ≈ ${fmtEst(mins)}, ${fmtLen(ski)} de ski` };
 }
 /* carte de la liste « Tous les itinéraires » : visuel à gauche, infos clés à droite */
 function listCard(d, it) {
@@ -6525,7 +6529,7 @@ function sejItems(d, it) {
   if (w === 'wind') out.push({ id: 'tour', tip: 'Vent fort : protégez votre visage sur les remontées.' });
   if (w === 'snow') out.push({ id: 'gants2', tip: 'Neige fraîche : une paire sèche pour l’après-midi.' });
   if (w === 'sun') out.push({ id: 'levres', tip: 'Grand beau et altitude : les lèvres brûlent vite.' });
-  if (mins > 300) out.push({ id: 'batterie', tip: `Journée de ${fmtMin(mins)} : gardez votre téléphone chargé pour le guidage.` });
+  if (mins > 300) out.push({ id: 'batterie', tip: `Journée de ${fmtEst(mins)} : gardez votre téléphone chargé pour le guidage.` });
   if (it && !peps.some(p => p.t === 'resto')) out.push({ id: 'encas', tip: 'Aucun restaurant repéré sur le parcours.' });
   out.forEach(x => { x.sug = true; });
   return out.concat([
@@ -6811,7 +6815,7 @@ function renderJournal(d, P) {
   /* cartes épurées : la photo occupe toute la carte, l’essentiel en surimpression, une seule action */
   const SH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>';
   const IB = (attr, label, ic) => `<button type="button" class="dv-ib" ${attr} aria-label="${label}">${ic}</button>`;
-  const meta = it => { const L = LEVELS[it.level], km = it.steps.reduce((a, s2) => a + s2.runs.reduce((y, r) => y + r.l, 0), 0); return `${L ? `<em class="dv-lv" style="background:${COL(L.t)}">${L.label}</em>` : ''}<span>${fmtMin(itinMinutes(it))}</span><i></i><span>${fmtLen(km)}</span>`; };
+  const meta = it => { const L = LEVELS[it.level], km = it.steps.reduce((a, s2) => a + s2.runs.reduce((y, r) => y + r.l, 0), 0); return `${L ? `<em class="dv-lv" style="background:${COL(L.t)}">${L.label}</em>` : ''}<span>${fmtEst(itinMinutes(it))}</span><i></i><span>${fmtLen(km)}</span>`; };
   const photo = (dd, it, xcls) => it ? img(dd, it).replace('class="fc-img dc-img', `class="fc-img dc-img dv-img${xcls ? ' ' + xcls : ''}`) : '<span class="dv-img dv-blank" aria-hidden="true"></span>';
   /* itinéraire prévu ou en cours (version 711) : sa photo, son nom, une ligne d'horaire ; le reste est sur la fiche */
   const planCard = (it, attr, label, line) => { const ph = photoOf(d, it), F = (PW_FRAME[ph] || [.45])[0], w = Math.min(430, $('phone').clientWidth) - 68, h = $('phone').clientHeight < 700 ? 128 : 214, im = w * 1.5;
@@ -6827,12 +6831,12 @@ function renderJournal(d, P) {
     else if (o && o.rest) { cls = 'rest'; name = 'Journée de repos'; pic = restCard('Pas de ski ce jour-là'); }
     else if (x.k >= 0) { const p = isTom ? (P.rest ? { rest: true } : P.it ? { it: P.it, by: P.auto ? 'mono' : 'me' } : null) : dayPick(d, x.iso);
       if (p && p.rest) { cls = 'rest'; name = 'Journée de repos'; pic = restCard('Profitez de la station'); icons = IB(`data-day="${x.iso}" aria-haspopup="dialog"`, 'Modifier la journée', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg>'); }
-      else if (p) { cls = p.by === 'mono' ? 'mono' : 'me'; name = p.it.name; { const PL = itinPlan(p.it), t = `Départ conseillé ${hm(PL.start)} · fin vers ${hm(Math.round(PL.end / 5) * 5)}`; pic = planCard(p.it, `data-it="${p.it.id}"`, `${esc(name)}. ${t}. Voir la fiche`, t); }
+      else if (p) { cls = p.by === 'mono' ? 'mono' : 'me'; name = p.it.name; { const PL = itinPlan(p.it), t = `Départ conseillé ${hm(PL.start)} · fin vers ${hm(up15(PL.end))}`; pic = planCard(p.it, `data-it="${p.it.id}"`, `${esc(name)}. ${t}. Voir la fiche`, t); }
         icons = IB(`data-day="${x.iso}" aria-haspopup="dialog"`, 'Modifier la journée', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg>');
         cta = isT ? `<button type="button" class="dv-cta" data-start="${p.it.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>Démarrer</button>` : ''; }
       else { cls = 'todo'; const tp = dayTips(d)[x.iso];
         if (tp) { const i = tp.it, ph = photoOf(d, i), F = (PW_FRAME[ph] || [.45])[0], w = Math.min(430, $('phone').clientWidth) - 68, h = $('phone').clientHeight < 700 ? 150 : 188, im = w * 1.5, L = LEVELS[i.level], km = i.steps.reduce((a, s2) => a + s2.runs.reduce((y, r) => y + r.l, 0), 0), k = tp.lk ? `À débloquer · ${itinPrice(i).l}` : 'La Reco de Mono';
-          return `<article class="dcard dv todo tip" data-iso="${x.iso}" role="listitem" aria-label="${lbl} ${sub}, pas encore d’itinéraire"><span class="dv-tday">${lblD}</span><div class="dv-acts"><button type="button" class="dc-b alt" data-pick="${x.iso}">Choisir mon itinéraire</button></div><button type="button" class="dv-tip" data-tip="${x.iso}" aria-label="${k} : ${esc(i.name)}, ${L ? L.label : ''}, ${fmtMin(itinMinutes(i))}, ${fmtLen(km)}" style="background-image:${ph ? `var(--ph-${ph})` : 'var(--wc-photo)'};background-position:0 ${Math.round(Math.max(h - im, Math.min(0, h * .36 - F * im)))}px"><span><small>${k}</small><b>${esc(i.name)}</b><i>${L ? L.label + ' · ' : ''}${fmtMin(itinMinutes(i))} · ${fmtLen(km)}</i></span><em aria-hidden="true">${tp.lk ? LOCK_IC : '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'}</em></button></article>`; }
+          return `<article class="dcard dv todo tip" data-iso="${x.iso}" role="listitem" aria-label="${lbl} ${sub}, pas encore d’itinéraire"><span class="dv-tday">${lblD}</span><div class="dv-acts"><button type="button" class="dc-b alt" data-pick="${x.iso}">Choisir mon itinéraire</button></div><button type="button" class="dv-tip" data-tip="${x.iso}" aria-label="${k} : ${esc(i.name)}, ${L ? L.label : ''}, ${fmtEst(itinMinutes(i))}, ${fmtLen(km)}" style="background-image:${ph ? `var(--ph-${ph})` : 'var(--wc-photo)'};background-position:0 ${Math.round(Math.max(h - im, Math.min(0, h * .36 - F * im)))}px"><span><small>${k}</small><b>${esc(i.name)}</b><i>${L ? L.label + ' · ' : ''}${fmtEst(itinMinutes(i))} · ${fmtLen(km)}</i></span><em aria-hidden="true">${tp.lk ? LOCK_IC : '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'}</em></button></article>`; }
         return `<article class="dcard dv todo" data-iso="${x.iso}" role="listitem" aria-label="${lbl} ${sub}, pas encore d’itinéraire"><span class="dv-tday">${lblD}</span><div class="dv-empty"><span class="dv-plus" aria-hidden="true">+</span><b>Pas encore d’itinéraire</b></div><div class="dv-acts"><button type="button" class="dc-b alt" data-pick="${x.iso}">Choisir mon itinéraire</button><button type="button" class="dc-b" data-mono="${x.iso}">La Reco de Mono</button></div></article>`; } }
     else { cls = 'none'; return `<article class="dcard dv todo none" data-iso="${x.iso}" role="listitem" aria-label="${lbl} ${sub}, pas de sortie"><span class="dv-tday">${lblD}</span><div class="dv-empty"><b>Pas de sortie</b></div></article>`; }
     return `<article class="dcard dv ${cls}" data-iso="${x.iso}" role="listitem" aria-label="${lbl} ${sub} : ${esc(name)}">${bg}<span class="dv-shade" aria-hidden="true"></span>${open ? `<button type="button" class="dv-open" ${open} aria-label="Voir ${esc(name)}"></button>` : ''}<div class="dv-top"><span class="dv-day">${lblD}${cls === 'done' ? (o.a.partial && isT ? '<em class="dv-ok dv-okt dv-int">Interrompu</em>' : '<em class="dv-ok dv-okt">✓ Skié</em>') : ''}</span><span class="dv-icons">${icons}</span></div>${pic ? `<div class="dv-bot">${pic}${cta}</div></article>` : `<div class="dv-bot"><b class="dv-n${name.length > 24 ? ' lg' : ''}">${esc(name)}</b>${extra}${extra ? cta : ''}<span class="dv-m">${line}</span>${extra ? '' : cta}</div></article>`}`; /* Démarrer juste sous l’heure de départ (version 691) */
@@ -7809,9 +7813,9 @@ function showItin(d, it, from) {
   const PLN = itinPlan(it), LK0 = !hasAccess(d, it), VID = itinVideo(d, it), RT = itinReturn(d, it), N = st.length;
   const pepCard = (pp, i) => { const lk = LK0 && i > 0, im = PEP_PHOTO[pp.n]; return `<button type="button" class="f9-p${lk ? ' lk' : ''}" role="listitem" data-fp="${i}" aria-label="${lk ? `Pépite à débloquer, ${PEP_META[pp.t].label.toLowerCase()}` : esc(pp.n) + ', ' + PEP_META[pp.t].label.toLowerCase()}, vers ${r5(pepTime(it, pp, PLN))}"><span class="f9-pi"${im ? ` style="background-image:url(${im})"` : ''}>${im ? '' : pepIcon(pp.t)}</span>${lk ? `<span class="f9-lk" aria-hidden="true">${LOCK_IC}</span>` : ''}<span class="f9-pt"><small>Vers ${r5(pepTime(it, pp, PLN))}</small><b>${lk ? PEP_META[pp.t].label : esc(pp.n)}</b></span></button>`; };
   el.classList.add('it2', 'it2d', 'it2k', 'f9');
-  el.innerHTML = `<div class="it2-hero f9-h"><h1>${esc(it.name)}</h1>${VID ? `<button type="button" class="f9-f" aria-haspopup="dialog" aria-label="Voir le film de l’itinéraire en plein écran, ${VID.dur} secondes"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></svg></i>Voir le film<em>· ${VID.dur} s</em></button>` : ''}</div>
-    <div class="f9-s"><div class="f9-3"><div><b>${fmtMin(total)}</b><span>${PLN.lunch > 0 ? 'hors déjeuner' : 'durée'}</span></div><div><b>${fmtLen(ski)}</b><span>distance</span></div><div><b>${fmtM(REL.drop)}</b><span>dénivelé −</span></div></div>
-    <p class="f9-hr">Départ conseillé <b>${r5(PLN.start)}</b> · fin vers <b>${r5(PLN.end)}</b>${RT && LIFT_CLOSE - RT.at < 45 ? `<small>Journée serrée : liaison retour vers ${r5(RT.at)}</small>` : ''}</p>
+  el.innerHTML = `<div class="it2-hero f9-h"><h1>${esc(it.name)}</h1>${VID ? `<button type="button" class="f9-f" aria-haspopup="dialog" aria-label="Voir le film de l’itinéraire en plein écran"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></svg></i>Voir le film</button>` : ''}</div>
+    <div class="f9-s"><div class="f9-3"><div><b>${fmtEst(total)}</b><span>${PLN.lunch > 0 ? 'hors déjeuner' : 'durée'}</span></div><div><b>${fmtLen(ski)}</b><span>distance</span></div><div><b>${fmtM(REL.drop)}</b><span>dénivelé −</span></div></div>
+    <p class="f9-hr">Départ conseillé <b>${r5(PLN.start)}</b> · fin vers <b>${r5(up15(PLN.end))}</b>${RT && LIFT_CLOSE - RT.at < 45 ? `<small>Journée serrée : liaison retour vers ${r5(RT.at)}</small>` : ''}</p>
     <div class="f9-2"><div><span>Niveau technique</span><b>${lv ? esc(lv.label) : '—'}</b></div><div><span>Niveau physique</span><b>${ph.l}</b></div></div>
     <div class="f9-bar" role="img" aria-label="Pistes : ${LT.map(t => `${pc(t)} ${LN[t]}`).join(', ')}">${LT.map(t => `<i style="flex:${byLen[t]};background:${COL(t)}"></i>`).join('')}</div><div class="f9-leg" aria-hidden="true">${LT.map(t => `<span><b>${pc(t)}</b> ${LN[t]}</span>`).join('')}</div>
     ${lvWarn(d, it)}${passWarn(d, it)}
@@ -8438,7 +8442,7 @@ addEventListener('resize', () => { if (!$('page-act').hidden && !$('act-main').h
 /* un itinéraire qui fait avancer un défi en cours : jamais hors du forfait ni au-dessus du niveau (règle de La Reco de Mono) */
 function defiItin(b) {
   const d = xdom(), st = stationOf(d), all = d.itins.filter(i => itinStart(i) === st && recoFits(d, i)), todo = all.filter(i => !isDone(d, i)), acc = L => L.slice().sort((x, y) => hasAccess(d, y) - hasAccess(d, x));
-  const LV = { 'Tout en vert': ['facile'], 'Tout en bleu': ['moyen'], 'Rouge passion': ['avance', 'difficile'], 'Noir c’est noir': ['expert'] }[b.name], info = i => `${LEVELS[i.level].label} · ${fmtMin(itinMinutes(i))} · ${fmtLen(i.steps.reduce((n, x) => n + x.runs.reduce((y, r) => y + r.l, 0), 0))}`;
+  const LV = { 'Tout en vert': ['facile'], 'Tout en bleu': ['moyen'], 'Rouge passion': ['avance', 'difficile'], 'Noir c’est noir': ['expert'] }[b.name], info = i => `${LEVELS[i.level].label} · ${fmtEst(itinMinutes(i))} · ${fmtLen(i.steps.reduce((n, x) => n + x.runs.reduce((y, r) => y + r.l, 0), 0))}`;
   let it = null, line = '';
   if (b.cat === 'pep') { const seen = new Set(); ACTS.filter(a => !a.free && !a.partial).forEach(a => { const q = d.itins.find(x => x.id === a.itin); if (q) itinPeps(d, q).forEach(p => seen.add(p.n)); }); const n = i => itinPeps(d, i).filter(p => !seen.has(p.n)).length; it = acc(todo).sort((x, y) => hasAccess(d, y) - hasAccess(d, x) || n(y) - n(x))[0]; if (it && !n(it)) it = null; if (it) line = `${n(it)} nouvelle${n(it) > 1 ? 's' : ''} pépite${n(it) > 1 ? 's' : ''}`; }
   else if (LV) { it = acc(todo.filter(i => LV.includes(i.level)))[0]; if (it) line = info(it); }
@@ -8690,7 +8694,7 @@ function openBadgePage(name) {
   const nx = nextBadge(b, B), nf = nx && badgeFigures(nx), R = 23, C = 2 * Math.PI * R;
   const el = $('act-bdg');
   if (b.carnet) {
-    const lk = !b.done && !hasAccess(b.d, b.it), dur = fmtH(Math.round(itinMinutes(b.it)));
+    const lk = !b.done && !hasAccess(b.d, b.it), dur = fmtEst(itinMinutes(b.it));
     el.innerHTML = `<div class="bd-hero"><span class="bd-k">Défis · Mes itinéraires</span><div class="bd-ring${b.done ? ' lr' : ''}">${b.done ? laurelSVG() : ''}${bdgEl(b)}</div></div>
     <div class="bd-body"><h1>${escB(b.name)}</h1>
       <span class="bd-pill ${b.done ? 'ok' : 'todo'}">${b.done ? CHK + 'Itinéraire parcouru' : lk ? 'Inclus dans le Pass 3 Vallées' : 'À parcourir'}</span>
@@ -9479,7 +9483,7 @@ function openSteps(d, it, from, k) {
   ST_FROM = from; let sh = $('steps-sheet');
   if (!sh) { sh = document.createElement('div'); sh.className = 'sheet'; sh.id = 'steps-sheet'; sh.hidden = true; $('phone').appendChild(sh); }
   const P = itinPlan(it), PP = itinPeps(d, it), lk = !hasAccess(d, it), rows = (it.steps.length > 8 || lk ? dayThreadHTML(d, it) : '') + (lk ? `<button type="button" class="st-lk">Débloquer dès ${itinPrice(it).l.replace(/ /g, '\u00a0')}</button>` : stepRows(d, it));
-  sh.innerHTML = `<div class="sheet-back" data-stx></div><div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="steps-t"><span class="sheet-grip" aria-hidden="true"></span><div class="sheet-h"><h2 id="steps-t">${lk ? 'Le fil de la journée' : `Les ${it.steps.length} étapes`}</h2><button type="button" class="sum-x" aria-label="Fermer" data-stx>×</button></div><div class="sheet-list st-l0${lk ? ' lk' : ''}">${rows}<p class="st-end"${lk ? ' hidden' : ''}><b>${r5(P.end)}</b><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2.5 4L17 13H5"/></svg></i><span>Arrivée · ${esc1(it.end || itinStart(it))}</span></p></div></div>`;
+  sh.innerHTML = `<div class="sheet-back" data-stx></div><div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="steps-t"><span class="sheet-grip" aria-hidden="true"></span><div class="sheet-h"><h2 id="steps-t">${lk ? 'Le fil de la journée' : `Les ${it.steps.length} étapes`}</h2><button type="button" class="sum-x" aria-label="Fermer" data-stx>×</button></div><div class="sheet-list st-l0${lk ? ' lk' : ''}">${rows}<p class="st-end"${lk ? ' hidden' : ''}><b>${r5(up15(P.end))}</b><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2.5 4L17 13H5"/></svg></i><span>Arrivée · ${esc1(it.end || itinStart(it))}</span></p></div></div>`;
   sh.querySelectorAll('[data-stx]').forEach(e => e.addEventListener('click', closeSteps)); sh.querySelectorAll('.st-pp').forEach(b => b.addEventListener('click', () => openPep(PP.find(x => x.n === b.dataset.pp))));
   sh.hidden = false; sh.querySelector('.sum-x').focus({ preventScroll: true });
   { const l = sh.querySelector('.st-l0'), pay = () => { ST_FROM = null; closeSteps(); openPaywall(d, it, () => showItin(d, it, XP_CUR && XP_CUR.from)); }; sh.classList.toggle('lk', lk); const pb = sh.querySelector('.st-lk'); if (pb) pb.addEventListener('click', pay);
@@ -9924,7 +9928,7 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     if (window.visualViewport) visualViewport.addEventListener('resize', tick);
     /* ligne de diagnostic en bas de Mon compte */
     setInterval(function(){ var e = document.querySelector('.acc-ver'); if (!e || !e.offsetParent) return; var d = e.querySelector('i') || e.appendChild(document.createElement('i')), v = window.visualViewport, ph = document.getElementById('phone').getBoundingClientRect();
-      var x = 'Web app v21 · barre ' + (document.querySelector('.wa-tint') ? hex(document.querySelector('.wa-tint').style.backgroundColor) : 'non') + ' · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
+      var x = 'Web app v22 · barre ' + (document.querySelector('.wa-tint') ? hex(document.querySelector('.wa-tint').style.backgroundColor) : 'non') + ' · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
       d.style.cssText = 'display:block;font-style:normal;font-size:11px;margin-top:6px'; if (d.textContent !== x) d.textContent = x; }, 700);
   }
   /* couleur moyenne du haut d'une photo (ciel), calculée une fois par photo */
