@@ -104,6 +104,11 @@ html, body { -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
   :root.wa-sa.wa-def #phone :is(.nv2-hero, .it2-hero, .bd-hero, .e5-s, .a9-h, .dy-h, .a8-band) { box-shadow: inset 0 62px 52px -32px var(--wa-own, transparent); }
   #wa-cap { position: fixed; left: 0; right: 0; top: var(--wa-off, 0px); height: var(--wt); z-index: 2147482000; pointer-events: none; background: var(--wa-top, #0C2036); transition: background-color .12s linear; }
   :root:not(.wa-sa) #wa-cap, :root.wa-def #wa-cap, :root.wa-photo #wa-cap { visibility: hidden; }
+  /* v20 : film en plein écran, jusqu'aux deux bords */
+  :root.wa-sa .iv-full { top: calc(-1 * var(--wt)); bottom: calc(-1 * var(--wb)); z-index: 2147482500; }
+  :root.wa-sa .ivf-top { top: calc(26px + var(--wt)); } :root.wa-sa.wa-def .ivf-top { top: 12px; }
+  :root.wa-sa .iv-full .iv-ctl { padding-bottom: calc(18px + var(--wb)); }
+  :root.wa-sa .phone:has(> .iv-full:not([hidden])) { clip-path: inset(calc(-1 * var(--wt)) 0 calc(-1 * var(--wb)) 0); }
   :root.wa #welcome .wc-btns { padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)) !important; }
 }
 .wa-hint { position: fixed; left: 12px; right: 12px; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 2147483000; display: flex; gap: 12px; align-items: center; padding: 14px 14px 14px 16px; border-radius: 20px; background: #0C2036; color: #F7F3EA; font: 500 14px/1.4 Manrope, -apple-system, sans-serif; box-shadow: 0 10px 30px rgba(12,32,54,.35); }
@@ -7733,7 +7738,7 @@ function openFromTab(tab, d, it, label, back) {
   document.querySelectorAll('.tab').forEach(b => { if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
 }
 /* vidéo de présentation de l’itinéraire (maquette : le même film pour tous les itinéraires des 3 Vallées) */
-const ITIN_VIDEO = {}; /* web app : film retiré (droits non réglés) */
+const ITIN_VIDEO = {}; /* web app : film ajouté depuis l'iPhone (droits non réglés) */
 const itinVideo = (d, it) => ITIN_VIDEO[d.id + '/' + (it.variantOf || it.id)] || ITIN_VIDEO[d.id] || null;
 function pauseItinVideo() { const m = $('iv-full'); if (m && !m.hidden) closeIvFull(); }
 /* lecteur vidéo plein écran vertical (format story) : commandes Mono masquées après 2 s de lecture */
@@ -9207,6 +9212,7 @@ function buildAccount() {
       ${row('Politique de confidentialité', '', '', 'privacy')}
     </div></div>
     <div class="xp-sec a3-maq"><span class="eyebrow">Maquette</span><div class="grp">
+      ${row('Film des itinéraires', window.WA_FILM ? 'Ajouté · visible sur les fiches' : 'Le choisir sur cet iPhone', 'Modifier', 'wa-film')}
       ${row('Couleur principale', (THEME === 'forest' ? 'Vert forêt' : 'Bleu nuit') + ' · pour comparer sur toute l’app', 'Modifier', 'theme')}
       ${row('Compte simulé', (GU ? 'Mode invité' : 'Compte créé') + ' · pour tester le parcours sans compte', 'Modifier', 'sim-guest')}
       ${row('Météo simulée', (WX_OPTS.find(o => o.id === WX_ID) || {}).name + ' · pour tester les recommandations', 'Modifier', 'wx')}
@@ -9231,6 +9237,7 @@ function buildAccount() {
     if (b.dataset.id === 'units') return openChoice('Unités', 'Choisissez le système d’unités utilisé pour les distances, vitesses et altitudes.', UNIT_OPTS, 'units', o => accToast(`Unités : ${o.name.toLowerCase()}.`));
     if (b.dataset.id === 'demo-reset') { const n = resetDemoBadges(); refreshAccount(); return accToast(`${n} badges réinitialisés. Terminez une sortie pour les débloquer d’un coup.`); }
     if (b.dataset.id === 'pace') return openChoice('Rythme simulé', 'Simulez votre avance ou votre retard pendant un itinéraire pour voir les alertes de l’onglet Naviguer.', PACE_OPTS, 'pace', o => { savePrefs(); if (mode === 'route') renderSched(); accToast(`Rythme simulé : ${o.name.toLowerCase()}.`); });
+    if (b.dataset.id === 'wa-film') return window.waFilm && waFilm();
     if (b.dataset.id === 'wx') return openWx();
     if (b.dataset.id === 'demo-empty') { ACT_EMPTY = !ACT_EMPTY; refreshAccount(); return setTab('activite'); }
     if (b.dataset.id === 'demo-sej') { SEJ.mode = 'week'; SEJ.days = {}; SEJ.auto = {}; SEJ.rest = {}; SEJ.none = {}; saveSej(); DC_ISO = null; setTab('favoris'); return buildSejour(); }
@@ -9913,7 +9920,7 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
     if (window.visualViewport) visualViewport.addEventListener('resize', tick);
     /* ligne de diagnostic en bas de Mon compte */
     setInterval(function(){ var e = document.querySelector('.acc-ver'); if (!e || !e.offsetParent) return; var d = e.querySelector('i') || e.appendChild(document.createElement('i')), v = window.visualViewport, ph = document.getElementById('phone').getBoundingClientRect();
-      var x = 'Web app v19 · barre ' + (document.querySelector('.wa-tint') ? hex(document.querySelector('.wa-tint').style.backgroundColor) : 'non') + ' · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
+      var x = 'Web app v20 · barre ' + (document.querySelector('.wa-tint') ? hex(document.querySelector('.wa-tint').style.backgroundColor) : 'non') + ' · ' + innerWidth + '×' + innerHeight + ' / ' + screen.height + ' · haut ' + pr.offsetHeight + '/' + (window.WA_T || 0) + ' · décalage ' + (v ? Math.round(v.offsetTop) : 0) + '/' + Math.round(window.scrollY) + ' · app ' + Math.round(ph.top) + '–' + Math.round(ph.bottom);
       d.style.cssText = 'display:block;font-style:normal;font-size:11px;margin-top:6px'; if (d.textContent !== x) d.textContent = x; }, 700);
   }
   /* couleur moyenne du haut d'une photo (ciel), calculée une fois par photo */
@@ -10014,6 +10021,22 @@ document.fonts && document.fonts.ready && document.fonts.ready.then(() => { layo
   /* la hauteur utile change en quittant l'écran d'accueil : la carte se recale */
   var wel = document.getElementById('welcome');
   [wel, document.getElementById('onb')].forEach(function(el){ if (el) new MutationObserver(function(){ dispatchEvent(new Event('resize')); pick(); }).observe(el, { attributes: true, attributeFilter: ['hidden'] }); });
+  /* film des itinéraires : choisi sur l'iPhone, gardé dans l'app (IndexedDB), jamais en ligne */
+  var db = function(mode, fn){ return new Promise(function(ok, no){ var q = indexedDB.open('mono-film', 1); q.onupgradeneeded = function(){ q.result.createObjectStore('f'); }; q.onerror = function(){ no(q.error); }; q.onsuccess = function(){ var t = q.result.transaction('f', mode), r = fn(t.objectStore('f')); t.oncomplete = function(){ q.result.close(); ok(r && r.result); }; t.onerror = t.onabort = function(){ q.result.close(); no(t.error); }; }; }); };
+  var filmUrl = '', filmOn = function(f){ if (filmUrl) URL.revokeObjectURL(filmUrl); filmUrl = ''; delete ITIN_VIDEO['3v']; window.WA_FILM = !!f; if (f) { filmUrl = URL.createObjectURL(new Blob([f.buf], { type: f.type })); ITIN_VIDEO['3v'] = { src: filmUrl, dur: f.dur, poster: '' }; } if (typeof ACC_VIEW !== 'undefined' && ACC_VIEW === 'main' && !document.getElementById('page-acc').hidden) refreshAccount(); };
+  /* durée lue par le téléphone : vérifie aussi que le film peut être lu */
+  var filmDur = function(file){ return new Promise(function(ok, no){ var v = document.createElement('video'), u = URL.createObjectURL(file), end = function(f, x){ clearTimeout(h); v.removeAttribute('src'); v.load(); URL.revokeObjectURL(u); f(x); }, h = setTimeout(function(){ end(no); }, 15000); v.preload = 'metadata'; v.muted = true; v.playsInline = true; v.onloadedmetadata = function(){ var d = v.duration; if (d > 0 && isFinite(d)) end(ok, d); else end(no); }; v.onerror = function(){ end(no); }; v.src = u; v.load(); }); };
+  try { db('readonly', function(o){ return o.get('film'); }).then(function(f){ if (f && f.buf) filmOn(f); }).catch(function(){}); } catch (e) {}
+  var pickFilm = document.createElement('input'); pickFilm.type = 'file'; pickFilm.accept = 'video/*'; pickFilm.id = 'wa-film-in'; pickFilm.style.display = 'none'; document.body.appendChild(pickFilm);
+  pickFilm.addEventListener('change', function(){
+    var file = pickFilm.files[0]; pickFilm.value = ''; if (!file) return;
+    if (file.size > 250e6) return accToast('Ce film est trop lourd (250 Mo au maximum).');
+    accToast('Ajout du film…'); var dur = 0;
+    filmDur(file).then(function(d){ dur = d; return file.arrayBuffer(); }, function(){ throw new Error('lecture'); }).then(function(b){ var f = { buf: b, type: file.type || 'video/mp4', dur: Math.round(dur) }; return db('readwrite', function(o){ return o.put(f, 'film'); }).then(function(){ filmOn(f); accToast('Film ajouté : il est sur la fiche de chaque itinéraire.'); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){}); }); })
+      .catch(function(e){ accToast(e && e.message === 'lecture' ? 'Ce fichier ne peut pas être lu sur ce téléphone.' : 'Le film n\u2019a pas pu être enregistré. Libérez de la place, puis réessayez.'); });
+  });
+  window.waFilm = function(){ if (!window.WA_FILM) return pickFilm.click();
+    openConfirm('Retirer le film ?', 'Il ne sera plus visible sur les fiches. Vous pourrez en choisir un autre.', 'Retirer le film', 'danger', 'Garder le film', function(){ db('readwrite', function(o){ return o.delete('film'); }).then(function(){ filmOn(null); accToast('Film retiré.'); }).catch(function(){}); }); };
   /* dans Safari sur iPhone : invitation à installer l'app sur l'écran d'accueil */
   var ios = /iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1 && innerWidth <= 440);
   var seen = false; try { seen = localStorage.getItem('mono-wa-hint') === '1'; } catch (e) {}
